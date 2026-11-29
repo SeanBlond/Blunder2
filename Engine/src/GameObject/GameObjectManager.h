@@ -3,7 +3,7 @@
 
 #include <vector>
 #include <smath/smath.h>
-#include "GameObject.h"
+#include <Objects/Objects.h>
 
 class GameObjectManager
 {

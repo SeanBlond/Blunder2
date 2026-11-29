@@ -1,8 +1,8 @@
 #ifndef HIERARCHY_WINDOW
 #pragma once
 
+#include <Objects/Objects.h>
 #include "../UIWindows.h"
-#include "../../GameObject/GameObject.h"
 
 struct HierarchyUIGroup
 {

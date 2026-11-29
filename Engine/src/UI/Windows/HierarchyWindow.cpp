@@ -38,7 +38,7 @@ void HierarchyWindow::addGroupFromObject(GameObject* object, float uiScale, floa
 			group->mQuad.w - uiScale * 50,
 			group->mQuad.h
 		),
-		object->getNameAddress(),
+		&(object->getObjectData()->mName),
 		object
 	));
 

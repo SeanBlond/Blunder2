@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <smath/smath.h>
+#include "Behavior/Behavior.h"
 
 struct ObjectUIData
 {
@@ -15,23 +16,17 @@ class GameObject
 {
 public:
     // Constructor & Deconstructor
-    GameObject(std::string name, smath::transform2D transform = smath::transform2D())
-    : mName(name), mTransform(transform) {}
+    GameObject(std::string name, smath::transform2D transform = smath::transform2D());
     ~GameObject();
 
     // Getters
-    smath::transform2D* getTransform() { return &mTransform; }
-    std::string getName() const { return mName; }
-    std::string* getNameAddress() { return &mName; }
     int getChildrenCount() const { return (int)(mpChildren.size()); }
     GameObject* getChildAtIndex(const int& index);
     ObjectUIData* getObjectUIData() { return &mUIData; }
-    int getMaterialKey() const { return mMaterialKey; }
-    bool getObjectActive() const { return mObjectActive; }
-    bool* getActiveAddress() { return &mObjectActive; }
 
-    // Setters
-    void setMaterialKey(const uint16_t& key) { mMaterialKey = key; }
+    // Behavior-Related Functions
+    void changeBehavior(Behavior* newBehavior);
+    ObjectData* getObjectData() { return &(mpObjectBehavior->mObjectData); }
 
     // Hierarchy Functions
     void setParent(GameObject* parent);
@@ -42,11 +37,8 @@ public:
     void deleteAllChildren();
 
 private:
-    // Transform is required, all GameObjects will have one
-    smath::transform2D mTransform;
-    std::string mName = "";
-    uint16_t mMaterialKey = 0;
-    bool mObjectActive = true;
+    // Object Behavior (which contains the object data)
+    Behavior* mpObjectBehavior = nullptr;
     ObjectUIData mUIData;
 
     GameObject* mpParent = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE

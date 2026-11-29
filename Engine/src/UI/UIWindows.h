@@ -1,9 +1,9 @@
 #ifndef UI_WINDOWS
 #pragma once
 
+#include <Objects/Objects.h>
 #include "UIElement.h"
 #include "Elements/UIElements.h"
-#include "../Runtime/Time.h"
 
 class UIWindow
 {

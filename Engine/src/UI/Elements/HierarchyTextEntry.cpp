@@ -1,5 +1,5 @@
 #include "HierarchyTextEntry.h"
-#include "../../Runtime/Time.h"
+#include <Objects/Objects.h>
 
 // Override function definitions
 void HierarchyTextEntry::generateInteractable()
@@ -45,7 +45,7 @@ void HierarchyTextEntry::drawElement(GraphicsRenderer* renderer, float layerOffs
     {
         // Drawing the normal text otherwise
         renderer->addText(
-            mpRefObject->getName(),
+            mpRefObject->getObjectData()->mName,
             mQuad.MiddleLeft() - smath::vec2(0.0f, renderer->getUIScale() * 3.0f),
             layerOffset + 0.02f, renderer->getTextSize(TEXT_NORMAL), smath::Color(1.0f), TEXT_H_LEFT, TEXT_V_MIDDLE
         );

@@ -504,7 +504,7 @@ void GameObjectBuffer::drawGameObjectToTexture(GameObject* object, SDL_GPUComman
 		return;
 
 	// Checking if the object is deactive
-	if (!(object->getObjectActive()))
+	if (!(object->getObjectData()->mActive))
 		return;
 
 	// Checking if the object is hidden
@@ -522,7 +522,7 @@ void GameObjectBuffer::drawGameObjectToTexture(GameObject* object, SDL_GPUComman
 	// (The children are drawn first, so that if the parent has a material error, the children are still drawn)
 
 	// Checking if the gameobject's material is valid
-	Material* objectMaterial = ResourceManager::getInstance()->getMaterial(object->getMaterialKey());
+	Material* objectMaterial = ResourceManager::getInstance()->getMaterial(object->getObjectData()->mMaterialKey);
 	if (objectMaterial && objectMaterial->hasValidPipeline())
 	{
 		// Material is valid, binding it
@@ -542,8 +542,8 @@ void GameObjectBuffer::drawGameObjectToTexture(GameObject* object, SDL_GPUComman
 	// Passing in the project matrix & world transformation matrix
 	DualTransformMatrices matrices =
 	{
-		mCamera.getProjectionMatrix() * object->getTransform()->getTransformMatrix(),
-		object->getTransform()->getTransformMatrix(),
+		mCamera.getProjectionMatrix() * object->getObjectData()->mTransform.getTransformMatrix(),
+		object->getObjectData()->mTransform.getTransformMatrix(),
 	};
 	SDL_PushGPUVertexUniformData(commandBuffer, 0, &matrices, (uint32_t)sizeof(DualTransformMatrices));
 

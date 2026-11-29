@@ -58,7 +58,7 @@ add_library(
     # Runtime
     "src/Runtime/WindowManagement.h" "src/Runtime/WindowManagement.cpp" 
     "src/Runtime/LockedWindow.h" "src/Runtime/LockedWindow.cpp" 
-    "src/Runtime/Time.h" "src/Runtime/Time.cpp"
+    "../Objects/src/Time/Time.h" "../Objects/src/Time/Time.cpp"
 
     # Runtime - Project Stuff
     "src/Runtime/Project/ProjectManager.h" "src/Runtime/Project/ProjectManager.cpp"
@@ -74,7 +74,7 @@ add_library(
     "src/Input/KeyMap.h" "src/Input/KeyMap.cpp"
 
     # GameObjects
-    "src/GameObject/GameObject.h" "src/GameObject/GameObject.cpp" 
+    "../Objects/src/GameObject/GameObject.h" "../Objects/src/GameObject/GameObject.cpp" 
     "src/GameObject/GameObjectManager.h" "src/GameObject/GameObjectManager.cpp"
     "src/GameObject/Camera.h" "src/GameObject/Camera.cpp" 
     

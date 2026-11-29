@@ -18,14 +18,16 @@ add_executable(
 
     # Engine Main
     "Apps/src/EngineMain.cpp"
-)
+ "Objects/include/Objects/Objects.h")
 
 # Custom libraries for smath and engine
 add_subdirectory(SMATH)
+add_subdirectory(OBJECTS)
 add_subdirectory(ENGINE)
 
-# Adding smath to the engine
-target_link_libraries(ENGINE PUBLIC SMATH)
+# Adding smath & objects to the engine
+target_link_libraries(OBJECTS PUBLIC SMATH)
+target_link_libraries(ENGINE PUBLIC OBJECTS)
 
 # Linking the Engine to the Project
 target_link_libraries(BlunderEngine PRIVATE ENGINE)

@@ -105,8 +105,6 @@ void Blunder::cleanup()
 
 }
 
-// Project management function definitions
-
 // Event Handling Function
 void Blunder::handleEvent(const Event& event)
 {
@@ -188,7 +186,7 @@ void Blunder::handleEvent(const Event& event)
         GameObject* activeObject = mProjectManager.getGameObjectManager()->getActiveObject();
 
         // Setting the viewport position and scale
-        mWindowManager.getViewport()->setViewPosition(activeObject->getTransform()->position);
-        mWindowManager.getViewport()->setViewScale(abs(activeObject->getTransform()->scale.x) * 0.5f + 2);
+        mWindowManager.getViewport()->setViewPosition(activeObject->getObjectData()->mTransform.mPosition);
+        mWindowManager.getViewport()->setViewScale(abs(activeObject->getObjectData()->mTransform.mScale.x) * 0.5f + 2);
     }
 }

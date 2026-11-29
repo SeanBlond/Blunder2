@@ -1,6 +1,14 @@
 #include "GameObject.h"
 
-// Deconstructor definition
+// Constructor & Deconstructor definition
+GameObject::GameObject(std::string name, smath::transform2D transform)
+{
+    // Deleting the old behavior
+    delete mpObjectBehavior;
+
+    // Creating a new basic one from the data
+    mpObjectBehavior = new Behavior(name, transform);
+}
 GameObject::~GameObject()
 {
     // Deallocating all children
@@ -18,6 +26,30 @@ GameObject* GameObject::getChildAtIndex(const int& index)
     return mpChildren[index];
 }
 
+// Behavior-Related Function definitions
+void GameObject::changeBehavior(Behavior* newBehavior)
+{
+    // If the new behavior is null, create a new one from the old
+    if (!newBehavior)
+    {
+        // Creating the basic behavior
+        Behavior* newBehavior = new Behavior(mpObjectBehavior->mObjectData);
+
+        // Deleting and assigning the new behavior
+        delete mpObjectBehavior;
+        mpObjectBehavior = newBehavior;
+    }
+    else
+    {
+        // Otherwise, update the new behavior object data
+        newBehavior->mObjectData = mpObjectBehavior->mObjectData;
+
+        // Deleting and assigning the new behavior
+        delete mpObjectBehavior;
+        mpObjectBehavior = newBehavior;
+    }
+}
+
 void GameObject::setParent(GameObject* parent)
 {
     if (this->mpParent != nullptr)
@@ -27,7 +59,7 @@ void GameObject::setParent(GameObject* parent)
     parent->addChild(this);
 
     if (parent)
-        mTransform.parent = parent->getTransform();
+        getObjectData()->mTransform.mpParent = &(parent->getObjectData()->mTransform);
 }
 void GameObject::addChild(GameObject* child)
 {

@@ -247,7 +247,7 @@ void ComponentWindow::handleEvent(const Event& event)
 		if (mpGameObject)
 		{
 			// Setting material key
-			mpGameObject->setMaterialKey(0);
+			mpGameObject->getObjectData()->mMaterialKey = 0;
 
 			// Updating the material dropdown
 			if (mpComponentGroups.size() >= 2)
@@ -275,11 +275,11 @@ ComponentUIGroup* ComponentWindow::generateBasicGroup(GameObject* gameObject, fl
 	yPos += basicGroup->mQuad.h + uiScale * 5;
 
 	// Adding text entry for name
-	basicGroup->mpElements.push_back(new LabelledTextEntry(UIQuad(), "Name", gameObject->getNameAddress()));
+	basicGroup->mpElements.push_back(new LabelledTextEntry(UIQuad(), "Name", &(gameObject->getObjectData()->mName)));
 	yPos += basicGroup->mpElements.back()->getQuad().h + uiScale * 5;
 
 	// Adding toggle for active
-	basicGroup->mpElements.push_back(new LabelledToggle(UIQuad(), "Active", gameObject->getActiveAddress()));
+	basicGroup->mpElements.push_back(new LabelledToggle(UIQuad(), "Active", &(gameObject->getObjectData()->mActive)));
 	yPos += basicGroup->mpElements.back()->getQuad().h + uiScale * 5;
 
 	// Returning the component group
@@ -296,20 +296,20 @@ ComponentUIGroup* ComponentWindow::generateTransformGroup(GameObject* gameObject
 	yPos += transformGroup->mQuad.h + uiScale * 5;
 
 	// Adding float2 entry for position
-	transformGroup->mpElements.push_back(new Float2Entry(UIQuad(), "Position", &(gameObject->getTransform()->position)));
+	transformGroup->mpElements.push_back(new Float2Entry(UIQuad(), "Position", &(gameObject->getObjectData()->mTransform.mPosition)));
 	yPos += transformGroup->mpElements.back()->getQuad().h + uiScale * 5;
 
 	// Adding float2 entry for scale
-	transformGroup->mpElements.push_back(new Float2Entry(UIQuad(), "Scale", &(gameObject->getTransform()->scale)));
+	transformGroup->mpElements.push_back(new Float2Entry(UIQuad(), "Scale", &(gameObject->getObjectData()->mTransform.mScale)));
 	yPos += transformGroup->mpElements.back()->getQuad().h + uiScale * 5;
 
 	// Adding float entry for rotation
-	float* rotation = &(gameObject->getTransform()->rotation);
+	float* rotation = &(gameObject->getObjectData()->mTransform.mRotation);
 	transformGroup->mpElements.push_back(new FloatEntry(UIQuad(), "Rotation", rotation));
 	yPos += transformGroup->mpElements.back()->getQuad().h + uiScale * 5;
 
 	// Adding int entry for layer
-	int* layer = &(gameObject->getTransform()->layer);
+	int* layer = &(gameObject->getObjectData()->mTransform.mLayer);
 	transformGroup->mpElements.push_back(new IntEntry(UIQuad(), "Layer", layer, 0, 255));
 	yPos += transformGroup->mpElements.back()->getQuad().h + uiScale * 5;
 

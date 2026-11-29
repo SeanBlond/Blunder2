@@ -88,7 +88,7 @@ void MaterialDropdown::onRelease(MouseClickData clickData)
     // Updating the gameobject material based on the selected option
     if (mpObject)
     {
-        mpObject->setMaterialKey(mMaterialOptions[mIndex].mKey);
+        mpObject->getObjectData()->mMaterialKey = mMaterialOptions[mIndex].mKey;
     }
 
     // Storing the newly selected material name
@@ -193,7 +193,7 @@ void MaterialDropdown::storeMaterialName()
     }
 
     // Attempting to get the specific material
-    Material* material = ResourceManager::getInstance()->getMaterial(mpObject->getMaterialKey());
+    Material* material = ResourceManager::getInstance()->getMaterial(mpObject->getObjectData()->mMaterialKey);
     if (!material)
     {
         mStoredMaterialName = "NO MATERIAL";

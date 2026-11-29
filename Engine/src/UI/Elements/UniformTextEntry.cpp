@@ -1,5 +1,4 @@
 #include "UniformTextEntry.h"
-#include "../../Runtime/Time.h"
 
 // Override function definitions
 void UniformTextEntry::generateInteractable()

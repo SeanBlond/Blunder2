@@ -1,5 +1,4 @@
 #include "LabelledTextEntry.h"
-#include "../../../Runtime/Time.h"
 
 // Override function definitions
 void LabelledTextEntry::generateInteractable()
