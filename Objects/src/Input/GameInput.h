@@ -3,8 +3,9 @@
 
 #include <vector>
 #include <SDL3/SDL.h>
+#include <smath/smath.h>
 
-// Enums for key input classification
+// Enum for key input classification
 enum KeyCode
 {
     KEY_A = SDL_SCANCODE_A,
@@ -52,6 +53,17 @@ enum KeyCode
     KEY_SPACE = SDL_SCANCODE_SPACE,
 };
 
+// Enum for mouse input classifaction
+enum MouseCode
+{
+    MOUSE_BUTTON_LEFT,
+    MOUSE_BUTTON_MIDDLE,
+    MOUSE_BUTTON_RIGHT,
+    MOUSE_BUTTON_1,
+    MOUSE_BUTTON_2,
+};
+
+
 class GameInput
 {
 public:
@@ -68,11 +80,26 @@ public:
     bool getKeyUp(const KeyCode& key);
     void updateKeyState();
 
+    // Mouse State Functions
+    bool getMouseButtonDown(const MouseCode& mouseButton);
+    bool getMouseButtonHeld(const MouseCode& mouseButton);
+    bool getMouseButtonUp(const MouseCode& mouseButton);
+    smath::vec2 getMousePosition();
+    smath::vec2 getMouseDelta();
+    void updateMouseState();
+
 private:
     // Members for tracking the key states
-    const uint8_t NUM_KEYS = 45;
     std::vector<uint8_t> mKeysPreviousState;
     std::vector<uint8_t> mKeysCurrentState;
+    const uint8_t NUM_KEYS = 45;
+
+    // Members for tracking mouse state
+    std::vector<bool> mMousePreviousState;
+    std::vector<bool> mMouseCurrentState;
+    const uint8_t NUM_MOUSE_BUTTONS = 5;
+    smath::vec2 mMousePreviousPosition;
+    smath::vec2 mMouseCurrentPosition;
 };
 
 #endif // !GAME_INPUT

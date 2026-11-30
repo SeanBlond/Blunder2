@@ -90,6 +90,7 @@ void Blunder::runLoop()
         // Updating Input
         mInputSystem.updateInput();
         Behavior::mInput.updateKeyState();
+        Behavior::mInput.updateMouseState();
 
         // Updating Object Behaviors
         mProjectManager.getGameObjectManager()->BehaviorUpdate();

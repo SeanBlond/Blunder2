@@ -15,6 +15,11 @@ public:
         {
             mObjectData.mTransform.mPosition.y += 5.0f * mTime.deltaTime();
         }
+
+        if(mInput.getMouseButtonDown(MOUSE_BUTTON_LEFT))
+        {
+            std::cout << "Mouse down at: " << mInput.getMousePosition() << std::endl;
+        }
     }
 
 private:
