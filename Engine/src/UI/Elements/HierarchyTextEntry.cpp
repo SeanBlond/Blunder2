@@ -13,10 +13,10 @@ void HierarchyTextEntry::generateInteractable()
 void HierarchyTextEntry::onClick(MouseClickData clickData)
 {
     // Checking if the click time is within the time bound of the last click
-    mDoubleClicked = (Time::getTimeInSeconds() - mFirstClickTime <= msDoubleClickLimit);
+    mDoubleClicked = ((SDL_GetTicksNS() / 1000000000.0f) - mFirstClickTime <= msDoubleClickLimit);
 
     // Storing new time
-    mFirstClickTime = Time::getTimeInSeconds();
+    mFirstClickTime = (SDL_GetTicksNS() / 1000000000.0f);
 }
 void HierarchyTextEntry::onRelease(MouseClickData clickData)
 {

@@ -21,6 +21,9 @@ bool GameObjectManager::init()
     // Setting active object index
     setActiveObject(newObject1);
 
+    // Initializing Time
+    Behavior::mTime.init();
+
     // Return true for successful initialization
     return true;
 }
@@ -34,6 +37,9 @@ void GameObjectManager::cleanup()
 // Object Behaviour-Management Functions
 void GameObjectManager::BehaviorUpdate()
 {
+    // Updating Behavior Time
+    Behavior::mTime.UpdateTime();
+
     // Returning out if the root object is null
     if (!mpRootObject)
         return;

@@ -8,7 +8,13 @@ public:
 
     void Update() override
     {
-        mObjectData.mTransform.mPosition.x = sin(Time::getTimeInSeconds()) * 2.0f;
+        mObjectData.mTransform.mPosition.x = sin(mTime.getTimeInSeconds()) * 2.0f;
+
+        // Checking for key input
+        if (mInput.getKeyHeld(KEY_W))
+        {
+            mObjectData.mTransform.mPosition.y += 5.0f * mTime.deltaTime();
+        }
     }
 
 private:

@@ -44,9 +44,9 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
         width, height, "Blunder2 - v0.1", 
         UI_TEXTURE_ATLAS_COORDS, UI_TEXTURE_ATLAS_IMAGE, TEXT_TEXTURE_ATLAS_COORDS, TEXT_TEXTURE_ATLAS_IMAGE);
     successfulInit &= ShaderCross::createInstance()->init();
-    successfulInit &= Time::init();
     successfulInit &= ResourceManager::createInstance()->init();
     successfulInit &= mInputSystem.init();
+    successfulInit &= Behavior::mInput.init();
     successfulInit &= mProjectManager.init();
     successfulInit &= mRecentProjectManager.init(RECENT_PROJECTS_FILE);
     successfulInit &= mUniversalKeyMap.init(UNIVERSAL_KEYMAP_FILE);
@@ -87,11 +87,9 @@ void Blunder::runLoop()
     // Actual software loop
     while (mRunning)
     {
-        // Updating Time
-        Time::UpdateTime();
-
         // Updating Input
         mInputSystem.updateInput();
+        Behavior::mInput.updateKeyState();
 
         // Updating Object Behaviors
         mProjectManager.getGameObjectManager()->BehaviorUpdate();

@@ -9,33 +9,33 @@ class Time
 {
 private:
 	// Member variables
-	static uint64_t time;
-	static uint64_t previousTime;
+	uint64_t mTime = 0;
+	uint64_t mPreviousTime = 0;
 
 public:
 	// Constructor
 	Time() {}
 
 	// Updating Values
-	static bool init()
+	bool init()
 	{
-		time = SDL_GetTicksNS();
-		previousTime = 0;
+		mTime = SDL_GetTicksNS();
+		mPreviousTime = 0;
 
 		return true;
 	}
-	static void UpdateTime()
+	void UpdateTime()
 	{
-		previousTime = time;
-		time = SDL_GetTicksNS();
+		mPreviousTime = mTime;
+		mTime = SDL_GetTicksNS();
 	}
 
 	// Getters
-	static float getTime() { return SDL_GetTicksNS(); }
-	static float getTimeInSeconds() { return SDL_GetTicksNS() / 1000000000.0f; }
-	static float deltaTime() { return (time - previousTime) / 1000000000.0f; }
-	static int getFPS() { return (int)round(1.0f / deltaTime()); }
-	static float getHertz() { return (1.0f / deltaTime()); }
+	float getTime() { return SDL_GetTicksNS(); }
+	float getTimeInSeconds() { return SDL_GetTicksNS() / 1000000000.0f; }
+	float deltaTime() { return (mTime - mPreviousTime) / 1000000000.0f; }
+	int getFPS() { return (int)round(1.0f / deltaTime()); }
+	float getHertz() { return (1.0f / deltaTime()); }
 };
 
 #endif // !TIME

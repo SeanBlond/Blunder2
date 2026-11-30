@@ -10,11 +10,13 @@ add_library(
 
     # GameObject - Behavior
     "src/GameObject/Behavior/Behavior.h" 
+    "src/GameObject/Behavior/Behavior.cpp"
 
     # Time
     "src/Time/Time.h"
-    "src/Time/Time.cpp"
 
+    # Input
+    "src/Input/GameInput.h" "src/Input/GameInput.cpp"
 )
 target_include_directories(OBJECTS PUBLIC include)
 

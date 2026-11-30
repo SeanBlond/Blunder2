@@ -77,3 +77,19 @@ SIZE 0.2 0.2
 NAME Checkbox_False_Symbol
 ORIGIN 0.8 0.6
 SIZE 0.2 0.2
+
+NAME Play_Button
+ORIGIN 0.0 0.8
+SIZE 0.2 0.2
+
+NAME Stop_Button
+ORIGIN 0.2 0.8
+SIZE 0.2 0.2
+
+NAME Pause_Button
+ORIGIN 0.4 0.8
+SIZE 0.2 0.2
+
+NAME Unpause_Button
+ORIGIN 0.6 0.8
+SIZE 0.2 0.2

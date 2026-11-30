@@ -2,6 +2,8 @@
 #pragma once
 
 #include <smath/smath.h>
+#include "../../Time/Time.h"
+#include "../../Input/GameInput.h"
 
 // Struct for containing the game object data that will be referenced in a behaviour
 struct ObjectData
@@ -29,6 +31,10 @@ public:
 
     // Object Data
     ObjectData mObjectData;    
+
+    // Static members
+    static Time mTime;
+    static GameInput mInput;
 };
 
 #endif // !BEHAVIOR
