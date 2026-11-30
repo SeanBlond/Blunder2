@@ -38,6 +38,7 @@ namespace smath
 			this->mLayer = transform.mLayer;
 			this->mRotation = transform.mRotation;
 			this->mScale = transform.mScale;
+			this->mpParent = transform.mpParent;
 
 			return *this;
 		}

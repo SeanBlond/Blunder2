@@ -19,6 +19,3 @@ add_library(
 target_include_directories(OBJECTS PUBLIC include)
 
 target_link_libraries(OBJECTS PUBLIC SDL3::SDL3)
-#target_link_libraries(OBJECTS PUBLIC $<IF:$<TARGET_EXISTS:SDL3_image::SDL3_image-shared>,SDL3_image::SDL3_image-shared,SDL3_image::SDL3_image-static>)
-#target_link_libraries(OBJECTS PUBLIC SDL3_ttf::SDL3_ttf)
-#target_link_libraries(OBJECTS PUBLIC SDL3_shadercross::SDL3_shadercross-shared)

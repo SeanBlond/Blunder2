@@ -18,6 +18,7 @@ struct ObjectData
 class Behavior
 {
 public:
+    Behavior() : mObjectData("", smath::transform2D()) {}
     Behavior(ObjectData objectData) : mObjectData(objectData) {}
     Behavior(std::string name, smath::transform2D transform) : mObjectData(name, transform) {}
 

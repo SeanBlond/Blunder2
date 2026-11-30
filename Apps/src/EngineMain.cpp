@@ -23,5 +23,6 @@ int main(int argc, char* argv[])
     ShaderCross::destroyInstance();
     GraphicsDevice::destroyInstance();
 
+    system("pause");
     return 0;
 }

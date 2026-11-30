@@ -27,6 +27,7 @@ public:
     // Behavior-Related Functions
     void changeBehavior(Behavior* newBehavior);
     ObjectData* getObjectData() { return &(mpObjectBehavior->mObjectData); }
+    Behavior* getBehavior() { return mpObjectBehavior; }
 
     // Hierarchy Functions
     void setParent(GameObject* parent);

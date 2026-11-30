@@ -16,6 +16,8 @@ bool GameObjectManager::init()
 
     newObject1->getObjectData()->mMaterialKey = 0x1001u;
 
+    newObject2->changeBehavior(new TestBehavior());
+
     // Setting active object index
     setActiveObject(newObject1);
 
@@ -26,8 +28,46 @@ void GameObjectManager::cleanup()
 {
     // Deleting all game objects
     removeAllObjects();
+}
 
-    // TODO: Deallocate default material
+
+// Object Behaviour-Management Functions
+void GameObjectManager::BehaviorUpdate()
+{
+    // Returning out if the root object is null
+    if (!mpRootObject)
+        return;
+
+    // Setting a depth value and running the update recursviley
+    int depth = 10;
+    for (int i = 0; i < mpRootObject->getChildrenCount(); i++)
+    {
+        UpdateObjectBehavior(mpRootObject->getChildAtIndex(i), depth);
+    }
+}
+
+// Private function for recursviely calling the update function of the behaviors
+void GameObjectManager::UpdateObjectBehavior(GameObject* object, int& depth)
+{
+    // Returning out if the object or its behavior is null
+    if (!object || !(object->getBehavior()))
+        return;
+
+    // Subtracting deoth
+    depth--;
+
+    // Checking if depth is invalid
+    if (depth < 0)
+        return;
+
+    // Udpating the object
+    object->getBehavior()->Update();
+
+    // Updating the object's children
+    for (int i = 0; i < object->getChildrenCount(); i++)
+    {
+        UpdateObjectBehavior(object->getChildAtIndex(i), depth);
+    }
 }
 
 

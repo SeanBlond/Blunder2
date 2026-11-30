@@ -23,11 +23,13 @@ add_executable(
 # Custom libraries for smath and engine
 add_subdirectory(SMATH)
 add_subdirectory(OBJECTS)
+add_subdirectory(GAME)
 add_subdirectory(ENGINE)
 
 # Adding smath & objects to the engine
 target_link_libraries(OBJECTS PUBLIC SMATH)
-target_link_libraries(ENGINE PUBLIC OBJECTS)
+target_link_libraries(GAME PUBLIC OBJECTS)
+target_link_libraries(ENGINE PUBLIC GAME)
 
 # Linking the Engine to the Project
 target_link_libraries(BlunderEngine PRIVATE ENGINE)

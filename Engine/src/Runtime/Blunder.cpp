@@ -93,6 +93,9 @@ void Blunder::runLoop()
         // Updating Input
         mInputSystem.updateInput();
 
+        // Updating Object Behaviors
+        mProjectManager.getGameObjectManager()->BehaviorUpdate();
+
         // Drawing Windows
         mWindowManager.drawWindows(GraphicsDevice::getInstance()->getRenderer());
 
