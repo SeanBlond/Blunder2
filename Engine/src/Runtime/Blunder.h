@@ -6,8 +6,6 @@
 #include "../UI/UI.h"
 #include "../Input/Input.h"
 #include "../Input/KeyMap.h"
-#include "../Runtime/Project/ProjectManager.h"
-#include "../Runtime/Project/RecentProjectManager.h"
 #include "../ResourceManagement/ResourceManager.h"
 #include "../graphics/GraphicsDevice.h"
 #include "../graphics/ShaderCross.h"
@@ -42,8 +40,7 @@ private:
 	// Software Managers
 	WindowManager mWindowManager;
 	InputSystem mInputSystem;
-	ProjectManager mProjectManager;
-	RecentProjectManager mRecentProjectManager;
+	GameObjectManager mObjectManager;
 	KeyMap mUniversalKeyMap;
 
 	// Constant filepaths
@@ -52,7 +49,6 @@ private:
 	const std::string TEXT_TEXTURE_ATLAS_COORDS = "resources/UI/Lato-Regular-Bitmap.fnt";
 	const std::string TEXT_TEXTURE_ATLAS_IMAGE =  "resources/UI/Lato-Regular-Bitmap.png";
 	const std::string UNIVERSAL_KEYMAP_FILE =  "resources/universal.keymap";
-	const std::string RECENT_PROJECTS_FILE =  "resources/recent_projects.txt";
 
 	bool mRunning = false;
 };

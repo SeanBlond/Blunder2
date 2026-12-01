@@ -11,8 +11,6 @@ const std::unordered_map<std::string, EventType> EVENTCODE_TO_EVENTS =
 {
     { "save_project", EVENT_SOFTWARE_SAVE },
     { "exit_software", EVENT_SOFTWARE_CLOSE },
-    { "open_project", EVENT_SOFTWARE_OPEN_PROJECT_FILE_DIALOGUE },
-    { "close_project", EVENT_SOFTWARE_CLOSE_PROJECT },
     { "focus_on_active_object", EVENT_SOFTWARE_FOCUS_ON_ACTIVE_OBJECT },
 };
 

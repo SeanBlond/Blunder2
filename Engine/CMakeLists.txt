@@ -59,10 +59,6 @@ add_library(
     "src/Runtime/WindowManagement.h" "src/Runtime/WindowManagement.cpp" 
     "src/Runtime/LockedWindow.h" "src/Runtime/LockedWindow.cpp" 
     "../Objects/src/Time/Time.h" 
-
-    # Runtime - Project Stuff
-    "src/Runtime/Project/ProjectManager.h" "src/Runtime/Project/ProjectManager.cpp"
-    "src/Runtime/Project/RecentProjectManager.h" "src/Runtime/Project/RecentProjectManager.cpp"
     
     # Event System
     "src/Events/Event.h" 

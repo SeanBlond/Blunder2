@@ -47,19 +47,18 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
     successfulInit &= ResourceManager::createInstance()->init();
     successfulInit &= mInputSystem.init();
     successfulInit &= Behavior::mInput.init();
-    successfulInit &= mProjectManager.init();
-    successfulInit &= mRecentProjectManager.init(RECENT_PROJECTS_FILE);
+    successfulInit &= mObjectManager.init();
     successfulInit &= mUniversalKeyMap.init(UNIVERSAL_KEYMAP_FILE);
     successfulInit &= mWindowManager.init(width, height);
 
     // Setting the root object of the hierarchy window
-    mWindowManager.getHierarchy()->setRootObject(mProjectManager.getRootObject());
+    mWindowManager.getHierarchy()->setRootObject(mObjectManager.getRootObject());
 
     // Temporarily setting the material for the material window
     mWindowManager.getMaterial()->changeMaterial(ResourceManager::getInstance()->getMaterial(4097));
 
     // Setting the information of the game object buffer
-    GraphicsDevice::getInstance()->getRenderer()->getGameObjectBuffer()->setGameObjectManager(mProjectManager.getGameObjectManager());
+    GraphicsDevice::getInstance()->getRenderer()->getGameObjectBuffer()->setGameObjectManager(&mObjectManager);
 
     // Returning false if failed to init
     if (!successfulInit)
@@ -69,10 +68,7 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_CLOSE, this);
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_SAVE, this);
     EventSystem::getInstance()->addListener(EVENT_WINDOW_RESIZE, this);
-    EventSystem::getInstance()->addListener(EVENT_SOFTWARE_PROJECT_OPEN, this);
-    EventSystem::getInstance()->addListener(EVENT_SOFTWARE_CREATE_NEW_PROJECT, this);
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_SET_ROOT_WINDOW, this);
-    EventSystem::getInstance()->addListener(EVENT_SOFTWARE_CLOSE_PROJECT, this);
     EventSystem::getInstance()->addListener(EVENT_CHANGE_ACTIVE_OBJECT, this);
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_FOCUS_ON_ACTIVE_OBJECT, this);
 
@@ -93,7 +89,7 @@ void Blunder::runLoop()
         Behavior::mInput.updateMouseState();
 
         // Updating Object Behaviors
-        mProjectManager.getGameObjectManager()->BehaviorUpdate();
+        mObjectManager.BehaviorUpdate();
 
         // Drawing Windows
         mWindowManager.drawWindows(GraphicsDevice::getInstance()->getRenderer());
@@ -118,8 +114,7 @@ void Blunder::handleEvent(const Event& event)
     }
     else if (event.getType() == EVENT_SOFTWARE_SAVE)
     {
-        // Saving the project
-        mProjectManager.saveProject();
+        // TODO: Implement scene saving
     }
     else if (event.getType() == EVENT_WINDOW_RESIZE)
     {
@@ -135,14 +130,6 @@ void Blunder::handleEvent(const Event& event)
         // Udpating the renderer depth texture
         GraphicsDevice::getInstance()->getRenderer()->updateDepthTexture(castEvent.getSize());
     }
-    else if (event.getType() == EVENT_SOFTWARE_PROJECT_OPEN)
-    {
-        // Casting the event to the propper type
-        IntValueEvent castEvent = static_cast<const IntValueEvent&>(event);
-
-        // Opening a project with the included index
-        //openProjectFromIndex(castEvent.getIntValue());
-    }
     else if (event.getType() == EVENT_SOFTWARE_SET_ROOT_WINDOW)
     {
         // Casting the event to the propper type
@@ -151,33 +138,14 @@ void Blunder::handleEvent(const Event& event)
         // Calling the change window function and passing through the option
         mWindowManager.changeRootWindow(castEvent.getWindowOption());
     }
-    else if (event.getType() == EVENT_SOFTWARE_CREATE_NEW_PROJECT)
-    {
-        // TODO: Check if any photos are being dragged in
-
-        // Creating the new project
-        //createNewProject();
-    }
-    else if (event.getType() == EVENT_SOFTWARE_CLOSE_PROJECT)
-    {
-        // Only closing if there's an active project
-        if (!mProjectManager.getProjectActive())
-            return;
-
-        // Closing the project
-        mProjectManager.closeProject();
-
-        // Resetting back to the load project window
-        mWindowManager.changeRootWindow(WINDOW_PROJECT_LOADER);
-    }
     else if (event.getType() == EVENT_CHANGE_ACTIVE_OBJECT)
     {
         // Casting the event to be a window resiae event
         ActiveObjectChangeEvent castEvent = static_cast<const ActiveObjectChangeEvent&>(event);
 
         // Setting the new active object in the project manager
-        mProjectManager.getGameObjectManager()->setActiveObject(castEvent.getNewObject());
-        
+        mObjectManager.setActiveObject(castEvent.getNewObject());
+
         // Updating the active object in the component and hierarchy window
         mWindowManager.getHierarchy()->setActiveObject(castEvent.getNewObject());
         mWindowManager.getComponents()->updateGameObject(castEvent.getNewObject());
@@ -185,7 +153,7 @@ void Blunder::handleEvent(const Event& event)
     else if (event.getType() == EVENT_SOFTWARE_FOCUS_ON_ACTIVE_OBJECT)
     {
         // Getting the active object
-        GameObject* activeObject = mProjectManager.getGameObjectManager()->getActiveObject();
+        GameObject* activeObject = mObjectManager.getActiveObject();
 
         // Setting the viewport position and scale
         mWindowManager.getViewport()->setViewPosition(activeObject->getObjectData()->mTransform.mPosition);

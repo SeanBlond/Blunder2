@@ -19,7 +19,7 @@ bool WindowManager::init(const unsigned int& width, const unsigned int& height)
 
 	// Creating locked windows from the default windows
 	mpRootWindow = new LockedWindow(mpViewport, nullptr, mScreenDimensions, LockedWindow::POS_NONE, GraphicsDevice::getInstance()->getRenderer()->getUIScale() * 3.0f);
-	mCurrentRootWindow = WINDOW_PROJECT_LOADER;
+	mCurrentRootWindow = WINDOW_VIEWPORT;
 	mpRootWindow->getWindow()->OpenWindow();
 	mpRootWindow->setLeftWindow(mpHierarchy, 0.25f);
 	mpRootWindow->setBottomWindow(mpExplorerer, 0.333f);
