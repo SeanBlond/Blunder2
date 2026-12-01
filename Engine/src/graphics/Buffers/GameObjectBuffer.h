@@ -5,7 +5,6 @@
 #include <SDL3/SDL_gpu.h>
 #include <smath/smath.h>
 #include "../../GameObject/GameObjectManager.h"
-#include "../../GameObject/Camera.h"
 #include "Vertices.h"
 
 // Buffer Class
@@ -25,7 +24,7 @@ public:
 	void setDisplayPosition(SDL_FRect rect, float zPos) { setDisplayPosition(smath::vec3(rect.x, rect.y, zPos), smath::vec2(rect.w, rect.h)); }
 
 	// Getters
-	Camera* getCamera() { return &mCamera; }
+	smath::Camera* getCamera() { return &mCamera; }
 
 	// Buffer-modifying functions
 	void setGameObjectManager(GameObjectManager* manager) { this->mpGameObjectManager = manager; }
@@ -50,7 +49,7 @@ private:
 
 	// Member for keeping track of rendering texture details
 	smath::ivec2 mDimensions;
-	Camera mCamera;
+	smath::Camera mCamera;
 
 	// Members for drawing the buffer/textrue to the actual window
 	smath::vec3 mDisplayPosition;

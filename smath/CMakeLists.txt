@@ -19,5 +19,8 @@ add_library(
 
     # Math - Color
     "src/color.h" "src/color.cpp"
+
+    # Camera
+    "src/camera.h" "src/camera.cpp"
 )
 target_include_directories(SMATH PUBLIC include)

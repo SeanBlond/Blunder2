@@ -11,6 +11,7 @@
 #include "../../src/transform.h"
 #include "../../src/transform2D.h"
 #include "../../src/color.h"
+#include "../../src/camera.h"
 
 #endif // !SMATH
 

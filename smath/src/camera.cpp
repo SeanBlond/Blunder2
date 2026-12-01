@@ -1,4 +1,5 @@
-#include "Camera.h"
+#include "camera.h"
+using namespace smath;
 
 // Setter definitions
 void Camera::setAspectRatio(smath::vec2 dimensions)

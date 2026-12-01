@@ -70,9 +70,7 @@ add_library(
     "src/Input/KeyMap.h" "src/Input/KeyMap.cpp"
 
     # GameObjects
-    "../Objects/src/GameObject/GameObject.h" "../Objects/src/GameObject/GameObject.cpp" 
     "src/GameObject/GameObjectManager.h" "src/GameObject/GameObjectManager.cpp"
-    "src/GameObject/Camera.h" "src/GameObject/Camera.cpp" 
     
     # Material System
     "src/Material/Uniforms.h" "src/Material/Uniform.cpp"
