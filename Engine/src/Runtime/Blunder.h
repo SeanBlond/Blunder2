@@ -40,7 +40,7 @@ private:
 	// Software Managers
 	WindowManager mWindowManager;
 	InputSystem mInputSystem;
-	GameObjectManager mObjectManager;
+	SceneManager mSceneManager;
 	KeyMap mUniversalKeyMap;
 
 	// Constant filepaths

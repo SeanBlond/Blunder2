@@ -26,7 +26,6 @@ public:
 
     // Virtual Functions
     virtual void Start() {}
-    virtual void End() {}
     virtual void Update() {}
 
     // Object Data

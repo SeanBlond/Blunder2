@@ -17,6 +17,9 @@ add_library(
 
     # Input
     "src/Input/GameInput.h" "src/Input/GameInput.cpp"
+
+    # Scene Management
+    "src/Scene/SceneManager.h" "src/Scene/SceneManager.cpp"
 )
 target_include_directories(OBJECTS PUBLIC include)
 

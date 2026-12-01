@@ -68,9 +68,6 @@ add_library(
     # Input System
     "src/Input/Input.h" "src/Input/Input.cpp"
     "src/Input/KeyMap.h" "src/Input/KeyMap.cpp"
-
-    # GameObjects
-    "src/GameObject/GameObjectManager.h" "src/GameObject/GameObjectManager.cpp"
     
     # Material System
     "src/Material/Uniforms.h" "src/Material/Uniform.cpp"

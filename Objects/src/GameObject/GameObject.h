@@ -2,6 +2,7 @@
 #pragma once
 
 #include <vector>
+#include <memory>
 #include <smath/smath.h>
 #include "Behavior/Behavior.h"
 
@@ -22,7 +23,9 @@ public:
     // Getters
     int getChildrenCount() const { return (int)(mpChildren.size()); }
     GameObject* getChildAtIndex(const int& index);
+    GameObject* getParent() { return mpParent; }
     ObjectUIData* getObjectUIData() { return &mUIData; }
+    bool getDestroyed() const { return mDeletionMark; }
 
     // Behavior-Related Functions
     void changeBehavior(Behavior* newBehavior);
@@ -33,17 +36,18 @@ public:
     void setParent(GameObject* parent);
     void addChild(GameObject* child);
     void removeParent();
-    void removeChild(GameObject* child);
     int findChild(GameObject* child);
-    void deleteAllChildren();
+    void removeChild(GameObject* child);
+    void Destroy();
 
 private:
     // Object Behavior (which contains the object data)
     Behavior* mpObjectBehavior = nullptr;
     ObjectUIData mUIData;
 
-    GameObject* mpParent = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE
+    GameObject* mpParent = nullptr;
     std::vector<GameObject*> mpChildren; // feel free to deallocate these tho
+    bool mDeletionMark = false;
 };
 
 

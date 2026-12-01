@@ -19,9 +19,7 @@ public:
 	// Updating Values
 	bool init()
 	{
-		mTime = SDL_GetTicksNS();
-		mPreviousTime = 0;
-
+		mPreviousTime = mTime = SDL_GetTicksNS();
 		return true;
 	}
 	void UpdateTime()

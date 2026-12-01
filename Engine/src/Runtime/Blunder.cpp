@@ -47,18 +47,18 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
     successfulInit &= ResourceManager::createInstance()->init();
     successfulInit &= mInputSystem.init();
     successfulInit &= Behavior::mInput.init();
-    successfulInit &= mObjectManager.init();
+    successfulInit &= mSceneManager.init();
     successfulInit &= mUniversalKeyMap.init(UNIVERSAL_KEYMAP_FILE);
     successfulInit &= mWindowManager.init(width, height);
 
     // Setting the root object of the hierarchy window
-    mWindowManager.getHierarchy()->setRootObject(mObjectManager.getRootObject());
+    mWindowManager.getHierarchy()->setRootObject(mSceneManager.getRootObject());
 
     // Temporarily setting the material for the material window
     mWindowManager.getMaterial()->changeMaterial(ResourceManager::getInstance()->getMaterial(4097));
 
     // Setting the information of the game object buffer
-    GraphicsDevice::getInstance()->getRenderer()->getGameObjectBuffer()->setGameObjectManager(&mObjectManager);
+    GraphicsDevice::getInstance()->getRenderer()->getGameObjectBuffer()->setSceneManager(&mSceneManager);
 
     // Returning false if failed to init
     if (!successfulInit)
@@ -89,7 +89,7 @@ void Blunder::runLoop()
         Behavior::mInput.updateMouseState();
 
         // Updating Object Behaviors
-        mObjectManager.BehaviorUpdate();
+        mSceneManager.UpdateBehaviors();
 
         // Drawing Windows
         mWindowManager.drawWindows(GraphicsDevice::getInstance()->getRenderer());
@@ -144,7 +144,7 @@ void Blunder::handleEvent(const Event& event)
         ActiveObjectChangeEvent castEvent = static_cast<const ActiveObjectChangeEvent&>(event);
 
         // Setting the new active object in the project manager
-        mObjectManager.setActiveObject(castEvent.getNewObject());
+        mSceneManager.setActiveObject(castEvent.getNewObject());
 
         // Updating the active object in the component and hierarchy window
         mWindowManager.getHierarchy()->setActiveObject(castEvent.getNewObject());
@@ -153,7 +153,7 @@ void Blunder::handleEvent(const Event& event)
     else if (event.getType() == EVENT_SOFTWARE_FOCUS_ON_ACTIVE_OBJECT)
     {
         // Getting the active object
-        GameObject* activeObject = mObjectManager.getActiveObject();
+        GameObject* activeObject = mSceneManager.getActiveObject();
 
         // Setting the viewport position and scale
         mWindowManager.getViewport()->setViewPosition(activeObject->getObjectData()->mTransform.mPosition);

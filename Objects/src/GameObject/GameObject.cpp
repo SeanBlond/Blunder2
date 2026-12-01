@@ -3,16 +3,14 @@
 // Constructor & Deconstructor definition
 GameObject::GameObject(std::string name, smath::transform2D transform)
 {
-    // Deleting the old behavior
-    delete mpObjectBehavior;
-
     // Creating a new basic one from the data
     mpObjectBehavior = new Behavior(name, transform);
 }
 GameObject::~GameObject()
 {
-    // Deallocating all children
-    deleteAllChildren();
+    // Deallocating the behavior
+    delete mpObjectBehavior;
+    mpObjectBehavior = nullptr;
 }
 
 // Getter definitions
@@ -52,14 +50,28 @@ void GameObject::changeBehavior(Behavior* newBehavior)
 
 void GameObject::setParent(GameObject* parent)
 {
-    if (this->mpParent != nullptr)
+    // Checking if the new parent is the same as the old
+    if (mpParent == parent)
+        return;
+
+    // Removing parent if not null
+    if (mpParent != nullptr)
         removeParent();
 
-    this->mpParent = parent;
-    parent->addChild(this);
+    // Setting new parent
+    mpParent = parent;
 
+    // Setting new parent info dependent on whether or not its null
     if (parent)
+    {
+        parent->addChild(this);
         getObjectData()->mTransform.mpParent = &(parent->getObjectData()->mTransform);
+    }
+    else
+    {
+        getObjectData()->mTransform.mpParent = nullptr;
+    }
+
 }
 void GameObject::addChild(GameObject* child)
 {
@@ -67,19 +79,12 @@ void GameObject::addChild(GameObject* child)
 }
 void GameObject::removeParent()
 {
+    // Returning if parent is already null
+    if (!mpParent)
+        return;
+
     mpParent->removeChild(this);
     mpParent = nullptr;
-}
-void GameObject::removeChild(GameObject* child)
-{
-    int childIndex = findChild(child);
-
-    if (childIndex == -1)
-        return;
-    else
-    {
-        mpChildren.erase(mpChildren.begin() + childIndex);
-    }
 }
 int GameObject::findChild(GameObject* child)
 {
@@ -90,12 +95,23 @@ int GameObject::findChild(GameObject* child)
     }
     return -1;
 }
-void GameObject::deleteAllChildren()
+void GameObject::removeChild(GameObject* child)
 {
-    for (GameObject* object : mpChildren)
+    // Erasing the child
+    std::erase(mpChildren, child);
+}
+void GameObject::Destroy()
+{
+    // If already marked for deletion, return out
+    if (mDeletionMark)
+        return;
+
+    // Otherwise, mark object for deletion
+    mDeletionMark = true;
+
+    // Loop through each child and destroy it
+    for (GameObject* child : mpChildren)
     {
-        delete object;
-        object = nullptr;
+        child->Destroy();
     }
-    mpChildren.clear();
 }

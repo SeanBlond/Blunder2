@@ -308,11 +308,11 @@ void GameObjectBuffer::drawBuffer(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURe
 		return;
 
     // Checking if the manager exists
-    if (!mpGameObjectManager)
+    if (!mpSceneManager)
         return;
 
 	// Checking if there are any game objects to draw
-	if (mpGameObjectManager->getRootObject()->getChildrenCount() <= 0)
+	if (mpSceneManager->getRootObject()->getChildrenCount() <= 0)
 		return;
 
 	// Checking if the display size is actually visible
@@ -462,11 +462,11 @@ void GameObjectBuffer::drawToTexture()
 		return;
 
 	// Checking if the managers exists
-	if (!mpGameObjectManager)
+	if (!mpSceneManager)
 		return;
 
 	// Checking if there are any game objects to draw
-	GameObject* rootObject = mpGameObjectManager->getRootObject();
+	GameObject* rootObject = mpSceneManager->getRootObject();
 	if (rootObject->getChildrenCount() <= 0)
 		return;
 

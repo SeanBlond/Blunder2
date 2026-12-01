@@ -3,8 +3,8 @@
 
 #include <iostream>
 #include <SDL3/SDL_gpu.h>
+#include <Objects/Objects.h>
 #include <smath/smath.h>
-#include "../../GameObject/GameObjectManager.h"
 #include "Vertices.h"
 
 // Buffer Class
@@ -27,7 +27,7 @@ public:
 	smath::Camera* getCamera() { return &mCamera; }
 
 	// Buffer-modifying functions
-	void setGameObjectManager(GameObjectManager* manager) { this->mpGameObjectManager = manager; }
+	void setSceneManager(SceneManager* manager) { this->mpSceneManager = manager; }
 	void drawBuffer(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPass* renderPass);
 
 	// Texture management functions
@@ -45,7 +45,7 @@ private:
 	SDL_GPUSampler* mpDisplaySampler = nullptr;
 
 	// Pointer to the game object manager & material manager
-	GameObjectManager* mpGameObjectManager = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE
+	SceneManager* mpSceneManager = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE
 
 	// Member for keeping track of rendering texture details
 	smath::ivec2 mDimensions;
