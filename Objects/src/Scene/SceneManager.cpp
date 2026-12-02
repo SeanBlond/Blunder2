@@ -3,14 +3,11 @@
 // Data Management functions
 bool SceneManager::init()
 {
-    // Adding a few game objects
-    GameObject* newObject1 = createGameObject("Test 1", smath::transform2D(smath::vec2(0, 0), 0, 0.0f, smath::vec2(2)));
-    GameObject* newObject2 = createGameObject("Test 2", smath::transform2D(smath::vec2(2, 0), 0, 0.0f, smath::vec2(1.5f, 1.0f)));
-    GameObject* newObject3 = createGameObject("Test 3", smath::transform2D(smath::vec2(0, 2), 0, 0.0f, smath::vec2(1.0f, 1.5f)));
+    // Setting the behavior scene manager
+    Behavior::mpSceneManager = this;
 
-    newObject2->setParent(newObject1);
-    newObject3->setParent(newObject1);
-
+    // Adding a test object
+    GameObject* newObject1 = createGameObject("Test 1", smath::transform2D(smath::vec2(0, -5), 0, 0.0f, smath::vec2(1, 2)));
     newObject1->getObjectData()->mMaterialKey = 0x1001u;
 
     // Returning true for a succesful initialization

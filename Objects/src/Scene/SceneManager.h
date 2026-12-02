@@ -23,6 +23,8 @@ public:
     // Getters
     GameObject* getRootObject() { return &mRootObject; }
     GameObject* getActiveObject() { return mpActiveObject; }
+    GameObject* getObjectAt(const int& index) { return (index < 0 || index > mpObjects.size()) ? nullptr : mpObjects[index].get(); }
+    int getObjectCount() const { return (int)(mpObjects.size()); }
 
     // Setters
     void setActiveObject(GameObject* object) { mpActiveObject = object; }

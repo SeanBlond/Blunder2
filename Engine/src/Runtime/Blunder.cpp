@@ -60,6 +60,8 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
     // Setting the information of the game object buffer
     GraphicsDevice::getInstance()->getRenderer()->getGameObjectBuffer()->setSceneManager(&mSceneManager);
 
+    mSceneManager.getRootObject()->getChildAtIndex(0)->changeBehavior(new TestBehavior());
+
     // Returning false if failed to init
     if (!successfulInit)
         return false;

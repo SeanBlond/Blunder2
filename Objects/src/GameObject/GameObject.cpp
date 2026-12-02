@@ -5,6 +5,9 @@ GameObject::GameObject(std::string name, smath::transform2D transform)
 {
     // Creating a new basic one from the data
     mpObjectBehavior = new Behavior(name, transform);
+
+    // Setting the object of the behavior
+    mpObjectBehavior->mpObject = this;
 }
 GameObject::~GameObject()
 {
@@ -46,6 +49,9 @@ void GameObject::changeBehavior(Behavior* newBehavior)
         delete mpObjectBehavior;
         mpObjectBehavior = newBehavior;
     }
+
+    // Setting the object of the new behavior
+    mpObjectBehavior->mpObject = this;
 }
 
 void GameObject::setParent(GameObject* parent)
@@ -100,7 +106,7 @@ void GameObject::removeChild(GameObject* child)
     // Erasing the child
     std::erase(mpChildren, child);
 }
-void GameObject::Destroy()
+void GameObject::destroyObject()
 {
     // If already marked for deletion, return out
     if (mDeletionMark)
@@ -112,6 +118,6 @@ void GameObject::Destroy()
     // Loop through each child and destroy it
     for (GameObject* child : mpChildren)
     {
-        child->Destroy();
+        child->destroyObject();
     }
 }

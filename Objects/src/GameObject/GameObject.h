@@ -38,7 +38,7 @@ public:
     void removeParent();
     int findChild(GameObject* child);
     void removeChild(GameObject* child);
-    void Destroy();
+    void destroyObject();
 
 private:
     // Object Behavior (which contains the object data)

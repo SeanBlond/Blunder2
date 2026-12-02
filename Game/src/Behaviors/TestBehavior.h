@@ -16,7 +16,7 @@ public:
             mVelocity.y = 0;
 
         // Jumping
-        if (mInput.getKeyDown(KEY_SPACE))
+        if (mInput.getKeyDown(KEY_W))
         {
             mVelocity.y = -JUMP_FORCE;
         }
@@ -29,6 +29,13 @@ public:
         else if (mInput.getKeyDown(KEY_D))
         {
             mVelocity.x = WALK_SPEED;
+        }
+
+        // Rock Throwing
+        if (mInput.getKeyDown(KEY_SPACE))
+        {
+            // Instantiating a new object at a point
+            InstantiateObject("ROCK", mObjectData.mTransform.mPosition + smath::vec2(0, 1), smath::vec2(0.5f));
         }
 
         // Modifying position based on velocity
