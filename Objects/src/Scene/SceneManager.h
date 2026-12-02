@@ -29,6 +29,8 @@ public:
     GameObject* getActiveObject() { return mpActiveObject; }
     GameObject* getObjectAt(const int& index) { return (index < 0 || index > mpObjects.size()) ? nullptr : mpObjects[index].get(); }
     int getObjectCount() const { return (int)(mpObjects.size()); }
+    bool getSceneRunning() const { return mSceneRunning; }
+    bool getScenePaused() const { return mScenePaused; }
 
     // Setters
     void setActiveObject(GameObject* object) { mpActiveObject = object; }

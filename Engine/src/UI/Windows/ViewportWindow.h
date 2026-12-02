@@ -34,10 +34,14 @@ public:
 
 private:
     UIQuad mViewQuad;
+    UIQuad mViewTopQuad;
     float mSensitivity = 0.1f;
     float mViewportScaleValue = 1.0f;
     smath::vec2 mViewportPosition;
     float calculateViewportScale();
+
+    bool mSceneRunning = false;
+    bool mScenePaused = false;
 };
 
 #endif // !TEST_WINDOW

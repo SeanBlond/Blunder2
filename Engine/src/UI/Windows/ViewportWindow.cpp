@@ -32,6 +32,28 @@ void ViewportWindow::createElements()
     // Deleting old elements
     removeAllElements();
 
+    // Toggle for starting/stopping the scene
+    addElement(new ImageToggle(
+        UIQuad(
+            mViewTopQuad.TopLeft(),
+            smath::vec2(mViewTopQuad.h)
+        ),
+        &mSceneRunning,
+        "Stop_Button", "Play_Button",
+        new Event(EVENT_SOFTWARE_TOGGLE_SCENE_RUNNING)
+        ));
+
+    // Toggle for pausing the scene
+    addElement(new ImageToggle(
+        UIQuad(
+            mViewTopQuad.TopLeft() + smath::vec2(mViewTopQuad.h * 1.0f, 0.0f),
+            smath::vec2(mViewTopQuad.h)
+        ),
+        &mScenePaused,
+        "Unpause_Button", "Pause_Button",
+        new Event(EVENT_SOFTWARE_TOGGLE_SCENE_PAUSED)
+        ));
+
     // Creating the viewport scroller
     addElement(new ViewportScroller(mViewQuad, this));
 }
@@ -51,13 +73,20 @@ void ViewportWindow::ResizeWindow()
 	// Making renderer easily accesible
 	GraphicsRenderer* renderer = GraphicsDevice::getInstance()->getRenderer();
 
-	// Determing display quad
+    // Determing display quad
     mViewQuad = UIQuad(
-		renderer->getUIScale() * 5 + mPosition.getXOffset(), 
-		renderer->getUIScale() * 40 + mPosition.getYOffset(),
-		mPosition.getWidth() - (renderer->getUIScale() * 10), 
-		mPosition.getHeight() - (renderer->getUIScale() * 45)
-	);
+        renderer->getUIScale() * 5 + mPosition.getXOffset(),
+        renderer->getUIScale() * 50 + mPosition.getYOffset(),
+        mPosition.getWidth() - (renderer->getUIScale() * 10),
+        mPosition.getHeight() - (renderer->getUIScale() * 50)
+    );
+
+    mViewTopQuad = UIQuad(
+        renderer->getUIScale() * 5 + mPosition.getXOffset(),
+        renderer->getUIScale() * 5 + mPosition.getYOffset(),
+        mPosition.getWidth() - (renderer->getUIScale() * 10),
+        renderer->getUIScale() * 40
+    );
 
     // Setting the size of the game objecet display
 	renderer->getGameObjectBuffer()->updateTextureSize(smath::ivec2((int)mViewQuad.w, (int)mViewQuad.h));
@@ -73,20 +102,16 @@ void ViewportWindow::DrawWindow(GraphicsRenderer* renderer)
 	// Drawing the background 
 	renderer->addRectangle(mPosition.getRect(), 0.0f, smath::Color(0.25f));
 
-	// Drawing the window title text
-	renderer->addText(mWindowName, smath::vec2(5, 25) * renderer->getUIScale() + mPosition.getOffset(), 0.01f, renderer->getTextSize(TEXT_LARGE));
-
-	// Drawing the line under the text
-	renderer->addLine(
-		smath::vec2(5, 35) * renderer->getUIScale() + mPosition.getOffset(),
-		smath::vec2(mPosition.getWidth(), 0.0f) + smath::vec2(-5, 35) * renderer->getUIScale() + mPosition.getOffset(),
-		0.01f, smath::Color(0.2f), 3.0f
-	);
-
 	// Setting the draw position of the viewport
 	renderer->getGameObjectBuffer()->getCamera()->mScale = calculateViewportScale();
 	renderer->getGameObjectBuffer()->getCamera()->mPosition = smath::vec2(0) - mViewportPosition;
 	renderer->getGameObjectBuffer()->setDisplayPosition(mViewQuad.getSDL_FRect(), 0.02f);
+
+    // Drawing the elements
+    for (UIElement* element : mpElements)
+    {
+        element->drawElement(renderer, 0.03f);
+    }
 }
 
 // Override functions (EventListener)

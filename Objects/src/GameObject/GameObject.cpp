@@ -72,7 +72,9 @@ void GameObject::changeBehavior(Behavior* newBehavior)
     // Setting the object of the new behavior
     mpObjectBehavior->mpObject = this;
 }
-void GameObject::startBehavior()
+
+// Object Runtime Function definitions
+void GameObject::startObject()
 {
     // Only starting behavior if the object is active
     if (!mObjectActive || !mpObjectBehavior)
@@ -80,7 +82,7 @@ void GameObject::startBehavior()
 
     mpObjectBehavior->Start();
 }
-void GameObject::updateBehavior()
+void GameObject::updateObject()
 {
     // Only updating behavior if the object is active
     if (!mObjectActive || !mpObjectBehavior)
@@ -89,6 +91,7 @@ void GameObject::updateBehavior()
     mpObjectBehavior->Update();
 }
 
+// Hierarchy Function definitions
 void GameObject::setParent(GameObject* parent)
 {
     // Checking if the new parent is the same as the old

@@ -26,16 +26,20 @@ void SceneManager::cleanup()
 // Scene function definitions
 void SceneManager::StartScene()
 {
+    // If scene is already running, do nothing 
+    if (mSceneRunning)
+        return;
+
     // Setting scene running to be false
     mSceneRunning = true;
 
     // Initializaing behavior time
     Behavior::mTime.init();
 
-    // Looping through all objects and calling their behavior's start function
+    // Looping through all objects and calling their start function
     for (const auto& object : mpObjects)
     {
-        object->startBehavior();
+        object->startObject();
     }
 }
 void SceneManager::UpdateScene()
@@ -54,7 +58,7 @@ void SceneManager::UpdateScene()
         // Only update objects that aren't marked to be destroyed
         if (!mpObjects[i]->getDestroyed())
         {
-            mpObjects[i]->updateBehavior();
+            mpObjects[i]->updateObject();
         }
     }
 
@@ -85,6 +89,10 @@ void SceneManager::ToggleScenePause()
 }
 void SceneManager::EndScene()
 {
+    // If scene is already ended, do nothing 
+    if (!mSceneRunning)
+        return;
+
     // Setting scene running to be false
     mSceneRunning = false;
 

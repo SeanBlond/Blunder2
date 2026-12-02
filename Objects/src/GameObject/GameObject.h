@@ -36,8 +36,10 @@ public:
     // Behavior-Related Functions
     void changeBehavior(Behavior* newBehavior);
     ObjectData* getObjectData() { return &(mpObjectBehavior->mObjectData); }
-    void startBehavior();
-    void updateBehavior();
+
+    // Object Runtime Functions
+    void startObject();
+    void updateObject();
 
     // Hierarchy Functions
     void setParent(GameObject* parent);

@@ -73,6 +73,8 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_SET_ROOT_WINDOW, this);
     EventSystem::getInstance()->addListener(EVENT_CHANGE_ACTIVE_OBJECT, this);
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_FOCUS_ON_ACTIVE_OBJECT, this);
+    EventSystem::getInstance()->addListener(EVENT_SOFTWARE_TOGGLE_SCENE_RUNNING, this);
+    EventSystem::getInstance()->addListener(EVENT_SOFTWARE_TOGGLE_SCENE_PAUSED, this);
 
     // Returning true for succesful initiailization
     return true;
@@ -160,5 +162,24 @@ void Blunder::handleEvent(const Event& event)
         // Setting the viewport position and scale
         mWindowManager.getViewport()->setViewPosition(activeObject->getObjectData()->mTransform.mPosition);
         mWindowManager.getViewport()->setViewScale(abs(activeObject->getObjectData()->mTransform.mScale.x) * 0.5f + 2);
+    }
+    else if (event.getType() == EVENT_SOFTWARE_TOGGLE_SCENE_RUNNING)
+    {
+        // Changing what to do depending on whether the scene is running
+        if (mSceneManager.getSceneRunning())
+        {
+            // Stopping the scene
+            mSceneManager.EndScene();
+        }
+        else
+        {
+            // Starting the scene
+            mSceneManager.StartScene();
+        }
+    }
+    else if (event.getType() == EVENT_SOFTWARE_TOGGLE_SCENE_PAUSED)
+    {
+        // Toggling the scene pause
+        mSceneManager.ToggleScenePause();
     }
 }
