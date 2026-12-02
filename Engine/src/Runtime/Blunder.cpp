@@ -90,8 +90,8 @@ void Blunder::runLoop()
         Behavior::mInput.updateKeyState();
         Behavior::mInput.updateMouseState();
 
-        // Updating Object Behaviors
-        mSceneManager.UpdateBehaviors();
+        // Updating Scene
+        mSceneManager.UpdateScene();
 
         // Drawing Windows
         mWindowManager.drawWindows(GraphicsDevice::getInstance()->getRenderer());

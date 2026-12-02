@@ -17,7 +17,15 @@ void Behavior::Destroy()
     // Calling the destroy function of the gameobject
     mpObject->destroyObject();
 }
-
+void Behavior::SetActive(const bool& activity)
+{
+    // Returning out if object is null
+    if (!mpObject) 
+        return; 
+    
+    // Calling the objects set active function
+    mpObject->setActive(activity);
+}
 
 // SceneManager Function definitions
 GameObject* Behavior::InstantiateObject(std::string name, smath::transform2D position)

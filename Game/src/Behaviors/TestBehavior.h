@@ -9,37 +9,22 @@ public:
 
     void Update() override
     {
-        // Accumulating gravity (when not on ground)
-        if (mObjectData.mTransform.mPosition.y <= 0)
-            mVelocity.y += GRAVITY_ACCELERATION * mTime.deltaTime();
-        else
-            mVelocity.y = 0;
-
-        // Jumping
-        if (mInput.getKeyDown(KEY_W))
-        {
-            mVelocity.y = -JUMP_FORCE;
-        }
-
         // Walking
-        if (mInput.getKeyDown(KEY_A))
+        if (mInput.getKeyHeld(KEY_A))
         {
-            mVelocity.x = -WALK_SPEED;
+            mObjectData.mTransform.mPosition.x -= WALK_SPEED * mTime.deltaTime();
         }
-        else if (mInput.getKeyDown(KEY_D))
+        else if (mInput.getKeyHeld(KEY_D))
         {
-            mVelocity.x = WALK_SPEED;
+            mObjectData.mTransform.mPosition.x += WALK_SPEED * mTime.deltaTime();
         }
 
         // Rock Throwing
         if (mInput.getKeyDown(KEY_SPACE))
         {
             // Instantiating a new object at a point
-            InstantiateObject("ROCK", mObjectData.mTransform.mPosition + smath::vec2(0, 1), smath::vec2(0.5f));
+            InstantiateObject("ROCK", mObjectData.mTransform.mPosition - smath::vec2(0, 1), smath::vec2(0.5f));
         }
-
-        // Modifying position based on velocity
-        mObjectData.mTransform.mPosition += mVelocity * mTime.deltaTime();
 
 
         if(mInput.getMouseButtonDown(MOUSE_BUTTON_LEFT))
@@ -49,9 +34,6 @@ public:
     }
 
 private:
-    const float GRAVITY_ACCELERATION = 9.8f;
-    const float JUMP_FORCE = 5;
     const float WALK_SPEED = 5.0f;
-    smath::vec2 mVelocity;
 
 };

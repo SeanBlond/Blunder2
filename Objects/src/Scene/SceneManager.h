@@ -16,9 +16,13 @@ public:
     bool init();
     void cleanup();
 
-    // Behavior Management Functions
-    void StartBehaviors();
-    void UpdateBehaviors();
+    // Functions for starting/running/pausing/ending the scene
+    void StartScene();
+    void UpdateScene();
+    void PauseScene();
+    void UnpauseScene();
+    void ToggleScenePause();
+    void EndScene();
 
     // Getters
     GameObject* getRootObject() { return &mRootObject; }
@@ -38,6 +42,9 @@ private:
     GameObject mRootObject = GameObject("ROOT");
     GameObject* mpActiveObject = nullptr;
     std::vector<std::unique_ptr<GameObject>> mpObjects;
+
+    bool mSceneRunning = false;
+    bool mScenePaused = false;
 };
 
 #endif // !SCENE_MANAGER

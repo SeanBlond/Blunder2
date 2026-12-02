@@ -50,7 +50,7 @@ void HierarchyWindow::addGroupFromObject(GameObject* object, float uiScale, floa
 			uiScale * 20,
 			uiScale * 20
 		),
-		&(object->getObjectUIData()->mVisible),
+		&(object->mUIData.mVisible),
 		"Show_True_Symbol",
 		"Show_False_Symbol"
 	));
@@ -65,7 +65,7 @@ void HierarchyWindow::addGroupFromObject(GameObject* object, float uiScale, floa
 				uiScale * 20,
 				uiScale * 20
 			),
-			&(object->getObjectUIData()->mDroppedDown),
+			&(object->mUIData.mDroppedDown),
 			"Dropdown_True_Symbol",
 			"Dropdown_False_Symbol",
 			new SoftwareRuntimeEvent(EVENT_SOFTWARE_HIERARCHY_DROPDOWN)
@@ -76,7 +76,7 @@ void HierarchyWindow::addGroupFromObject(GameObject* object, float uiScale, floa
 	mpHierarchyGroups.push_back(group);
 
 	// If the object has any children, and it is dropped down, add those children
-	if (object->getChildrenCount() > 0 && object->getObjectUIData()->mDroppedDown)
+	if (object->getChildrenCount() > 0 && object->mUIData.mDroppedDown)
 	{
 		for (int i = 0; i < object->getChildrenCount(); i++)
 		{

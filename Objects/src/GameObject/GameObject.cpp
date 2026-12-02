@@ -16,6 +16,25 @@ GameObject::~GameObject()
     mpObjectBehavior = nullptr;
 }
 
+// Setter definitions
+void GameObject::setActive(const bool& activity)
+{
+    // If the new activity is the same as the old, do nothing
+    if (activity == mObjectActive)
+        return;
+
+    // Otherwise, set the new value
+    mObjectActive = activity;
+
+    // If the new activity is true, call onEnable()
+    if (mpObjectBehavior && activity)
+        mpObjectBehavior->onEnable();
+
+    // Otherwise, call onDisable()
+    else if (mpObjectBehavior)
+        mpObjectBehavior->onDisable();
+}
+
 // Getter definitions
 GameObject* GameObject::getChildAtIndex(const int& index)
 {
@@ -52,6 +71,22 @@ void GameObject::changeBehavior(Behavior* newBehavior)
 
     // Setting the object of the new behavior
     mpObjectBehavior->mpObject = this;
+}
+void GameObject::startBehavior()
+{
+    // Only starting behavior if the object is active
+    if (!mObjectActive || !mpObjectBehavior)
+        return;
+
+    mpObjectBehavior->Start();
+}
+void GameObject::updateBehavior()
+{
+    // Only updating behavior if the object is active
+    if (!mObjectActive || !mpObjectBehavior)
+        return;
+
+    mpObjectBehavior->Update();
 }
 
 void GameObject::setParent(GameObject* parent)

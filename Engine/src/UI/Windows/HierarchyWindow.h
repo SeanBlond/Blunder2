@@ -18,7 +18,7 @@ struct HierarchyUIGroup
         mpElements.clear();
     }
 
-    bool getDroppedDown() { return (mpObject ? mpObject->getObjectUIData()->mDroppedDown : false); }
+    bool getDroppedDown() { return (mpObject ? mpObject->getUIData().mDroppedDown : false); }
 
     GameObject* mpObject = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE
     std::vector<UIElement*> mpElements;

@@ -247,7 +247,7 @@ void ComponentWindow::handleEvent(const Event& event)
 		if (mpGameObject)
 		{
 			// Setting material key
-			mpGameObject->getObjectData()->mMaterialKey = 0;
+			mpGameObject->setMaterialKey(0);
 
 			// Updating the material dropdown
 			if (mpComponentGroups.size() >= 2)
@@ -279,7 +279,7 @@ ComponentUIGroup* ComponentWindow::generateBasicGroup(GameObject* gameObject, fl
 	yPos += basicGroup->mpElements.back()->getQuad().h + uiScale * 5;
 
 	// Adding toggle for active
-	basicGroup->mpElements.push_back(new LabelledToggle(UIQuad(), "Active", &(gameObject->getObjectData()->mActive)));
+	basicGroup->mpElements.push_back(new LabelledToggle(UIQuad(), "Active", &(gameObject->mObjectActive)));
 	yPos += basicGroup->mpElements.back()->getQuad().h + uiScale * 5;
 
 	// Returning the component group

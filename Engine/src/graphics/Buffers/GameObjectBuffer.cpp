@@ -504,11 +504,11 @@ void GameObjectBuffer::drawGameObjectToTexture(GameObject* object, SDL_GPUComman
 		return;
 
 	// Checking if the object is deactive
-	if (!(object->getObjectData()->mActive))
+	if (!(object->getObjectActive()))
 		return;
 
 	// Checking if the object is hidden
-	if (!(object->getObjectUIData()->mVisible))
+	if (!(object->getUIData().mVisible))
 		return;
 
 	// Looping through each child of the game object and drawing it
@@ -522,7 +522,7 @@ void GameObjectBuffer::drawGameObjectToTexture(GameObject* object, SDL_GPUComman
 	// (The children are drawn first, so that if the parent has a material error, the children are still drawn)
 
 	// Checking if the gameobject's material is valid
-	Material* objectMaterial = ResourceManager::getInstance()->getMaterial(object->getObjectData()->mMaterialKey);
+	Material* objectMaterial = ResourceManager::getInstance()->getMaterial(object->getMaterialKey());
 	if (objectMaterial && objectMaterial->hasValidPipeline())
 	{
 		// Material is valid, binding it

@@ -11,13 +11,11 @@ class SceneManager;
 // Struct for containing the game object data that will be referenced in a behaviour
 struct ObjectData
 {
-    ObjectData(std::string objectName, smath::transform2D transform, uint16_t materialKey = 0, bool objectActive = true)
-        : mTransform(transform), mName(objectName), mMaterialKey(materialKey), mActive(objectActive) {}
+    ObjectData(std::string objectName, smath::transform2D transform)
+        : mTransform(transform), mName(objectName) {}
 
     smath::transform2D mTransform;
     std::string mName = "";
-    uint16_t mMaterialKey = 0;
-    bool mActive = true;
 };
 
 class Behavior
@@ -30,18 +28,21 @@ public:
     // Virtual Functions
     virtual void Start() {}
     virtual void Update() {}
+    virtual void onEnable() {}
+    virtual void onDisable() {}
 
     // Object Data
-    ObjectData mObjectData;    
+    ObjectData mObjectData;
 
     // Static members
     static Time mTime;
     static GameInput mInput;
 
-protected:
     // GameObject Modifier Functions
     void Destroy();
+    void SetActive(const bool& activity);
 
+protected:
     // SceneManager Functions
     GameObject* InstantiateObject(std::string name, smath::transform2D position = smath::transform2D());
     GameObject* InstantiateParentedObject(std::string name, smath::transform2D position = smath::transform2D());
@@ -58,7 +59,6 @@ private:
     // Private static reference to the scene manager
     static SceneManager* mpSceneManager; // DOES NOT OWN, DO NOT DEALLOCATE
     friend class SceneManager;
-
 };
 
 #endif // !BEHAVIOR

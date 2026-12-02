@@ -7,8 +7,8 @@ bool SceneManager::init()
     Behavior::mpSceneManager = this;
 
     // Adding a test object
-    GameObject* newObject1 = createGameObject("Test 1", smath::transform2D(smath::vec2(0, -5), 0, 0.0f, smath::vec2(1, 2)));
-    newObject1->getObjectData()->mMaterialKey = 0x1001u;
+    GameObject* newObject1 = createGameObject("Test 1", smath::transform2D(smath::vec2(0, 4), 0, 0.0f, smath::vec2(1, 2)));
+    newObject1->setMaterialKey(0x1001u);
 
     // Returning true for a succesful initialization
     return true;
@@ -22,20 +22,28 @@ void SceneManager::cleanup()
     removeAllObjects();
 }
 
-// Behavior Management Functions
-void SceneManager::StartBehaviors()
+
+// Scene function definitions
+void SceneManager::StartScene()
 {
-    // Initializing Behavior Time
+    // Setting scene running to be false
+    mSceneRunning = true;
+
+    // Initializaing behavior time
     Behavior::mTime.init();
 
     // Looping through all objects and calling their behavior's start function
     for (const auto& object : mpObjects)
     {
-        object->getBehavior()->Start();
+        object->startBehavior();
     }
 }
-void SceneManager::UpdateBehaviors()
+void SceneManager::UpdateScene()
 {
+    // If scene is not running or paused, do nothing
+    if (!mSceneRunning || mScenePaused)
+        return;
+
     // Updating Behavior Time
     Behavior::mTime.UpdateTime();
 
@@ -46,12 +54,41 @@ void SceneManager::UpdateBehaviors()
         // Only update objects that aren't marked to be destroyed
         if (!mpObjects[i]->getDestroyed())
         {
-            mpObjects[i]->getBehavior()->Update();
+            mpObjects[i]->updateBehavior();
         }
     }
 
     // Calling the cleanup function for destroyed objets
     cleanupDestroyedObjects();
+}
+void SceneManager::PauseScene()
+{
+    // TODO: DO TIMEY-WIMEY STUFF
+
+    // Set scene paused to be true
+    mScenePaused = true;
+}
+void SceneManager::UnpauseScene()
+{
+    // TODO: DO TIMEY-WIMEY STUFF
+
+    // Set scene paused to be false
+    mScenePaused = false;
+}
+void SceneManager::ToggleScenePause()
+{
+    // Toggling the scene pause based on value
+    if (mScenePaused)
+        UnpauseScene();
+    else
+        PauseScene();
+}
+void SceneManager::EndScene()
+{
+    // Setting scene running to be false
+    mSceneRunning = false;
+
+    // TODO: Implement storing initial game objects so the ones created/destroyed during runtime are reset
 }
 
 // GameObject Creation/Addition/Removal
