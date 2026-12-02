@@ -67,14 +67,16 @@ void SceneManager::UpdateScene()
 }
 void SceneManager::PauseScene()
 {
-    // TODO: DO TIMEY-WIMEY STUFF
+    // Pausing behavior time
+    Behavior::mTime.Pause();
 
     // Set scene paused to be true
     mScenePaused = true;
 }
 void SceneManager::UnpauseScene()
 {
-    // TODO: DO TIMEY-WIMEY STUFF
+    // Unpausing behavior time
+    Behavior::mTime.Unpause();
 
     // Set scene paused to be false
     mScenePaused = false;
