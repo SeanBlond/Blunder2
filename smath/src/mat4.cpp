@@ -69,6 +69,21 @@ namespace smath
         return *this;
     }
 
+    // Matrix multiplier operator
+    vec4 mat4::operator*(const smath::vec4& vec) const
+    {
+        float tempVec[4];
+        for (int row = 0; row < 4; ++row)
+        {
+            tempVec[row]  = vec.x * (*this)(row, 0);
+            tempVec[row] += vec.y * (*this)(row, 1);
+            tempVec[row] += vec.z * (*this)(row, 2);
+            tempVec[row] += vec.w * (*this)(row, 3);
+        }
+
+        return smath::vec4(tempVec[0], tempVec[1], tempVec[2], tempVec[3]);
+    }
+
     // * ---------------- *
     // |  mat4 functions  |
     // * ---------------- *

@@ -22,5 +22,8 @@ add_library(
 
     # Camera
     "src/camera.h" "src/camera.cpp"
+
+    # Random
+    "src/random.h" "src/random.cpp"
 )
 target_include_directories(SMATH PUBLIC include)

@@ -500,7 +500,7 @@ void GameObjectBuffer::drawToTexture()
 void GameObjectBuffer::drawGameObjectToTexture(GameObject* object, SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPass* renderPass, int& depth)
 {
 	// Checking for depth of the game objects checked
-	if (--depth <= 0)
+	if (depth <= 0)
 		return;
 
 	// Checking if the object is deactive
@@ -510,6 +510,10 @@ void GameObjectBuffer::drawGameObjectToTexture(GameObject* object, SDL_GPUComman
 	// Checking if the object is hidden
 	if (!(object->getUIData().mVisible))
 		return;
+
+	// If the object has children, increase depth
+	if (object->getChildrenCount() > 0)
+		depth--;
 
 	// Looping through each child of the game object and drawing it
 	for (int i = 0; i < object->getChildrenCount(); i++)

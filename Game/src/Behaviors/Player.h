@@ -2,10 +2,10 @@
 #include <Objects/Objects.h>
 #include <smath/smath.h>
 
-class TestBehavior : public Behavior
+class PlayerBehavior : public Behavior
 {
 public:
-    TestBehavior() : Behavior() {}
+    PlayerBehavior() : Behavior() {}
 
     void Update() override
     {
@@ -25,15 +25,9 @@ public:
             // Instantiating a new object at a point
             InstantiateObject("ROCK", mObjectData.mTransform.mPosition - smath::vec2(0, 1), smath::vec2(0.5f));
         }
-
-
-        if(mInput.getMouseButtonDown(MOUSE_BUTTON_LEFT))
-        {
-            std::cout << "Mouse down at: " << mInput.getMousePosition() << std::endl;
-        }
     }
 
 private:
-    const float WALK_SPEED = 5.0f;
+    const float WALK_SPEED = 8.0f;
 
 };

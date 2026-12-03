@@ -20,6 +20,9 @@ namespace smath
 
         mat4& operator=(const mat4& aMat);
 
+        // Matrix multiplier operator
+        vec4 operator*(const smath::vec4& vec) const;
+
         // Accessor operators
         float& operator()(int row, int col) { return mData[row * 4 + col]; }
         const float& operator()(int row, int col) const { return mData[row * 4 + col]; }

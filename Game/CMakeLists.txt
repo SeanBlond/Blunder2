@@ -6,7 +6,7 @@ add_library(
     "src/Game.cpp"
 
     # Behaviors
-    "src/Behaviors/TestBehavior.h"
+    
 
-)
+ "src/Behaviors/Player.h" "src/Behaviors/BirdDropping.h")
 target_include_directories(GAME PUBLIC include)

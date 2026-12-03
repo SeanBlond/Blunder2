@@ -40,6 +40,7 @@ public:
     // Object Runtime Functions
     void startObject();
     void updateObject();
+    void endObject();
 
     // Hierarchy Functions
     void setParent(GameObject* parent);
@@ -52,13 +53,13 @@ public:
 private:
     // Object Behavior (which contains the object data)
     Behavior* mpObjectBehavior = nullptr;
-    ObjectUIData mUIData;
-    uint16_t mMaterialKey = 0;
-    bool mObjectActive = true;
-
     GameObject* mpParent = nullptr;
     std::vector<GameObject*> mpChildren; // feel free to deallocate these tho
+    ObjectUIData mUIData;
+    bool mObjectActive = true;
     bool mDeletionMark = false;
+    bool mBehaviorStarted = false;
+    uint16_t mMaterialKey = 0;
 
     // Making the windows a friend so it can access info on the object
     friend class ComponentWindow;

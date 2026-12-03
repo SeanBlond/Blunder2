@@ -1,1 +1,5 @@
-#include "../../src/Behaviors/TestBehavior.h"
+#include "../../src/Behaviors/Player.h"
+#include "../../src/Behaviors/Rock.h"
+#include "../../src/Behaviors/Bird.h"
+#include "../../src/Behaviors/BirdDropping.h"
+#include "../../src/Behaviors/BirdSpawner.h"

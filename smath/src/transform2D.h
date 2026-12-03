@@ -31,6 +31,14 @@ namespace smath
 		void addScaleX(float scale) { this->mScale.x += scale; }
 		void addScaleY(float scale) { this->mScale.y += scale; }
 
+		// Getters
+		smath::vec2 getWorldPosition()
+		{
+			smath::vec4 posVector = smath::vec4(mPosition, 0.0f, 1.0f);
+			if (mpParent) { posVector = mpParent->getParentTransformMatrix() * posVector; }
+			return smath::vec2(posVector.x, posVector.y);
+		}
+
 		// Functions
 		transform2D& operator=(const transform2D& transform)
 		{

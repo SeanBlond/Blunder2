@@ -7,7 +7,8 @@ bool SceneManager::init()
     Behavior::mpSceneManager = this;
 
     // Adding a test object
-    GameObject* newObject1 = createGameObject("Test 1", smath::transform2D(smath::vec2(0, 4), 0, 0.0f, smath::vec2(1, 2)));
+    GameObject* newObject1 = createGameObject("Bird Spawner", smath::transform2D(smath::vec2(0, -3), 0, 0.0f, smath::vec2(0.1f)));
+    GameObject* newObject2 = createGameObject("Player", smath::transform2D(smath::vec2(0, 4), 0, 0.0f, smath::vec2(1, 2)));
     newObject1->setMaterialKey(0x1001u);
 
     // Returning true for a succesful initialization
@@ -36,10 +37,15 @@ void SceneManager::StartScene()
     // Initializaing behavior time
     Behavior::mTime.init();
 
-    // Looping through all objects and calling their start function
-    for (const auto& object : mpObjects)
+    // Storing the number of objects at the beginning of the start so newly created ones aren't started when they might not be ready yet
+    size_t count = mpObjects.size();
+    for (size_t i = 0; i < count; ++i)
     {
-        object->startObject();
+        // Only start objects that aren't marked to be destroyed
+        if (!mpObjects[i]->getDestroyed())
+        {
+            mpObjects[i]->startObject();
+        }
     }
 }
 void SceneManager::UpdateScene()
@@ -97,6 +103,12 @@ void SceneManager::EndScene()
 
     // Setting scene running to be false
     mSceneRunning = false;
+
+    // Looping through all objects and calling their end function
+    for (const auto& object : mpObjects)
+    {
+        object->endObject();
+    }
 
     // TODO: Implement storing initial game objects so the ones created/destroyed during runtime are reset
 }

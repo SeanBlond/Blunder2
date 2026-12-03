@@ -49,6 +49,10 @@ GameObject* GameObject::getChildAtIndex(const int& index)
 // Behavior-Related Function definitions
 void GameObject::changeBehavior(Behavior* newBehavior)
 {
+    // If the new behavior is the same as the old, return out
+    if (newBehavior == mpObjectBehavior)
+        return;
+
     // If the new behavior is null, create a new one from the old
     if (!newBehavior)
     {
@@ -69,6 +73,9 @@ void GameObject::changeBehavior(Behavior* newBehavior)
         mpObjectBehavior = newBehavior;
     }
 
+    // Setting behavior started to be false
+    mBehaviorStarted = false;
+
     // Setting the object of the new behavior
     mpObjectBehavior->mpObject = this;
 }
@@ -76,9 +83,12 @@ void GameObject::changeBehavior(Behavior* newBehavior)
 // Object Runtime Function definitions
 void GameObject::startObject()
 {
-    // Only starting behavior if the object is active
-    if (!mObjectActive || !mpObjectBehavior)
+    // Only starting behavior if the object is active and not already started
+    if ((!mObjectActive || !mpObjectBehavior) || mBehaviorStarted)
         return;
+
+    // Marking the behavior as started
+    mBehaviorStarted = true;
 
     mpObjectBehavior->Start();
 }
@@ -88,7 +98,19 @@ void GameObject::updateObject()
     if (!mObjectActive || !mpObjectBehavior)
         return;
 
+    // Calling start if the behvaior has not yet been started
+    if (!mBehaviorStarted)
+    {
+        mBehaviorStarted = true;
+        mpObjectBehavior->Start();
+    }
+
     mpObjectBehavior->Update();
+}
+void GameObject::endObject()
+{
+    // Resetting behavior started boolean to false
+    mBehaviorStarted = false;
 }
 
 // Hierarchy Function definitions
