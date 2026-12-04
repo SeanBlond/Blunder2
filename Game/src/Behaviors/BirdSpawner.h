@@ -50,6 +50,12 @@ public:
         mBirdsInPlay++;
     }
 
+
+    Behavior* clone() const override
+    {
+        return new BirdSpawnerBehavior(*this);
+    }
+
 private:
     int mWaveNumber = 0;
     int mBirdsInPlay = 0;

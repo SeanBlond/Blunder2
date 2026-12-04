@@ -47,6 +47,7 @@ public:
     GameObject* createGameObject(std::string name, smath::transform2D transform = smath::transform2D());
     void removeAllObjects();
     void cleanupDestroyedObjects();
+    GameObject* createRuntimeGameObject(std::string name, smath::transform2D transform = smath::transform2D());
 
 private:
     GameObject mRootObject = GameObject("ROOT");
@@ -57,7 +58,7 @@ private:
     GameObject mRuntimeRootObject = GameObject("RUNTIME_ROOT");
     GameObject* mpRuntimeActiveObject = nullptr;
     std::vector<std::unique_ptr<GameObject>> mpRuntimeObjects;
-    GameObject* createRuntimeObject(const GameObject* refObject);
+    GameObject* convertToRuntimeObject(const GameObject* refObject);
     void generateRuntimeObjects();
     void clearRuntimeObjects();
 

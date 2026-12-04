@@ -166,7 +166,7 @@ void SceneManager::cleanupDestroyedObjects()
 }
 
 // Runtime Object Function definitions
-GameObject* SceneManager::createRuntimeObject(const GameObject* refObject)
+GameObject* SceneManager::convertToRuntimeObject(const GameObject* refObject)
 {
     // Creating a unique game object from the data of the referenced objecet
     std::unique_ptr<GameObject> newObject = std::make_unique<GameObject>(*refObject);
@@ -184,7 +184,10 @@ GameObject* SceneManager::createRuntimeObject(const GameObject* refObject)
 
     // Copying behavior data
     if (refObject->mpObjectBehavior)
-        objectPtr->mpObjectBehavior = new Behavior(*(refObject->mpObjectBehavior));
+    {
+        objectPtr->mpObjectBehavior = refObject->mpObjectBehavior->clone();
+        objectPtr->mpObjectBehavior->mpObject = objectPtr;
+    }
     else
         objectPtr->mpObjectBehavior = nullptr;
 
@@ -192,7 +195,7 @@ GameObject* SceneManager::createRuntimeObject(const GameObject* refObject)
     for (GameObject* child : refObject->mpChildren)
     {
         // Creating the runtime object
-        GameObject* runtimeChild = createRuntimeObject(child);
+        GameObject* runtimeChild = convertToRuntimeObject(child);
 
         // Setting the runtime child to have this object as a parent
         runtimeChild->setParent(objectPtr);
@@ -209,7 +212,7 @@ void SceneManager::generateRuntimeObjects()
     // Looping through each root object child and creating runtime objects from them and their children
     for (int i = 0; i < mRootObject.getChildrenCount(); i++)
     {
-        createRuntimeObject(mRootObject.getChildAtIndex(i));
+        convertToRuntimeObject(mRootObject.getChildAtIndex(i));
     }
 }
 void SceneManager::clearRuntimeObjects()
@@ -219,4 +222,19 @@ void SceneManager::clearRuntimeObjects()
 
     // Resetting the children count of the root object
     mRuntimeRootObject.mpChildren.clear();
+}
+GameObject* SceneManager::createRuntimeGameObject(std::string name, smath::transform2D transform)
+{
+    // Creating a unique game object and storing its pointer
+    std::unique_ptr<GameObject> newObject = std::make_unique<GameObject>(name, transform);
+    GameObject* objectPtr = newObject.get();
+
+    // Appending the new object to the vector
+    mpRuntimeObjects.push_back(std::move(newObject));
+
+    // Setting the game objects parent to be the root
+    objectPtr->setParent(&mRuntimeRootObject);
+
+    // Returning the new object's pointer
+    return objectPtr;
 }

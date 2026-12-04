@@ -33,6 +33,12 @@ public:
         }
     }
 
+
+    Behavior* clone() const override
+    {
+        return new BirdDroppingBehavior(*this);
+    }
+
 private:
     const float GRAVITY = 20.0f;
     const float GROUND_LEVEL = 5.0f;

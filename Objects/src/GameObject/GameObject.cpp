@@ -4,7 +4,7 @@
 GameObject::GameObject(std::string name, smath::transform2D transform)
 {
     // Creating a new basic one from the data
-    mpObjectBehavior = new Behavior(name, transform);
+    mpObjectBehavior = new BaseBehavior(name, transform);
 
     // Setting the object of the behavior
     mpObjectBehavior->mpObject = this;
@@ -57,7 +57,7 @@ void GameObject::changeBehavior(Behavior* newBehavior)
     if (!newBehavior)
     {
         // Creating the basic behavior
-        Behavior* newBehavior = new Behavior(mpObjectBehavior->mObjectData);
+        Behavior* newBehavior = new BaseBehavior(mpObjectBehavior->mObjectData);
 
         // Deleting and assigning the new behavior
         delete mpObjectBehavior;

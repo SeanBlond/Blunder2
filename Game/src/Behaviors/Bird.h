@@ -69,6 +69,11 @@ public:
         newBirdDropping->changeBehavior(new BirdDroppingBehavior());
     }
 
+    Behavior* clone() const override
+    {
+        return new BirdBehavior(*this);
+    }
+
 private:
     const smath::vec2 X_BOUNDS = smath::vec2(-10, 10);
     const smath::vec2 Y_BOUNDS = smath::vec2(-1, 1);

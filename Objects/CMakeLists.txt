@@ -11,6 +11,7 @@ add_library(
     # GameObject - Behavior
     "src/GameObject/Behavior/Behavior.h" 
     "src/GameObject/Behavior/Behavior.cpp"
+    "src/GameObject/Behavior/BaseBehavior.h"
 
     # Time
     "src/Time/Time.h"

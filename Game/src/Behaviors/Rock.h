@@ -17,5 +17,11 @@ public:
 
     }
 
+
+    Behavior* clone() const override
+    {
+        return new RockBehavior(*this);
+    }
+
 private:
 };

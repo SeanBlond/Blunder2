@@ -5,6 +5,7 @@
 #include <memory>
 #include <smath/smath.h>
 #include "Behavior/Behavior.h"
+#include "Behavior/BaseBehavior.h"
 
 struct ObjectUIData
 {

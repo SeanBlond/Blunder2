@@ -27,6 +27,12 @@ public:
         }
     }
 
+
+    Behavior* clone() const override
+    {
+        return new PlayerBehavior(*this);
+    }
+
 private:
     const float WALK_SPEED = 8.0f;
 

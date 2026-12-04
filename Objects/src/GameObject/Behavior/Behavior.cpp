@@ -35,7 +35,7 @@ GameObject* Behavior::InstantiateObject(std::string name, smath::transform2D pos
         return nullptr;
 
     // Otherwise, create a object from the info provided
-    GameObject* newObject = mpSceneManager->createGameObject(name, position);
+    GameObject* newObject = mpSceneManager->createRuntimeGameObject(name, position);
 
     // Returning the new object
     return newObject;
@@ -47,7 +47,7 @@ GameObject* Behavior::InstantiateParentedObject(std::string name, smath::transfo
         return nullptr;
 
     // Otherwise, create a object from the info provided
-    GameObject* newObject = mpSceneManager->createGameObject(name, position);
+    GameObject* newObject = mpSceneManager->createRuntimeGameObject(name, position);
 
     // Setting the new object's parent
     newObject->setParent(mpObject);

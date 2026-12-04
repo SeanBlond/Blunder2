@@ -31,6 +31,9 @@ public:
     virtual void onEnable() {}
     virtual void onDisable() {}
 
+    // Pure Virtual Function for cloning a behavior
+    virtual Behavior* clone() const = 0;
+
     // Object Data
     ObjectData mObjectData;
 
