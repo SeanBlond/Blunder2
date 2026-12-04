@@ -153,7 +153,10 @@ void Blunder::handleEvent(const Event& event)
         ActiveObjectChangeEvent castEvent = static_cast<const ActiveObjectChangeEvent&>(event);
 
         // Setting the new active object in the project manager
-        mSceneManager.setActiveObject(castEvent.getNewObject());
+        if (mSceneManager.getSceneRunning())
+            mSceneManager.setRuntimeActiveObject(castEvent.getNewObject());
+        else
+            mSceneManager.setActiveObject(castEvent.getNewObject());
 
         // Updating the active object in the component & hierarchy windows
         mWindowManager.getHierarchy()->setActiveObject(castEvent.getNewObject());
@@ -180,7 +183,6 @@ void Blunder::handleEvent(const Event& event)
             mWindowManager.getHierarchy()->setRootObject(mSceneManager.getRootObject());
             mWindowManager.getHierarchy()->setActiveObject(mSceneManager.getActiveObject());
             mWindowManager.getComponents()->updateGameObject(mSceneManager.getActiveObject());
-
         }
         else
         {
