@@ -175,11 +175,22 @@ void Blunder::handleEvent(const Event& event)
         {
             // Stopping the scene
             mSceneManager.EndScene();
+
+            // Updating the hierarchy and component windows
+            mWindowManager.getHierarchy()->setRootObject(mSceneManager.getRootObject());
+            mWindowManager.getHierarchy()->setActiveObject(mSceneManager.getActiveObject());
+            mWindowManager.getComponents()->updateGameObject(mSceneManager.getActiveObject());
+
         }
         else
         {
             // Starting the scene
             mSceneManager.StartScene();
+
+            // Updating the hierarchy and component windows
+            mWindowManager.getHierarchy()->setRootObject(mSceneManager.getRuntimeRootObject());
+            mWindowManager.getHierarchy()->setActiveObject(mSceneManager.getRuntimeActiveObject());
+            mWindowManager.getComponents()->updateGameObject(mSceneManager.getRuntimeActiveObject());
         }
     }
     else if (event.getType() == EVENT_SOFTWARE_TOGGLE_SCENE_PAUSED)

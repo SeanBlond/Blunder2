@@ -201,6 +201,12 @@ GameObject* SceneManager::convertToRuntimeObject(const GameObject* refObject)
         runtimeChild->setParent(objectPtr);
     }
 
+    // Checking if the newly created object should be the active object
+    if (refObject == mpActiveObject)
+    {
+        mpRuntimeActiveObject = objectPtr;
+    }
+
     // Returning the new object's pointer
     return objectPtr;
 }

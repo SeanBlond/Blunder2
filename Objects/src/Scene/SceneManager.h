@@ -31,9 +31,9 @@ public:
     int getObjectCount() const { return (int)(mpObjects.size()); }
 
     // Getters (Runtime Objects)
-    GameObject* geRuntimetRootObject() { return &mRuntimeRootObject; }
-    GameObject* geRuntimetActiveObject() { return mpRuntimeActiveObject; }
-    GameObject* geRuntimetObjectAt(const int& index) { return (index < 0 || index > mpRuntimeObjects.size()) ? nullptr : mpRuntimeObjects[index].get(); }
+    GameObject* getRuntimeRootObject() { return &mRuntimeRootObject; }
+    GameObject* getRuntimeActiveObject() { return mpRuntimeActiveObject; }
+    GameObject* getRuntimeObjectAt(const int& index) { return (index < 0 || index > mpRuntimeObjects.size()) ? nullptr : mpRuntimeObjects[index].get(); }
     int getRuntimeObjectCount() const { return (int)(mpRuntimeObjects.size()); }
 
     // Misc. Getters
