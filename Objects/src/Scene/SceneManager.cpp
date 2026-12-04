@@ -6,11 +6,6 @@ bool SceneManager::init()
     // Setting the behavior scene manager
     Behavior::mpSceneManager = this;
 
-    // Adding a test object
-    GameObject* newObject1 = createGameObject("Bird Spawner", smath::transform2D(smath::vec2(0, -3), 0, 0.0f, smath::vec2(0.1f)));
-    GameObject* newObject2 = createGameObject("Player", smath::transform2D(smath::vec2(0, 4), 0, 0.0f, smath::vec2(1, 2)));
-    newObject1->setMaterialKey(0x1001u);
-
     // Returning true for a succesful initialization
     return true;
 }
@@ -21,6 +16,7 @@ void SceneManager::cleanup()
 
     // Deleting all game objects
     removeAllObjects();
+    clearRuntimeObjects();
 }
 
 
@@ -34,17 +30,20 @@ void SceneManager::StartScene()
     // Setting scene running to be false
     mSceneRunning = true;
 
+    // Generating the runtime objects
+    generateRuntimeObjects();
+
     // Initializaing behavior time
     Behavior::mTime.init();
 
     // Storing the number of objects at the beginning of the start so newly created ones aren't started when they might not be ready yet
-    size_t count = mpObjects.size();
+    size_t count = mpRuntimeObjects.size();
     for (size_t i = 0; i < count; ++i)
     {
         // Only start objects that aren't marked to be destroyed
-        if (!mpObjects[i]->getDestroyed())
+        if (!mpRuntimeObjects[i]->getDestroyed())
         {
-            mpObjects[i]->startObject();
+            mpRuntimeObjects[i]->startObject();
         }
     }
 }
@@ -58,13 +57,13 @@ void SceneManager::UpdateScene()
     Behavior::mTime.UpdateTime();
 
     // Storing the number of objects at the beginning of the frame so newly created ones aren't updated at creation
-    size_t count = mpObjects.size();
+    size_t count = mpRuntimeObjects.size();
     for (size_t i = 0; i < count; ++i)
     {
         // Only update objects that aren't marked to be destroyed
-        if (!mpObjects[i]->getDestroyed())
+        if (!mpRuntimeObjects[i]->getDestroyed())
         {
-            mpObjects[i]->updateObject();
+            mpRuntimeObjects[i]->updateObject();
         }
     }
 
@@ -105,12 +104,13 @@ void SceneManager::EndScene()
     mSceneRunning = false;
 
     // Looping through all objects and calling their end function
-    for (const auto& object : mpObjects)
+    for (const auto& object : mpRuntimeObjects)
     {
         object->endObject();
     }
 
-    // TODO: Implement storing initial game objects so the ones created/destroyed during runtime are reset
+    // Clearing out the runtime objects
+    clearRuntimeObjects();
 }
 
 // GameObject Creation/Addition/Removal
@@ -133,11 +133,14 @@ void SceneManager::removeAllObjects()
 {
     // Clearing the vector
     mpObjects.clear();
+
+    // Resetting the children count of the root object
+    mRootObject.mpChildren.clear();
 }
 void SceneManager::cleanupDestroyedObjects()
 {
     // Looping through every objects and checking if it is destroyed
-    for (const auto& object : mpObjects)
+    for (const auto& object : mpRuntimeObjects)
     {
         // If destroyed, unlink parent
         if (object->getDestroyed())
@@ -154,10 +157,66 @@ void SceneManager::cleanupDestroyedObjects()
 
     // Erasing all objects marked for deletion
     std::erase_if(
-        mpObjects,
+        mpRuntimeObjects,
         [](const std::unique_ptr<GameObject>& object) 
         {
             return object->getDestroyed();
         }
     );
+}
+
+// Runtime Object Function definitions
+GameObject* SceneManager::createRuntimeObject(const GameObject* refObject)
+{
+    // Creating a unique game object from the data of the referenced objecet
+    std::unique_ptr<GameObject> newObject = std::make_unique<GameObject>(*refObject);
+    GameObject* objectPtr = newObject.get();
+
+    // Appending the new object to the vector
+    mpRuntimeObjects.push_back(std::move(newObject));
+
+    // Setting the game objects parent to be the root
+    objectPtr->mpParent = nullptr;
+    objectPtr->setParent(&mRuntimeRootObject);
+
+    // Clearing reference to non-runtime children
+    objectPtr->mpChildren.clear();
+
+    // Copying behavior data
+    if (refObject->mpObjectBehavior)
+        objectPtr->mpObjectBehavior = new Behavior(*(refObject->mpObjectBehavior));
+    else
+        objectPtr->mpObjectBehavior = nullptr;
+
+    // Looping through the non-runtime children and creating runtime versions of them
+    for (GameObject* child : refObject->mpChildren)
+    {
+        // Creating the runtime object
+        GameObject* runtimeChild = createRuntimeObject(child);
+
+        // Setting the runtime child to have this object as a parent
+        runtimeChild->setParent(objectPtr);
+    }
+
+    // Returning the new object's pointer
+    return objectPtr;
+}
+void SceneManager::generateRuntimeObjects()
+{
+    // Clearing runtime objects first
+    clearRuntimeObjects();
+
+    // Looping through each root object child and creating runtime objects from them and their children
+    for (int i = 0; i < mRootObject.getChildrenCount(); i++)
+    {
+        createRuntimeObject(mRootObject.getChildAtIndex(i));
+    }
+}
+void SceneManager::clearRuntimeObjects()
+{
+    // Clearing the runtime objects vector
+    mpRuntimeObjects.clear();
+
+    // Resetting the children count of the root object
+    mRuntimeRootObject.mpChildren.clear();
 }

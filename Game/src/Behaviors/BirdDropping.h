@@ -12,6 +12,9 @@ public:
         // Setting the drop timer
         mDropTimer = 0.0f;
 
+        // Setting initial velocity value
+        mVelocity = 2.0f;
+
     }
     void Update() override
     {

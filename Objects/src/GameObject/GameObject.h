@@ -64,6 +64,7 @@ private:
     // Making the windows a friend so it can access info on the object
     friend class ComponentWindow;
     friend class HierarchyWindow;
+    friend class SceneManager;
 };
 
 

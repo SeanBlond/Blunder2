@@ -459,16 +459,33 @@ void GameObjectBuffer::drawToTexture()
 
 	// If either depth or color texture are null, return out
 	if (!mpTargetColorTexture || !mpTargetDepthTexture)
+	{
+		// End render pass and submit command buffer
+		SDL_EndGPURenderPass(renderPass);
+		SDL_SubmitGPUCommandBuffer(commandBuffer);
 		return;
+	}
 
 	// Checking if the managers exists
 	if (!mpSceneManager)
+	{
+		// End render pass and submit command buffer
+		SDL_EndGPURenderPass(renderPass);
+		SDL_SubmitGPUCommandBuffer(commandBuffer);
 		return;
+	}
+
+	// Getting the right root object
+	GameObject* rootObject = (mpSceneManager->getSceneRunning() ? mpSceneManager->geRuntimetRootObject() : mpSceneManager->getRootObject());
 
 	// Checking if there are any game objects to draw
-	GameObject* rootObject = mpSceneManager->getRootObject();
 	if (rootObject->getChildrenCount() <= 0)
+	{
+		// End render pass and submit command buffer
+		SDL_EndGPURenderPass(renderPass);
+		SDL_SubmitGPUCommandBuffer(commandBuffer);
 		return;
+	}
 
 	// Binding the vertex buffer
 	SDL_GPUBufferBinding vertexBinding =

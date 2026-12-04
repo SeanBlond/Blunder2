@@ -24,11 +24,19 @@ public:
     void ToggleScenePause();
     void EndScene();
 
-    // Getters
+    // Getters (Base Objects)
     GameObject* getRootObject() { return &mRootObject; }
     GameObject* getActiveObject() { return mpActiveObject; }
     GameObject* getObjectAt(const int& index) { return (index < 0 || index > mpObjects.size()) ? nullptr : mpObjects[index].get(); }
     int getObjectCount() const { return (int)(mpObjects.size()); }
+
+    // Getters (Runtime Objects)
+    GameObject* geRuntimetRootObject() { return &mRuntimeRootObject; }
+    GameObject* geRuntimetActiveObject() { return mpRuntimeActiveObject; }
+    GameObject* geRuntimetObjectAt(const int& index) { return (index < 0 || index > mpRuntimeObjects.size()) ? nullptr : mpRuntimeObjects[index].get(); }
+    int getRuntimeObjectCount() const { return (int)(mpRuntimeObjects.size()); }
+
+    // Misc. Getters
     bool getSceneRunning() const { return mSceneRunning; }
     bool getScenePaused() const { return mScenePaused; }
 
@@ -44,6 +52,14 @@ private:
     GameObject mRootObject = GameObject("ROOT");
     GameObject* mpActiveObject = nullptr;
     std::vector<std::unique_ptr<GameObject>> mpObjects;
+
+    // Runtime Object stuff
+    GameObject mRuntimeRootObject = GameObject("RUNTIME_ROOT");
+    GameObject* mpRuntimeActiveObject = nullptr;
+    std::vector<std::unique_ptr<GameObject>> mpRuntimeObjects;
+    GameObject* createRuntimeObject(const GameObject* refObject);
+    void generateRuntimeObjects();
+    void clearRuntimeObjects();
 
     bool mSceneRunning = false;
     bool mScenePaused = false;

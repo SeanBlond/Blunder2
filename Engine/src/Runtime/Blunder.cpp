@@ -51,17 +51,21 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
     successfulInit &= mUniversalKeyMap.init(UNIVERSAL_KEYMAP_FILE);
     successfulInit &= mWindowManager.init(width, height);
 
-    // Setting the root object of the hierarchy window
-    mWindowManager.getHierarchy()->setRootObject(mSceneManager.getRootObject());
-
     // Temporarily setting the material for the material window
     mWindowManager.getMaterial()->changeMaterial(ResourceManager::getInstance()->getMaterial(4097));
 
     // Setting the information of the game object buffer
     GraphicsDevice::getInstance()->getRenderer()->getGameObjectBuffer()->setSceneManager(&mSceneManager);
 
-    mSceneManager.getRootObject()->getChildAtIndex(0)->changeBehavior(new BirdSpawnerBehavior());
-    mSceneManager.getRootObject()->getChildAtIndex(1)->changeBehavior(new PlayerBehavior());
+    // Adding some objects
+    GameObject* newObject1 = mSceneManager.createGameObject("Bird Spawner", smath::transform2D(smath::vec2(0, -3), 0, 0.0f, smath::vec2(0.1f)));
+    GameObject* newObject2 = mSceneManager.createGameObject("Player", smath::transform2D(smath::vec2(0, 4), 0, 0.0f, smath::vec2(1, 2)));
+    newObject1->setMaterialKey(0x1001u);
+    newObject1->changeBehavior(new BirdSpawnerBehavior());
+    newObject2->changeBehavior(new PlayerBehavior());
+
+    // Setting the scene manager reference in the hierarchy window
+    mWindowManager.getHierarchy()->setRootObject(mSceneManager.getRootObject());
 
     // Returning false if failed to init
     if (!successfulInit)
@@ -151,7 +155,7 @@ void Blunder::handleEvent(const Event& event)
         // Setting the new active object in the project manager
         mSceneManager.setActiveObject(castEvent.getNewObject());
 
-        // Updating the active object in the component and hierarchy window
+        // Updating the active object in the component & hierarchy windows
         mWindowManager.getHierarchy()->setActiveObject(castEvent.getNewObject());
         mWindowManager.getComponents()->updateGameObject(castEvent.getNewObject());
     }

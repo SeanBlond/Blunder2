@@ -41,8 +41,8 @@ private:
 	// Software Managers
 	WindowManager mWindowManager;
 	InputSystem mInputSystem;
-	SceneManager mSceneManager;
 	KeyMap mUniversalKeyMap;
+	SceneManager mSceneManager;
 
 	// Constant filepaths
 	const std::string UI_TEXTURE_ATLAS_COORDS = "resources/UI/UITextureAtlasCoords.txt";
