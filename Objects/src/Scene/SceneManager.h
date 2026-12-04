@@ -5,6 +5,23 @@
 #include <memory>
 #include "../GameObject/GameObject.h"
 
+class ActiveObject
+{
+public:
+    ActiveObject(GameObject* object = nullptr) : mpObject(object) {}
+
+    // Getters
+    GameObject* getObject() { return mpObject; }
+    bool getDeallocated() { return (mpObject == nullptr); }
+
+    // Setters/Modifiers
+    void setObject(GameObject* object) { mpObject = object; }
+    void deleteObject() { setObject(nullptr); }
+
+private:
+    GameObject* mpObject = nullptr;
+};
+
 class SceneManager
 {
 public:
@@ -26,17 +43,20 @@ public:
 
     // Getters (Base Objects)
     GameObject* getRootObject() { return &mRootObject; }
-    GameObject* getActiveObject() { return mpActiveObject; }
+    ActiveObject* getActiveObject() { return &mpActiveObject; }
     GameObject* getObjectAt(const int& index) { return (index < 0 || index > mpObjects.size()) ? nullptr : mpObjects[index].get(); }
     int getObjectCount() const { return (int)(mpObjects.size()); }
 
     // Getters (Runtime Objects)
     GameObject* getRuntimeRootObject() { return &mRuntimeRootObject; }
-    GameObject* getRuntimeActiveObject() { return mpRuntimeActiveObject; }
+    ActiveObject* getRuntimeActiveObject() { return &mpRuntimeActiveObject; }
     GameObject* getRuntimeObjectAt(const int& index) { return (index < 0 || index > mpRuntimeObjects.size()) ? nullptr : mpRuntimeObjects[index].get(); }
     int getRuntimeObjectCount() const { return (int)(mpRuntimeObjects.size()); }
+    bool getRuntimeObjectsChanged();
 
     // Misc. Getters
+    GameObject* getCurrentRootObject() { return (mSceneRunning ? &mRuntimeRootObject : &mRootObject); }
+    ActiveObject* getCurrentActiveObject() { return (mSceneRunning ? &mpRuntimeActiveObject : &mpActiveObject); }
     bool getSceneRunning() const { return mSceneRunning; }
     bool getScenePaused() const { return mScenePaused; }
 
@@ -52,13 +72,15 @@ public:
 
 private:
     GameObject mRootObject = GameObject("ROOT");
-    GameObject* mpActiveObject = nullptr;
+    ActiveObject mpActiveObject;
     std::vector<std::unique_ptr<GameObject>> mpObjects;
 
     // Runtime Object stuff
     GameObject mRuntimeRootObject = GameObject("RUNTIME_ROOT");
-    GameObject* mpRuntimeActiveObject = nullptr;
+    ActiveObject mpRuntimeActiveObject;
     std::vector<std::unique_ptr<GameObject>> mpRuntimeObjects;
+    bool mRuntimeObjectsChanged = false;
+
     GameObject* convertToRuntimeObject(const GameObject* refObject);
     void generateRuntimeObjects();
     void clearRuntimeObjects();

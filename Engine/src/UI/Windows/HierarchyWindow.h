@@ -29,15 +29,16 @@ class HierarchyWindow : public UIWindow, public EventListener
 {
 public:
     // Constructor(s)
-    HierarchyWindow(GameObject* rootObject, GameObject* activeObject, float width, float height, float xoffset, float yoffset)
-        : mpRootObject(rootObject), mpActiveObject(activeObject), UIWindow(width, height, xoffset, yoffset, "Hierarchy") {}
-    HierarchyWindow(GameObject* rootObject, GameObject* activeObject)
-        : mpRootObject(rootObject), mpActiveObject(activeObject), UIWindow(0, 0, 0, 0, "Hierarchy") {}
+    HierarchyWindow(SceneManager* sceneManager, float width, float height, float xoffset, float yoffset)
+        : mpSceneManager(sceneManager), UIWindow(width, height, xoffset, yoffset, "Hierarchy") {}
+    HierarchyWindow(SceneManager* sceneManager)
+        : mpSceneManager(sceneManager), UIWindow(0, 0, 0, 0, "Hierarchy") {}
     ~HierarchyWindow() { removeAllHierarchyGroups(); }
 
-    // Setters
-    void setActiveObject(GameObject* object) { this->mpActiveObject = object; }
-    void setRootObject(GameObject* object) { this->mpRootObject = object;  generateHierarchyGroups(); }
+    // Object Related Functions
+    void setSceneManager(SceneManager* sceneManager) { this->mpSceneManager = sceneManager; updateRootObject(); }
+    void updateRootObject();
+    GameObject* getActiveObject();
 
     // HierarchyGroup & Element related functions (some overrides)
     void removeAllHierarchyGroups();
@@ -56,8 +57,8 @@ public:
     void handleEvent(const Event& event) override;
 
 private:
+    SceneManager* mpSceneManager = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE
     GameObject* mpRootObject = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE
-    GameObject* mpActiveObject = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE
     std::vector<HierarchyUIGroup*> mpHierarchyGroups;
     const float INDENT_SCALE = 20.0f;
 };

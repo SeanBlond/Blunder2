@@ -28,7 +28,7 @@ void ComponentWindow::generateComponentGroups()
 	removeAllComponentGroups();
 
 	// Checking if the referenced GameObject is valid
-	if (!mpGameObject)
+	if (!mpActiveObject || mpActiveObject->getDeallocated())
 		return;
 
 	// Making Renderer & UI scale more accessible
@@ -39,28 +39,28 @@ void ComponentWindow::generateComponentGroups()
 	float yPos = 40 * uiScale + mPosition.getYOffset();
 
 	// Creating the basic group
-	ComponentUIGroup* basicGroup = generateBasicGroup(mpGameObject, uiScale, yPos);
+	ComponentUIGroup* basicGroup = generateBasicGroup(mpActiveObject->getObject(), uiScale, yPos);
 	if (basicGroup)
 		addComponentGroup(basicGroup);
 
 	// Creating the transform group
-	ComponentUIGroup* transformGroup = generateTransformGroup(mpGameObject, uiScale, yPos);
+	ComponentUIGroup* transformGroup = generateTransformGroup(mpActiveObject->getObject(), uiScale, yPos);
 	if (transformGroup)
 		addComponentGroup(transformGroup);
 
 	// Creating the material group
-	ComponentUIGroup* materialGroup = generateMaterialGroup(mpGameObject, uiScale, yPos);
+	ComponentUIGroup* materialGroup = generateMaterialGroup(mpActiveObject->getObject(), uiScale, yPos);
 	if (materialGroup)
 		addComponentGroup(materialGroup);
 }
-void ComponentWindow::updateGameObject(GameObject* newObject)
+void ComponentWindow::updateActiveObject(ActiveObject* newObject)
 {
 	// Checking if the new game object is the same as the old
-	if (mpGameObject == newObject)
+	if (mpActiveObject == newObject)
 		return;
 
 	// Setting new game object reference, then creating ui for it
-	mpGameObject = newObject;
+	mpActiveObject = newObject;
 	generateComponentGroups();
 	updateComponentGroupPositions();
 }
@@ -96,8 +96,8 @@ void ComponentWindow::updateComponentGroupPositions()
 
 				// Setting position
 				element->setQuad(UIQuad(
-						smath::vec2(mPosition.getXOffset() + 10 * uiScale, yPos),
-						smath::vec2(mPosition.getWidth() - 20 * uiScale, 40 * uiScale)
+					smath::vec2(mPosition.getXOffset() + 10 * uiScale, yPos),
+					smath::vec2(mPosition.getWidth() - 20 * uiScale, 40 * uiScale)
 				));
 
 				// Updating interactable
@@ -200,6 +200,14 @@ void ComponentWindow::DrawWindow(GraphicsRenderer* renderer)
 	float uiScale = renderer->getUIScale();
 	float yPos = 40 * uiScale + mPosition.getYOffset();
 
+	// Checking if the active object has been deallocated
+	if (mpComponentGroups.size() > 0 && (mpActiveObject && mpActiveObject->getDeallocated()))
+	{
+		// Destroy UI and return out
+		removeAllComponentGroups();
+		return;
+	}
+
 	// Looping through each component group and drawing it
 	for (ComponentUIGroup* compGroup : mpComponentGroups)
 	{
@@ -244,10 +252,10 @@ void ComponentWindow::handleEvent(const Event& event)
 	else if (event.getType() == EVENT_SOFTWARE_REMOVE_MATERIAL)
 	{
 		// Setting the gameobjects material to be null (if the objet exists)
-		if (mpGameObject)
+		if (mpActiveObject->getObject())
 		{
 			// Setting material key
-			mpGameObject->setMaterialKey(0);
+			mpActiveObject->getObject()->setMaterialKey(0);
 
 			// Updating the material dropdown
 			if (mpComponentGroups.size() >= 2)

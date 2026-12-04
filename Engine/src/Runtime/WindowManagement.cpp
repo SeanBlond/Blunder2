@@ -12,7 +12,7 @@ bool WindowManager::init(const unsigned int& width, const unsigned int& height)
 
 	// Creating the default windows
 	mpViewport = new ViewportWindow();
-	mpHierarchy = new HierarchyWindow(nullptr, nullptr);
+	mpHierarchy = new HierarchyWindow(nullptr);
 	mpExplorerer = new TestWindow();
 	mpComponents = new ComponentWindow(nullptr);
 	mpMaterial = new MaterialWindow(nullptr);

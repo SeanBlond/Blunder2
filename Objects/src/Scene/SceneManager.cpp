@@ -113,6 +113,22 @@ void SceneManager::EndScene()
     clearRuntimeObjects();
 }
 
+// Getter Definitions
+bool SceneManager::getRuntimeObjectsChanged()
+{ 
+    // This is really poor design, but I'm too stubborn to add the Event system to the object library, so womp womp
+    
+    // If runtime objects has changed, set it back to false then return true
+    if (mRuntimeObjectsChanged)
+    {
+        mRuntimeObjectsChanged = false;
+        return true;
+    }
+
+    // Otherwise, return false
+    return false;
+}
+
 // GameObject Creation/Addition/Removal
 GameObject* SceneManager::createGameObject(std::string name, smath::transform2D transform)
 {
@@ -156,13 +172,21 @@ void SceneManager::cleanupDestroyedObjects()
     }
 
     // Erasing all objects marked for deletion
-    std::erase_if(
-        mpRuntimeObjects,
-        [](const std::unique_ptr<GameObject>& object) 
+    for (int i = mpRuntimeObjects.size() - 1; i > 0; i--)
+    {
+        if (mpRuntimeObjects[i]->getDestroyed())
         {
-            return object->getDestroyed();
+            // Checking if the active object is being deleted
+            if (mpRuntimeObjects[i].get() == mpRuntimeActiveObject.getObject())
+                mpRuntimeActiveObject.deleteObject();
+
+            // Erasing the object
+            mpRuntimeObjects.erase(mpRuntimeObjects.begin() + i);
+
+            // Marking objects as having changed
+            mRuntimeObjectsChanged = true;
         }
-    );
+    }
 }
 
 // Runtime Object Function definitions
@@ -202,7 +226,7 @@ GameObject* SceneManager::convertToRuntimeObject(const GameObject* refObject)
     }
 
     // Checking if the newly created object should be the active object
-    if (refObject == mpActiveObject)
+    if (refObject == mpActiveObject.getObject())
     {
         mpRuntimeActiveObject = objectPtr;
     }
@@ -240,6 +264,9 @@ GameObject* SceneManager::createRuntimeGameObject(std::string name, smath::trans
 
     // Setting the game objects parent to be the root
     objectPtr->setParent(&mRuntimeRootObject);
+
+    // Marking objects as having changed
+    mRuntimeObjectsChanged = true;
 
     // Returning the new object's pointer
     return objectPtr;

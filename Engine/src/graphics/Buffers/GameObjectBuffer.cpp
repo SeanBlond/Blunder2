@@ -476,7 +476,7 @@ void GameObjectBuffer::drawToTexture()
 	}
 
 	// Getting the right root object
-	GameObject* rootObject = (mpSceneManager->getSceneRunning() ? mpSceneManager->getRuntimeRootObject() : mpSceneManager->getRootObject());
+	GameObject* rootObject = mpSceneManager->getCurrentRootObject();
 
 	// Checking if there are any game objects to draw
 	if (rootObject->getChildrenCount() <= 0)

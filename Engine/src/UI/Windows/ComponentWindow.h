@@ -29,17 +29,17 @@ class ComponentWindow : public UIWindow, public EventListener
 {
 public:
     // Constructor(s)
-    ComponentWindow(GameObject* gameObject, float width, float height, float xoffset, float yoffset)
-        : mpGameObject(gameObject), UIWindow(width, height, xoffset, yoffset, "Components") {}
-    ComponentWindow(GameObject* gameObject)
-        : mpGameObject(gameObject), UIWindow(0, 0, 0, 0, "Components") {}
-    ~ComponentWindow() { removeAllComponentGroups();  }
+    ComponentWindow(ActiveObject* gameObject, float width, float height, float xoffset, float yoffset)
+        : mpActiveObject(gameObject), UIWindow(width, height, xoffset, yoffset, "Components") {}
+    ComponentWindow(ActiveObject* gameObject)
+        : mpActiveObject(gameObject), UIWindow(0, 0, 0, 0, "Components") {}
+    ~ComponentWindow() { removeAllComponentGroups(); }
 
     // Component & Element related functions (some overrides)
     void removeAllComponentGroups();
     void addComponentGroup(ComponentUIGroup* componentGroup);
     void generateComponentGroups();
-    void updateGameObject(GameObject* newObject);
+    void updateActiveObject(ActiveObject* newObject);
     void updateComponentGroupPositions();
     UIElement* getElementAtPos(smath::ivec2 position) override;
 
@@ -52,14 +52,14 @@ public:
     // Override functions (EventListener)
     void handleEvent(const Event& event) override;
 
+private:
+    ActiveObject* mpActiveObject = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE
+    std::vector<ComponentUIGroup*> mpComponentGroups;
+
     // Component Generation functions
     ComponentUIGroup* generateBasicGroup(GameObject* gameObject, float uiScale, float& yPos);
     ComponentUIGroup* generateTransformGroup(GameObject* gameObject, float uiScale, float& yPos);
     ComponentUIGroup* generateMaterialGroup(GameObject* gameObject, float uiScale, float& yPos);
-
-private:
-    GameObject* mpGameObject = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE
-    std::vector<ComponentUIGroup*> mpComponentGroups;
 };
 
 #endif // !COMPONENT_WINDOW

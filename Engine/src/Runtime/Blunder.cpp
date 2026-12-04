@@ -65,7 +65,7 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
     newObject2->changeBehavior(new PlayerBehavior());
 
     // Setting the scene manager reference in the hierarchy window
-    mWindowManager.getHierarchy()->setRootObject(mSceneManager.getRootObject());
+    mWindowManager.getHierarchy()->setSceneManager(&mSceneManager);
 
     // Returning false if failed to init
     if (!successfulInit)
@@ -159,13 +159,16 @@ void Blunder::handleEvent(const Event& event)
             mSceneManager.setActiveObject(castEvent.getNewObject());
 
         // Updating the active object in the component & hierarchy windows
-        mWindowManager.getHierarchy()->setActiveObject(castEvent.getNewObject());
-        mWindowManager.getComponents()->updateGameObject(castEvent.getNewObject());
+        mWindowManager.getComponents()->updateActiveObject(mSceneManager.getCurrentActiveObject());
     }
     else if (event.getType() == EVENT_SOFTWARE_FOCUS_ON_ACTIVE_OBJECT)
     {
         // Getting the active object
-        GameObject* activeObject = mSceneManager.getActiveObject();
+        GameObject* activeObject = mSceneManager.getActiveObject()->getObject();
+
+        // If there is no active object, do nothing
+        if (!activeObject)
+            return;
 
         // Setting the viewport position and scale
         mWindowManager.getViewport()->setViewPosition(activeObject->getObjectData()->mTransform.mPosition);
@@ -175,25 +178,13 @@ void Blunder::handleEvent(const Event& event)
     {
         // Changing what to do depending on whether the scene is running
         if (mSceneManager.getSceneRunning())
-        {
-            // Stopping the scene
-            mSceneManager.EndScene();
-
-            // Updating the hierarchy and component windows
-            mWindowManager.getHierarchy()->setRootObject(mSceneManager.getRootObject());
-            mWindowManager.getHierarchy()->setActiveObject(mSceneManager.getActiveObject());
-            mWindowManager.getComponents()->updateGameObject(mSceneManager.getActiveObject());
-        }
+            mSceneManager.EndScene(); // Stopping the scene
         else
-        {
-            // Starting the scene
-            mSceneManager.StartScene();
+            mSceneManager.StartScene(); // Starting the scene
 
-            // Updating the hierarchy and component windows
-            mWindowManager.getHierarchy()->setRootObject(mSceneManager.getRuntimeRootObject());
-            mWindowManager.getHierarchy()->setActiveObject(mSceneManager.getRuntimeActiveObject());
-            mWindowManager.getComponents()->updateGameObject(mSceneManager.getRuntimeActiveObject());
-        }
+        // Updating the hierarchy and component windows
+        mWindowManager.getHierarchy()->updateRootObject();
+        mWindowManager.getComponents()->updateActiveObject(mSceneManager.getCurrentActiveObject());
     }
     else if (event.getType() == EVENT_SOFTWARE_TOGGLE_SCENE_PAUSED)
     {

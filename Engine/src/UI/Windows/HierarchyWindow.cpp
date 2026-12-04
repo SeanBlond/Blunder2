@@ -143,6 +143,17 @@ UIElement* HierarchyWindow::getElementAtPos(smath::ivec2 position)
 	return nullptr;
 }
 
+// Object related functions & definitions
+void HierarchyWindow::updateRootObject() 
+{ 
+	this->mpRootObject = (mpSceneManager ? mpSceneManager->getCurrentRootObject() : nullptr); 
+	generateHierarchyGroups(); 
+}
+GameObject* HierarchyWindow::getActiveObject()
+{
+	return (mpSceneManager ? mpSceneManager->getCurrentActiveObject()->getObject() : nullptr);
+}
+
 // Override function definitions (UIWindow)
 void HierarchyWindow::OpenWindow() 
 {
@@ -188,11 +199,20 @@ void HierarchyWindow::DrawWindow(GraphicsRenderer* renderer)
 		0.01f, smath::Color(0.2f)
 	);
 
+	// Checking if the objects have changed
+	if (mpSceneManager && mpSceneManager->getRuntimeObjectsChanged())
+	{
+		// Regenerating hierarchy if the objects have changed
+		generateHierarchyGroups();
+
+		// It's a darn shame I can only think to do this in the draw loop :(
+	}
+
 	// Drawing all the hieerarchy groups
 	for (HierarchyUIGroup* group : mpHierarchyGroups)
 	{
 		// Checking if the group's object is the active object
-		if (group->mpObject == mpActiveObject)
+		if (getActiveObject() == group->mpObject)
 		{
 			// Drawing a light rectangle around the object
 			renderer->addRectangle(group->mQuad.getSDL_FRect(), 0.02f, smath::Color(0.25f));
