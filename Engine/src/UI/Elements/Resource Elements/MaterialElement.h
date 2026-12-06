@@ -11,6 +11,10 @@ public:
         : mMaterialKey(materialKey), UIResource(quad, "MATERIAL", UI_FOLDER) { updateName(); }
 
     // Override Functions (UIResource)
+    void deleteResource() override
+    {
+        std::cout << "DELTE MATERIAL " << mMaterialKey << std::endl;
+    }
     void updateName() override
     {
         // Try to get the material name with the key

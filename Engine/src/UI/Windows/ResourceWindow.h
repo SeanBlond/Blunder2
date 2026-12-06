@@ -30,6 +30,7 @@ private:
 
     ExplorerState mState = EXPLORER_BASE;
     UIQuad mExplorerQuad;
+    UIResource* mpSelectedResource = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE
 
     // Private functions for spawning explorer states
     void createBaseFolders();

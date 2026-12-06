@@ -79,6 +79,8 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_FOCUS_ON_ACTIVE_OBJECT, this);
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_TOGGLE_SCENE_RUNNING, this);
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_TOGGLE_SCENE_PAUSED, this);
+    EventSystem::getInstance()->addListener(EVENT_SOFTWARE_MATERIAL_OPEN, this);
+
 
     // Returning true for succesful initiailization
     return true;
@@ -181,5 +183,16 @@ void Blunder::handleEvent(const Event& event)
     {
         // Toggling the scene pause
         mSceneManager.ToggleScenePause();
+    }
+    else if (event.getType() == EVENT_SOFTWARE_MATERIAL_OPEN)
+    {
+        // Casting the event
+        const IntValueEvent castEvent = static_cast<const IntValueEvent&>(event);
+
+        // Getting the material
+        Material* newMaterial = ResourceManager::getInstance()->getMaterial(castEvent.getIntValue());
+
+        // Setting the new active material
+        mWindowManager.getMaterial()->changeMaterial(newMaterial);
     }
 }

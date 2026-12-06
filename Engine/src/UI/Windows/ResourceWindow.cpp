@@ -3,6 +3,12 @@
 // Element related functions
 void ResourceWindow::createBaseFolders()
 {
+	// Resetting selected resource
+	if (mpSelectedResource)
+	{
+		mpSelectedResource->setSelected(false);
+		mpSelectedResource = nullptr;
+	}
 	// Clearing elements
 	removeAllElements();
 
@@ -21,6 +27,12 @@ void ResourceWindow::createBaseFolders()
 }
 void ResourceWindow::createShaderElements()
 {
+	// Resetting selected resource
+	if (mpSelectedResource)
+	{
+		mpSelectedResource->setSelected(false);
+		mpSelectedResource = nullptr;
+	}
 	// Clearing elements
 	removeAllElements();
 
@@ -35,6 +47,12 @@ void ResourceWindow::createShaderElements()
 }
 void ResourceWindow::createMaterialElements()
 {
+	// Resetting selected resource
+	if (mpSelectedResource)
+	{
+		mpSelectedResource->setSelected(false);
+		mpSelectedResource = nullptr;
+	}
 	// Clearing elements
 	removeAllElements();
 
@@ -85,12 +103,13 @@ void ResourceWindow::addEvents()
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_MATERIAL_OPEN, this);
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_SHADER_OPEN, this);
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_RETURN_BASE_FOLDERS, this);
+	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_SELECT_RESOURCE, this);
 }
 
 // Override functions (UIWindow)
 void ResourceWindow::OpenWindow()
 {
-
+	// Does nothing yet
 }
 void ResourceWindow::CloseWindow() 
 {
@@ -107,8 +126,22 @@ void ResourceWindow::ResizeWindow()
 		mPosition.getWidth() - (uiScale * 10), mPosition.getHeight() - (uiScale * 45)
 	);
 
-	// Creating base folders
-	createBaseFolders();
+
+	// Checking which ui to generate
+	switch (mState)
+	{
+	case EXPLORER_BASE:
+		createBaseFolders();
+		break;
+
+	case EXPLORER_SHADERS:
+		createShaderElements();
+		break;
+
+	case EXPLORER_MATERIALS:
+		createMaterialElements();
+		break;
+	}
 }
 void ResourceWindow::DrawWindow(GraphicsRenderer* renderer) 
 {
@@ -185,5 +218,21 @@ void ResourceWindow::handleEvent(const Event& event)
 	{
 		mState = ResourceWindow::EXPLORER_BASE;
 		createBaseFolders();
+	}
+	else if (event.getType() == EVENT_SOFTWARE_SELECT_RESOURCE)
+	{
+		// Casting the event
+		const ResourceSelectionEvent castEvent = static_cast<const ResourceSelectionEvent&>(event);
+
+		// Resetting the old selected resource's boolean (if it still exists)
+		if (mpSelectedResource)
+			mpSelectedResource->setSelected(false);
+
+		// Setting the new selected resource
+		mpSelectedResource = castEvent.getResource();
+
+		// If the selected resource isn't null, set it's selected bool
+		if (mpSelectedResource)
+			mpSelectedResource->setSelected(true);
 	}
 }

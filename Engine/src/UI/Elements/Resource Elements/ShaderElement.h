@@ -11,6 +11,10 @@ public:
         : mShaderKey(shaderKey), UIResource(quad, "SHADER", UI_FOLDER) {  updateName(); }
 
     // Override Functions (UIResource)
+    void deleteResource() override
+    {
+        std::cout << "DELTE SHADER " << mShaderKey << std::endl;
+    }
     void updateName() override
     {
         // Try to get the shadercode name

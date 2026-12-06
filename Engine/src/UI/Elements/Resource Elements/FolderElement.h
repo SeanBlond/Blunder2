@@ -14,6 +14,7 @@ public:
         : mFolderType(type), UIResource(quad, (type == UI_FOLDER_RETURN ? "Return" : (type == UI_FOLDER_SHADER ? "Shaders" : "Materials")), UI_FOLDER) {}
 
     // Override Functions (UIResource)
+    void deleteResource() override {} // Does Nothing
     void updateName() override {} // Does Nothing
     void clickAction() override
     {

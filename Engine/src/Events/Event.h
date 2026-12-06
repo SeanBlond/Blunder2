@@ -45,6 +45,7 @@ enum EventType
     EVENT_SOFTWARE_MATERIAL_OPEN,
     EVENT_SOFTWARE_SHADER_OPEN,
     EVENT_SOFTWARE_RETURN_BASE_FOLDERS,
+    EVENT_SOFTWARE_SELECT_RESOURCE,
 };
 
 
@@ -269,4 +270,24 @@ public:
 
 private:
     GameObject* mpNewObject = nullptr; // DO NOT OWN, DO NOT DEALLOCATE
+};
+
+
+// * -------------------------- *
+// |  Resource Selection Event  |
+// * -------------------------- *
+class UIResource;
+class ResourceSelectionEvent : public Event
+{
+public:
+
+    // Constructor
+    ResourceSelectionEvent(UIResource* resource) : Event(EVENT_SOFTWARE_SELECT_RESOURCE), mpResource(resource) {}
+
+    // Getters
+    UIResource* getResource() const { return mpResource; }
+
+
+private:
+    UIResource* mpResource = nullptr; // DO NOT OWN, DO NOT DEALLOCATE
 };

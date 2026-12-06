@@ -18,12 +18,21 @@ void UIResource::onRelease(MouseClickData clickData)
         // Calling the click action of the child class
         clickAction();
     }
+    else
+    {
+        // Setting new active resource
+        EventSystem::getInstance()->fire(ResourceSelectionEvent(this));
+    }
 
     // Storing new time
     mFirstClickTime = newClick;
 }
 void UIResource::drawElement(GraphicsRenderer* renderer, float layerOffset)
 {
+    // If the element is selected, draw a surrounding box
+    if (mSelected)
+        renderer->addRectangleOutline(mQuad.getSDL_FRect(), layerOffset, smath::Color(0.75f), 2.0f);
+
     // Drawing the element symbol
     drawElementSymbol(renderer, mSymbolQuad, layerOffset + 0.01f);
 

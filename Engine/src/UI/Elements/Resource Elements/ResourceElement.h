@@ -23,6 +23,10 @@ public:
     UIResource(UIQuad quad, std::string name, UIResourceType type) : mName(name), mType(type), UIElement(quad, UI_RESOURCE) { generateInteractable(); updateSymbolQuad(); }
     ~UIResource() {}
 
+    // Selected Setter/Getter
+    void setSelected(bool value) { mSelected = value; }
+    bool getSelected() const { return mSelected; }
+
     // Override Functions (UIElement)
     void generateInteractable() override;
     void onRelease(MouseClickData clickData) override;
@@ -32,6 +36,7 @@ public:
     void updateSymbolQuad();
     
     // Pure virtual functions
+    virtual void deleteResource() = 0;
     virtual void updateName() = 0;
     virtual void clickAction() = 0;
     virtual void drawElementSymbol(GraphicsRenderer* renderer, const UIQuad& symbolQuad, const float& layerOffset) = 0;
@@ -44,6 +49,7 @@ private:
     UIQuad mSymbolQuad;
     inline static float msDoubleClickLimit = 0.5f; // Allows for a 0.5 second delay between double clicks
     float mFirstClickTime = -1.0f;
+    bool mSelected = false;
 };
 
 #endif // !RESOURCE_ELEMENT
