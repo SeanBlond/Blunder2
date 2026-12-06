@@ -40,7 +40,7 @@ void MaterialManager::cleanup()
 SDL_GPUGraphicsPipeline* MaterialManager::generateBasicPipeline()
 {
 	// Creating the vertex shader
-	HLSLCompilationResult vertShader = ShaderCross::getInstance()->createShaderFromHLSLCode(GraphicsDevice::getInstance()->getDevice(), Material::getBaseVertexCode(), SDL_SHADERCROSS_SHADERSTAGE_VERTEX);
+	HLSLCompilationResult vertShader = ShaderCross::getInstance()->createShaderFromHLSLCode(GraphicsDevice::getInstance()->getDevice(), MaterialWrapper::getBaseVertexCode(), SDL_SHADERCROSS_SHADERSTAGE_VERTEX);
 	if (!(vertShader.shaderExists()))
 	{
 		std::cout << "Failed to create Material Manager base vertex shader with errors: " << SDL_GetError() << std::endl;
@@ -202,7 +202,7 @@ void MaterialManager::loadMaterialsFromFile()
 			continue; // Key already used, skip over this material
 
 		// Otherwise, create a new material and (should it not be null) add it to the map
-		Material* newMaterial = createMaterialFromFilename(materialFilename);
+		MaterialWrapper* newMaterial = createMaterialFromFilename(materialFilename);
 		if (!newMaterial) { continue; }
 		newMaterial->generateGraphicsPipeline();
 		mpMaterialsMap.insert({ readValue, newMaterial });
@@ -220,13 +220,13 @@ void MaterialManager::saveMaterialsToFile()
 	for (auto pair : mpMaterialsMap)
 	{
 		// Saving the material
-		pair.second->saveMaterialToFile();
+		pair.second->getMaterial()->saveMaterialToFile();
 
 		// Storing the material map data
-		outputFile << pair.first << ' ' << pair.second->getMaterialFilename() << std::endl;
+		outputFile << pair.first << ' ' << pair.second->getMaterial()->getMaterialFilename() << std::endl;
 	}
 }
-Material* MaterialManager::createMaterialFromFilename(const std::string& filename)
+MaterialWrapper* MaterialManager::createMaterialFromFilename(const std::string& filename)
 {
 	// Creating a filestream from the filepath
 	std::ifstream inputFile(getMaterialFilepath(filename));
@@ -407,11 +407,11 @@ Material* MaterialManager::createMaterialFromFilename(const std::string& filenam
 	inputFile.close();
 
 	// Returning the new material
-	return newMaterial;
+	return new MaterialWrapper(newMaterial);
 }
 
 // Materials map function definitions
-bool MaterialManager::addMaterial(Material* newMat)
+/*bool MaterialManager::addMaterial(Material* newMat)
 {
     // If the material is null, return out
     if (!newMat)
@@ -425,13 +425,13 @@ bool MaterialManager::addMaterial(Material* newMat)
         mpMaterialsMap.insert({ (uint16_t)newKey, newMat });
 
 	return (newKey != 0);
-}
+}*/
 void MaterialManager::removeMaterial(uint16_t matKey)
 {
 	// Attempting to erase a material at a key (that might or might not exist)
 	mpMaterialsMap.erase(matKey);
 }
-Material* MaterialManager::getMaterial(uint16_t matKey)
+MaterialWrapper* MaterialManager::getMaterial(uint16_t matKey)
 {
     // Finding the material (if it exists)
     auto material = mpMaterialsMap.find(matKey);

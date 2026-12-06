@@ -18,7 +18,7 @@ public:
     void updateName() override
     {
         // Try to get the material name with the key
-        Material* material = ResourceManager::getInstance()->getMaterial(mMaterialKey);
+        MaterialWrapper* material = ResourceManager::getInstance()->getMaterial(mMaterialKey);
 
         // If the material is null, set invalid resourfec name and return out
         if (!material)
@@ -28,7 +28,7 @@ public:
         }
 
         // Otherwise, update name to match the materials
-        mName = material->getName();
+        mName = material->getMaterial()->getName();
     }
     void clickAction() override
     {

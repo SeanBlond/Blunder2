@@ -22,9 +22,9 @@ public:
 	void cleanup();
 
 	// Material Manager Functions
-	Material* getMaterial(uint16_t materialID);
+	MaterialWrapper* getMaterial(uint16_t materialID);
 	SDL_GPUGraphicsPipeline* getBasicMaterialPipeline();
-	bool addMaterial(Material* material);
+	//bool addMaterial(Material* material);
 	void removeMaterial(uint16_t materialID);
 	MaterialManager* getMaterialManager() { return &mMaterialManager; }
 

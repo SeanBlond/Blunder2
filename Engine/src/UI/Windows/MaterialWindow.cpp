@@ -1,7 +1,7 @@
 #include "MaterialWindow.h"
 
 // Functions for generating UI
-void MaterialWindow::changeMaterial(Material* material)
+void MaterialWindow::changeMaterial(MaterialWrapper* material)
 {
     // Checking if the material is the same as the old one
     if (material == mpMaterial)
@@ -38,9 +38,9 @@ void MaterialWindow::createMaterialElements()
     yPos += uiScale * 45;
 
     // Looping through each uniform in the material and adding it
-    for (int i = 0; i < mpMaterial->getUniformCount(); i++)
+    for (int i = 0; i < mpMaterial->getMaterial()->getUniformCount(); i++)
     {
-        Uniform* uniform = mpMaterial->getUniformAtIndex(i);
+        Uniform* uniform = mpMaterial->getMaterial()->getUniformAtIndex(i);
 
         // If the uniform is null, skip
         if (!uniform)
@@ -106,15 +106,15 @@ void MaterialWindow::createMaterialSettings()
     UIElement* nameTextEntry = new TextEntry(UIQuad(
         smath::vec2(mPosition.getXOffset() + uiScale * 10, yPos),
         smath::vec2(mPosition.getWidth() - 80 * uiScale, 40 * uiScale)),
-        mpMaterial->getNameAddress()
+        mpMaterial->getMaterial()->getNameAddress()
     );
     addElement(nameTextEntry);
     yPos += nameTextEntry->getQuad().h + uiScale * 5;
 
     // Looping through each uniform in the material and creating settings for it
-    for (int i = 0; i < mpMaterial->getUniformCount(); i++)
+    for (int i = 0; i < mpMaterial->getMaterial()->getUniformCount(); i++)
     {
-        Uniform* uniform = mpMaterial->getUniformAtIndex(i);
+        Uniform* uniform = mpMaterial->getMaterial()->getUniformAtIndex(i);
 
         // Adding a integer value for the uniform type
         mpUniformTypes.push_back((!uniform ? 0 : new int(uniform->getType())));
@@ -266,7 +266,7 @@ void MaterialWindow::DrawWindow(GraphicsRenderer* renderer)
     if (!mIsEditing && mpMaterial)
     {
         renderer->addText(
-            mpMaterial->getName(),
+            mpMaterial->getMaterial()->getName(),
             mPosition.getOffset() + smath::vec2(renderer->getUIScale() * 10, renderer->getUIScale() * 55), 0.04f, renderer->getTextSize(TEXT_NORMAL),
             smath::Color(1), TEXT_H_LEFT, TEXT_V_TOP
         );
@@ -310,11 +310,11 @@ void MaterialWindow::handleEvent(const Event& event)
         if (mpMaterial)
         {
             // Checking if the new uniform type is the same as the previous
-            if (newType == mpMaterial->getUniformAtIndex(castEvent.getIntValue())->getType())
+            if (newType == mpMaterial->getMaterial()->getUniformAtIndex(castEvent.getIntValue())->getType())
                 return; // Does nothing
 
             // Replacing the uniform
-            mpMaterial->replaceUniformAt(newType, castEvent.getIntValue());
+            mpMaterial->getMaterial()->replaceUniformAt(newType, castEvent.getIntValue());
 
             // Recompilig the material
             mpMaterial->generateGraphicsPipeline();
@@ -329,7 +329,7 @@ void MaterialWindow::handleEvent(const Event& event)
         if (mpMaterial)
         {
             // Removing the uniform
-            mpMaterial->removeUniformAt(castEvent.getIntValue());
+            mpMaterial->getMaterial()->removeUniformAt(castEvent.getIntValue());
 
             // Recreating settings UI
             createMaterialSettings();
@@ -344,7 +344,7 @@ void MaterialWindow::handleEvent(const Event& event)
         if (mpMaterial)
         {
             // Adding a basic uniform
-            mpMaterial->addBlankUniform();
+            mpMaterial->getMaterial()->addBlankUniform();
 
             // Recreating settings UI
             createMaterialSettings();
@@ -363,7 +363,7 @@ void MaterialWindow::handleEvent(const Event& event)
     {
         // If there is an active material, call the manage names function
         if (mpMaterial)
-            mpMaterial->manageUniformNames();
+            mpMaterial->getMaterial()->manageUniformNames();
     }
 }
 

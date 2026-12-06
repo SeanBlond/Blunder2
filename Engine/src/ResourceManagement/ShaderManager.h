@@ -3,7 +3,8 @@
 
 #include <unordered_map>
 #include <cstdlib>
-#include "../Material/Material.h"
+#include "../Material/Shader.h"
+#include <smath/smath.h>
 
 class ShaderManager
 {

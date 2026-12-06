@@ -1,5 +1,4 @@
 #include "MaterialDropdown.h"
-#include "../../../Material/Material.h"
 #include "../../../ResourceManagement/ResourceManager.h"
 
 // Override functions
@@ -34,7 +33,7 @@ void MaterialDropdown::onClick(MouseClickData clickData)
     {
         mMaterialOptions.push_back({
             materialOption.first,
-            materialOption.second->getName()
+            materialOption.second->getMaterial()->getName()
         });
     }
 
@@ -193,7 +192,7 @@ void MaterialDropdown::storeMaterialName()
     }
 
     // Attempting to get the specific material
-    Material* material = ResourceManager::getInstance()->getMaterial(mpObject->getMaterialKey());
+    MaterialWrapper* material = ResourceManager::getInstance()->getMaterial(mpObject->getMaterialKey());
     if (!material)
     {
         mStoredMaterialName = "NO MATERIAL";
@@ -201,5 +200,5 @@ void MaterialDropdown::storeMaterialName()
     }
 
     // Outputting the material name (finally)
-    mStoredMaterialName = material->getName();
+    mStoredMaterialName = material->getMaterial()->getName();
 }

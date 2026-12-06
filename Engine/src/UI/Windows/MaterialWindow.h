@@ -2,20 +2,20 @@
 #pragma once
 
 #include "../UIWindows.h"
-#include "../../Material/Material.h"
+#include "../../Material/MaterialWrapper.h"
 
 class MaterialWindow : public UIWindow, public EventListener
 {
 public:
     // Constructor(s)
-    MaterialWindow(Material* material, float width, float height, float xoffset, float yoffset)
+    MaterialWindow(MaterialWrapper* material, float width, float height, float xoffset, float yoffset)
         : mpMaterial(material), UIWindow(width, height, xoffset, yoffset, "Material") { addEvents(); }
-    MaterialWindow(Material* material)
+    MaterialWindow(MaterialWrapper* material)
         : mpMaterial(material), UIWindow(0, 0, 0, 0, "Material") { addEvents(); }
     ~MaterialWindow() { }
 
     // Functions for generating UI
-    void changeMaterial(Material* material);
+    void changeMaterial(MaterialWrapper* material);
     void createMaterialElements();
     void createMaterialSettings();
     void updateElementPositions();
@@ -32,10 +32,9 @@ public:
     void handleEvent(const Event& event) override;
 
 private:
-    Material* mpMaterial = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE
+    MaterialWrapper* mpMaterial = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE
 
     // Variables for editting uniforms/materials
-    bool mIsEditing = false;
     const std::vector<std::string> UNIFORM_OPTIONS =
     {
         "int",
@@ -46,6 +45,7 @@ private:
         "color",
     };
     std::vector<int*> mpUniformTypes;
+    bool mIsEditing = false;
     Uniform* newUniformFromType();
 
     // Private function for adding events to listen to

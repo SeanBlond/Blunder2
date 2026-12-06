@@ -21,6 +21,10 @@ add_library(
 
     # Scene Management
     "src/Scene/SceneManager.h" "src/Scene/SceneManager.cpp"
+
+    # Materials
+    "src/Material/Material.h" "src/Material/Material.cpp"
+    "src/Material/Uniforms.h" "src/Material/Uniforms.cpp"
 )
 target_include_directories(OBJECTS PUBLIC include)
 

@@ -3,7 +3,7 @@
 
 #include <unordered_map>
 #include <cstdlib>
-#include "../Material/Material.h"
+#include "../Material/MaterialWrapper.h"
 
 class MaterialManager
 {
@@ -19,13 +19,13 @@ public:
     // Material loading & saving
     void loadMaterialsFromFile();
     void saveMaterialsToFile();
-    Material* createMaterialFromFilename(const std::string& filename);
+    MaterialWrapper* createMaterialFromFilename(const std::string& filename);
 
     // Materials map functions
-    bool addMaterial(Material* newMat);
+    //bool addMaterial(Material* newMat);
     void removeMaterial(uint16_t matKey);
-    Material* getMaterial(uint16_t matKey);
-    std::unordered_map<uint16_t, Material*>* getMaterialMap() { return &mpMaterialsMap; }
+    MaterialWrapper* getMaterial(uint16_t matKey);
+    std::unordered_map<uint16_t, MaterialWrapper*>* getMaterialMap() { return &mpMaterialsMap; }
 
     // Filepath Getters
     std::string getMaterialFilepath(const std::string& materialFilename) const { return mProjectRootPath + MATERIALS_FILEPATH + materialFilename; }
@@ -36,7 +36,7 @@ public:
 
 private:
     std::string mProjectRootPath = "";
-    std::unordered_map<uint16_t, Material*> mpMaterialsMap;
+    std::unordered_map<uint16_t, MaterialWrapper*> mpMaterialsMap;
     SDL_GPUGraphicsPipeline* mpBasicPipeline = nullptr;
 
     // Function for creating the basic pipeline

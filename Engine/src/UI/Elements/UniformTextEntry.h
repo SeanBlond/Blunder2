@@ -2,7 +2,7 @@
 #pragma once
 
 #include "../UIElement.h"
-#include "../../Material/Uniforms.h"
+#include <Objects/Objects.h>
 
 class UniformTextEntry : public UIElement, public TextInput
 {

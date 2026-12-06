@@ -49,7 +49,7 @@ void ResourceManager::cleanup()
 }
 
 // Material Manager Function definitions
-Material* ResourceManager::getMaterial(uint16_t materialID)
+MaterialWrapper* ResourceManager::getMaterial(uint16_t materialID)
 {
     return mMaterialManager.getMaterial(materialID);
 }
@@ -57,10 +57,10 @@ SDL_GPUGraphicsPipeline* ResourceManager::getBasicMaterialPipeline()
 {
     return mMaterialManager.getBasicPipeline();
 }
-bool ResourceManager::addMaterial(Material* material)
+/*bool ResourceManager::addMaterial(Material* material)
 {
     return mMaterialManager.addMaterial(material);
-}
+}*/
 void ResourceManager::removeMaterial(uint16_t materialID)
 {
     mMaterialManager.removeMaterial(materialID);

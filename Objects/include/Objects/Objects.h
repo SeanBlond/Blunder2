@@ -3,3 +3,5 @@
 #include "../../src/GameObject/Behavior/BaseBehavior.h"
 #include "../../src/Scene/SceneManager.h"
 #include "../../src/Time/Time.h"
+#include "../../src/Material/Material.h"
+#include "../../src/Material/Uniforms.h"

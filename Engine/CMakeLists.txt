@@ -76,8 +76,7 @@ add_library(
     "src/Input/KeyMap.h" "src/Input/KeyMap.cpp"
     
     # Material System
-    "src/Material/Uniforms.h" "src/Material/Uniform.cpp"
-    "src/Material/Material.h" "src/Material/Material.cpp"
+    "src/Material/MaterialWrapper.h" "src/Material/MaterialWrapper.cpp"
     "src/Material/Shader.h" "src/Material/Shader.cpp"
 
     # Resource Management

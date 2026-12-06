@@ -190,7 +190,7 @@ void Blunder::handleEvent(const Event& event)
         const IntValueEvent castEvent = static_cast<const IntValueEvent&>(event);
 
         // Getting the material
-        Material* newMaterial = ResourceManager::getInstance()->getMaterial(castEvent.getIntValue());
+        MaterialWrapper* newMaterial = ResourceManager::getInstance()->getMaterial(castEvent.getIntValue());
 
         // Setting the new active material
         mWindowManager.getMaterial()->changeMaterial(newMaterial);
