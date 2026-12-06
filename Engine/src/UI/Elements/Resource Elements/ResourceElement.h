@@ -5,6 +5,7 @@
 #include <string>
 
 #include "../../UIElement.h"
+#include "../../../ResourceManagement/ResourceManager.h"
 
 class UIResource : public UIElement
 {
@@ -31,16 +32,18 @@ public:
     void updateSymbolQuad();
     
     // Pure virtual functions
+    virtual void updateName() = 0;
     virtual void clickAction() = 0;
     virtual void drawElementSymbol(GraphicsRenderer* renderer, const UIQuad& symbolQuad, const float& layerOffset) = 0;
 
+protected:
+    std::string mName = "";
 
 private:
     UIResourceType mType;
     UIQuad mSymbolQuad;
     inline static float msDoubleClickLimit = 0.5f; // Allows for a 0.5 second delay between double clicks
     float mFirstClickTime = -1.0f;
-    std::string mName;
 };
 
 #endif // !RESOURCE_ELEMENT

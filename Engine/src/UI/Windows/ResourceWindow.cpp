@@ -46,6 +46,35 @@ void ResourceWindow::createMaterialElements()
 		UIQuad(mExplorerQuad.TopLeft(), smath::vec2(elementSize)),
 		FolderUIResource::UI_FOLDER_RETURN
 	));
+
+	// Trying to access the material manager
+	MaterialManager* manager = ResourceManager::getInstance()->getMaterialManager();
+	if (!manager)
+		return;
+
+	// Creating a material resource element for every material in the material manager
+	smath::ivec2 index = smath::ivec2(0, 0);
+	for (auto material : *(manager->getMaterialMap()))
+	{
+		// Increasing horizontalIndex 
+		index.x++;
+
+		// Checking if should move onto the next row
+		if (index.x * elementSize > mPosition.getWidth())
+		{
+			index.x = 0;
+			index.y++;
+		}
+
+		// Creating the quad for the element
+		UIQuad elementQuad = UIQuad(
+			mExplorerQuad.TopLeft() + index * elementSize,
+			smath::vec2(elementSize)
+		);
+
+		// Adding the element
+		addElement(new MaterialUIResource(elementQuad, material.first));
+	}
 }
 
 

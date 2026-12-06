@@ -19,3 +19,5 @@
 #include "Labelled Elements/LabelledToggle.h"
 #include "Resource Elements/ResourceElement.h"
 #include "Resource Elements/FolderElement.h"
+#include "Resource Elements/ShaderElement.h"
+#include "Resource Elements/MaterialElement.h"

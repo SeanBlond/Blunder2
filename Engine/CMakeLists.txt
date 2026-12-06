@@ -55,6 +55,12 @@ add_library(
     "src/UI/Elements/Labelled Elements/LabelledTextEntry.h" "src/UI/Elements/Labelled Elements/LabelledTextEntry.cpp"
     "src/UI/Elements/Labelled Elements/LabelledToggle.h" "src/UI/Elements/Labelled Elements/LabelledToggle.cpp"
 
+    # UI - Resource Elements
+    "src/UI/Elements/Resource Elements/ResourceElement.h" "src/UI/Elements/Resource Elements/ResourceElement.cpp" 
+    "src/UI/Elements/Resource Elements/FolderElement.h" 
+    "src/UI/Elements/Resource Elements/ShaderElement.h" 
+    "src/UI/Elements/Resource Elements/MaterialElement.h"
+
     # Runtime
     "src/Runtime/WindowManagement.h" "src/Runtime/WindowManagement.cpp" 
     "src/Runtime/LockedWindow.h" "src/Runtime/LockedWindow.cpp" 
@@ -79,7 +85,7 @@ add_library(
 
     # Blunder (Software Class)
     "src/Runtime/Blunder.h" "src/Runtime/Blunder.cpp"
- "src/UI/Elements/Resource Elements/ResourceElement.h" "src/UI/Elements/Resource Elements/ResourceElement.cpp" "src/UI/Elements/Resource Elements/FolderElement.h")
+)
 target_include_directories(ENGINE PUBLIC include)
 
 target_link_libraries(ENGINE PUBLIC SDL3::SDL3)
