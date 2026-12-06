@@ -1,6 +1,7 @@
 #include "Material.h"
 #include "../graphics/ShaderCross.h"
 #include "../graphics/GraphicsDevice.h"
+#include "../ResourceManagement/ResourceManager.h"
 
 // Constructor & Deconstructor definitions
 Material::~Material()
@@ -18,7 +19,7 @@ Material::~Material()
 }
 
 // Shadercode filepath functions
-void Material::loadShadercodeFile()
+/*void Material::loadShadercodeFile()
 {
 	// If the code filepath can't be opened, create a new one
 	std::filesystem::path tempPath(mCodeFilepath);
@@ -55,7 +56,7 @@ void Material::loadShadercodeFile()
 
 	shadercodeFile << "// Main Function" << std::endl <<
 		"float4 mainColor(Input input) \n{\n    return float4(1.0, 1.0, 1.0, 1.0);\n};" << std::endl;
-}
+}*/
 
 // Uniforms Management function definitions
 void Material::addUniform(Uniform* uniform)
@@ -201,18 +202,10 @@ struct Input
         shaderCodeStream << "};\n";
     }
 
-	// Loading in the shader code file
-	std::ifstream userShaderFile(mCodeFilepath);
-
-	// Checking if the shader file properly loaded, returning null if not
-	if (!userShaderFile)
-	{
-		std::cout << "Failed to load user shader code found at path: " << mCodeFilepath << std::endl;
-		return nullptr;
-	}
-
-	// Loading the file intyo the shadercode string stream
-	shaderCodeStream << userShaderFile.rdbuf();
+	// If a shader can be found from the key, add in it's shadercode
+	Shader* shader = ResourceManager::getInstance()->getShader(mShaderKey);
+	if (shader)
+		shaderCodeStream << shader->getShadercode(ResourceManager::getInstance()->getShaderFilepath());
 
     // Adding in the propper main function
     shaderCodeStream <<
@@ -430,12 +423,9 @@ void Material::saveMaterialToFile()
 		return;
 	}
 
-	// Determining the filename of the shadercoce
-	std::filesystem::path codeFilepath(mCodeFilepath);
-
 	// Otherwise, start outputting material info
 	outputFile << "MATERIAL " << mMaterialName << std::endl;
-	outputFile << "SHADERCODE " << codeFilepath.filename().string() << std::endl;
+	outputFile << "SHADERKEY " << mShaderKey << std::endl;
 
 	// Looping through each uniform and outputting it
 	for (Uniform* uniform : mpUniforms)

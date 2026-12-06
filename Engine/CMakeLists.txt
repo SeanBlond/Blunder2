@@ -78,10 +78,12 @@ add_library(
     # Material System
     "src/Material/Uniforms.h" "src/Material/Uniform.cpp"
     "src/Material/Material.h" "src/Material/Material.cpp"
+    "src/Material/Shader.h" "src/Material/Shader.cpp"
 
     # Resource Management
     "src/ResourceManagement/ResourceManager.h" "src/ResourceManagement/ResourceManager.cpp"
     "src/ResourceManagement/MaterialManager.h" "src/ResourceManagement/MaterialManager.cpp" 
+    "src/ResourceManagement/ShaderManager.h" "src/ResourceManagement/ShaderManager.cpp" 
 
     # Blunder (Software Class)
     "src/Runtime/Blunder.h" "src/Runtime/Blunder.cpp"

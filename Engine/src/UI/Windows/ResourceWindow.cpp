@@ -39,11 +39,40 @@ void ResourceWindow::createShaderElements()
 	// Defining the size of the elements
 	float elementSize = mExplorerQuad.h * 0.5f;
 
-	// Spawning in two folders, one for shaders and the other for materials
+	// Spawning in the return folder
 	addElement(new FolderUIResource(
 		UIQuad(mExplorerQuad.TopLeft(), smath::vec2(elementSize)),
 		FolderUIResource::UI_FOLDER_RETURN
 	));
+
+	// Trying to access the shader manager
+	ShaderManager* manager = ResourceManager::getInstance()->getShaderManager();
+	if (!manager)
+		return;
+
+	// Creating a shader resource element for every shader in the shader manager
+	smath::ivec2 index = smath::ivec2(0, 0);
+	for (auto shader : *(manager->getShadersMap()))
+	{
+		// Increasing horizontalIndex 
+		index.x++;
+
+		// Checking if should move onto the next row
+		if (index.x * elementSize > mPosition.getWidth())
+		{
+			index.x = 0;
+			index.y++;
+		}
+
+		// Creating the quad for the element
+		UIQuad elementQuad = UIQuad(
+			mExplorerQuad.TopLeft() + index * elementSize,
+			smath::vec2(elementSize)
+		);
+
+		// Adding the element
+		addElement(new ShaderUIResource(elementQuad, shader.first));
+	}
 }
 void ResourceWindow::createMaterialElements()
 {
@@ -59,7 +88,7 @@ void ResourceWindow::createMaterialElements()
 	// Defining the size of the elements
 	float elementSize = mExplorerQuad.h * 0.5f;
 
-	// Spawning in two folders, one for shaders and the other for materials
+	// Spawning in the return folder
 	addElement(new FolderUIResource(
 		UIQuad(mExplorerQuad.TopLeft(), smath::vec2(elementSize)),
 		FolderUIResource::UI_FOLDER_RETURN
@@ -100,8 +129,6 @@ void ResourceWindow::createMaterialElements()
 void ResourceWindow::addEvents()
 {
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_FOLDER_OPEN, this);
-	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_MATERIAL_OPEN, this);
-	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_SHADER_OPEN, this);
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_RETURN_BASE_FOLDERS, this);
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_SELECT_RESOURCE, this);
 }
@@ -199,20 +226,6 @@ void ResourceWindow::handleEvent(const Event& event)
 			createMaterialElements();
 			break;
 		}
-	}
-	else if (event.getType() == EVENT_SOFTWARE_MATERIAL_OPEN)
-	{
-		// Casting the event
-		const IntValueEvent castEvent = static_cast<const IntValueEvent&>(event);
-
-		std::cout << "Open Material: " << castEvent.getIntValue() << std::endl;
-	}
-	else if (event.getType() == EVENT_SOFTWARE_SHADER_OPEN)
-	{
-		// Casting the event
-		const IntValueEvent castEvent = static_cast<const IntValueEvent&>(event);
-
-		std::cout << "Open Shader: " << castEvent.getIntValue() << std::endl;
 	}
 	else if (event.getType() == EVENT_SOFTWARE_RETURN_BASE_FOLDERS)
 	{

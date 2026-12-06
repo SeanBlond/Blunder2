@@ -29,7 +29,6 @@ public:
 
     // Filepath Getters
     std::string getMaterialFilepath(const std::string& materialFilename) const { return mProjectRootPath + MATERIALS_FILEPATH + materialFilename; }
-    std::string getShadercodeFilepath(const std::string& shadercodeFilename) const { return mProjectRootPath + SHADERS_FILEPATH + shadercodeFilename; }
     std::string getMaterialsListFilepath() const { return mProjectRootPath + MATERIALS_FILEPATH + "materialsList.txt"; }
 
     // Misc. Getters

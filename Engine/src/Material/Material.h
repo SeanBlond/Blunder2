@@ -9,17 +9,18 @@
 #include <sstream>
 #include <SDL3/SDL.h>
 #include "Uniforms.h"
+#include "Shader.h"
 
 class Material
 {
 public:
     // Constructor & Deconstructor
-    Material(std::string materialName, std::string codeFilepath, std::string materialFilepath) :
-        mMaterialName(materialName), mCodeFilepath(codeFilepath), mMaterialFilepath(materialFilepath) {}
+    Material(std::string materialName, uint16_t shaderKey, std::string materialFilepath) :
+        mMaterialName(materialName), mShaderKey(shaderKey), mMaterialFilepath(materialFilepath) {}
     ~Material();
 
     // Shadercode filepath functions
-    void loadShadercodeFile();
+    //void loadShadercodeFile();
 
     // Uniforms Management functions
     void addUniform(Uniform* uniform);
@@ -47,7 +48,7 @@ public:
 
 private:
     std::string mMaterialName = "";
-    std::string mCodeFilepath = "";
+    uint16_t mShaderKey = 0;
     std::string mMaterialFilepath = "";
     std::vector<Uniform*> mpUniforms;
     SDL_GPUGraphicsPipeline* mpPipeline = nullptr;

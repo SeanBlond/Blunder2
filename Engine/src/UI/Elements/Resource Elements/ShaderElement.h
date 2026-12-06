@@ -17,7 +17,18 @@ public:
     }
     void updateName() override
     {
-        // Try to get the shadercode name
+        // Try to get the material name with the key
+        Shader* shader = ResourceManager::getInstance()->getShader(mShaderKey);
+
+        // If the shader is null, set invalid resourfec name and return out
+        if (!shader)
+        {
+            mName = "INVALID SHADER";
+            return;
+        }
+
+        // Otherwise, update name to match the shaders
+        mName = shader->getShaderFilename();
 
     }
     void clickAction() override

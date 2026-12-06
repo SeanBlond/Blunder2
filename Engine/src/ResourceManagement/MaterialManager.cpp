@@ -255,7 +255,7 @@ Material* MaterialManager::createMaterialFromFilename(const std::string& filenam
 
 	// Trying to read shadercode filename
 	inputFile >> tempString;
-	if (tempString != "SHADERCODE")
+	if (tempString != "SHADERKEY")
 	{
 		std::cout << "Material found at \"" << filename << "\" is improperly formatted" << std::endl;
 		inputFile.close();
@@ -263,12 +263,26 @@ Material* MaterialManager::createMaterialFromFilename(const std::string& filenam
 	}
 
 	// Storing material name
-	std::string shadercodePath;
-	std::getline(inputFile, shadercodePath);
-	shadercodePath = getShadercodeFilepath(shadercodePath.substr(1));
+	std::string shaderKeyText;
+	std::getline(inputFile, shaderKeyText);
+	int shaderKey = 0;
+	try
+	{
+		shaderKey = std::stoi(shaderKeyText);
+	}
+	catch (const std::invalid_argument& e)
+	{
+		std::cout << "Material \"" << filename << "\" was not formatted properly resulting in error: " << e.what() << std::endl;
+		return nullptr;
+	}
+	catch (const std::out_of_range& e)
+	{
+		std::cout << "Material \"" << filename << "\" was not formatted properly resulting in error: " << e.what() << std::endl;
+		return nullptr;
+	}
 
 	// Creating a material with this basic information
-	Material* newMaterial = new Material(materialName, shadercodePath, getMaterialFilepath(filename));
+	Material* newMaterial = new Material(materialName, (uint16_t)shaderKey, getMaterialFilepath(filename));
 
 	// Looping until the end of the file to add uniforms
 	while (!(inputFile.eof()))
@@ -433,15 +447,18 @@ Material* MaterialManager::getMaterial(uint16_t matKey)
 // Function definition for generating unique keys for newly created materials
 uint16_t MaterialManager::generateNewKey()
 {
-    // Looping until a random number that isn't already used or isn't 0
+	// Updating the smath::random seed
+	smath::Random::updateSeed();
+
+    // Looping until a random number that isn't already used or isn't 0 or 1
     // After 100 iterations, the function will return 0, which means a key couldn't be found
     for (int i = 0; i < 100; i++)
     {
         // Generating random number
-        int potentialKey = (uint16_t)std::rand();
+        uint16_t potentialKey = (uint16_t)smath::Random::getRandomInt();
 
         // Checking random number
-        if (!(mpMaterialsMap.contains(potentialKey)) && potentialKey != 0)
+        if (!(mpMaterialsMap.contains(potentialKey)) && (potentialKey != 0 && potentialKey != 1))
             return potentialKey;
     }
 

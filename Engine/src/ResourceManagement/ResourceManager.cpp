@@ -37,6 +37,7 @@ bool ResourceManager::init()
 {
     // Initiailzaing the various managers
     bool successfulInit = true;
+    successfulInit &= mShaderManager.init(mProjectRoot);
     successfulInit &= mMaterialManager.init(mProjectRoot);
 
     // Returning the outcome of the initializations
@@ -63,4 +64,23 @@ bool ResourceManager::addMaterial(Material* material)
 void ResourceManager::removeMaterial(uint16_t materialID)
 {
     mMaterialManager.removeMaterial(materialID);
+}
+
+
+// Shader Manager Function definitions
+Shader* ResourceManager::getShader(uint16_t shaderID)
+{
+    return mShaderManager.getShader(shaderID);
+}
+bool ResourceManager::addShader(Shader* shader)
+{
+    return mShaderManager.addShader(shader);
+}
+void ResourceManager::removeShader(uint16_t shaderID)
+{
+    mShaderManager.removeShader(shaderID);
+}
+std::string ResourceManager::getShaderFilepath(const std::string& filename)
+{
+    return mShaderManager.getShadercodeFilepath(filename);
 }
