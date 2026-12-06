@@ -247,3 +247,60 @@ void Material::setFloat4(const std::string& key, const smath::vec4& value)
 	Float4Uniform* castUniform = static_cast<Float4Uniform*>(mpUniformsMap[key]);
 	castUniform->setValue(value);
 }
+
+// Material Uniform Value Getters
+int Material::getInt(const std::string& key)
+{
+	// Checking if the material contains a uniform of that type
+	Uniform* uniform = getUniform(key);
+	if (!uniform || uniform->getType() != UNIFORM_INT)
+		return 0; // Material does not have material of the propper type, return basic value
+
+	// Otherwise, cast the uniforms data to that type and return it
+	int data = *(static_cast<int*>(uniform->getData()));
+	return data;
+}
+float Material::getFloat(const std::string& key)
+{
+	// Checking if the material contains a uniform of that type
+	Uniform* uniform = getUniform(key);
+	if (!uniform || uniform->getType() != UNIFORM_FLOAT)
+		return 0; // Material does not have material of the propper type, return basic value
+
+	// Otherwise, cast the uniforms data to that type and return it
+	float data = *(static_cast<float*>(uniform->getData()));
+	return data;
+}
+smath::vec2 Material::getFloat2(const std::string& key)
+{
+	// Checking if the material contains a uniform of that type
+	Uniform* uniform = getUniform(key);
+	if (!uniform || uniform->getType() != UNIFORM_FLOAT2)
+		return smath::vec2(0); // Material does not have material of the propper type, return basic value
+
+	// Otherwise, cast the uniforms data to that type and return it
+	smath::vec2 data = *(static_cast<smath::vec2*>(uniform->getData()));
+	return data;
+}
+smath::vec3 Material::getFloat3(const std::string& key)
+{
+	// Checking if the material contains a uniform of that type
+	Uniform* uniform = getUniform(key);
+	if (!uniform || uniform->getType() != UNIFORM_FLOAT3)
+		return smath::vec3(0); // Material does not have material of the propper type, return basic value
+
+	// Otherwise, cast the uniforms data to that type and return it
+	smath::vec3 data = *(static_cast<smath::vec3*>(uniform->getData()));
+	return data;
+}
+smath::vec4 Material::getFloat4(const std::string& key)
+{
+	// Checking if the material contains a uniform of that type
+	Uniform* uniform = getUniform(key);
+	if (!uniform || uniform->getType() != UNIFORM_FLOAT4)
+		return smath::vec4(0); // Material does not have material of the propper type, return basic value
+
+	// Otherwise, cast the uniforms data to that type and return it
+	smath::vec4 data = *(static_cast<smath::vec4*>(uniform->getData()));
+	return data;
+}

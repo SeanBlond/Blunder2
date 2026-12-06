@@ -19,7 +19,7 @@ public:
     // Material loading & saving
     void loadMaterialsFromFile();
     void saveMaterialsToFile();
-    MaterialWrapper* createMaterialFromFilename(const std::string& filename);
+    MaterialWrapper* createMaterialFromFilename(const std::string& filename, const uint16_t& key);
 
     // Materials map functions
     //bool addMaterial(Material* newMat);

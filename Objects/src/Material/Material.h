@@ -13,8 +13,8 @@ class Material
 {
 public:
     // Constructor & Deconstructor
-    Material(std::string materialName, uint16_t shaderKey, std::string materialFilepath) :
-        mMaterialName(materialName), mShaderKey(shaderKey), mMaterialFilepath(materialFilepath) {}
+    Material(std::string materialName, uint16_t shaderKey, std::string materialFilepath, uint16_t materialKey) :
+        mMaterialName(materialName), mShaderKey(shaderKey), mMaterialFilepath(materialFilepath), mMatKey(materialKey) {}
     ~Material();
 
     // Uniforms Management functions
@@ -35,6 +35,7 @@ public:
     std::string getMaterialFilepath() const { return mMaterialFilepath; }
     std::string getMaterialFilename() { std::filesystem::path materialPath(mMaterialFilepath); return materialPath.filename().string(); }
     std::vector<Uniform*> getUniformVector() const;
+    uint16_t getKey() const { return mMatKey; }
 
     // Material Uniform Value Setters
     void setInt(const std::string& key, const int& value);
@@ -43,11 +44,19 @@ public:
     void setFloat3(const std::string& key, const smath::vec3& value);
     void setFloat4(const std::string& key, const smath::vec4& value);
 
+    // Material Uniform Value Getters
+    int getInt(const std::string& key);
+    float getFloat(const std::string& key);
+    smath::vec2 getFloat2(const std::string& key);
+    smath::vec3 getFloat3(const std::string& key);
+    smath::vec4 getFloat4(const std::string& key);
+
 private:
     std::string mMaterialName = "";
     std::string mMaterialFilepath = "";
     std::unordered_map<std::string, Uniform*> mpUniformsMap;
     uint16_t mShaderKey = 0;
+    uint16_t mMatKey = 0;
 
     // Static max number of uniforms 
     static const int MAX_UNIFORM_AMOUNT = 32;

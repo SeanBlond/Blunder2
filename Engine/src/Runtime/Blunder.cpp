@@ -60,7 +60,6 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
     // Adding some objects
     GameObject* newObject1 = mSceneManager.createGameObject("Bird Spawner", smath::transform2D(smath::vec2(0, -3), 0, 0.0f, smath::vec2(0.1f)));
     GameObject* newObject2 = mSceneManager.createGameObject("Player", smath::transform2D(smath::vec2(0, 4), 0, 0.0f, smath::vec2(1, 2)));
-    newObject1->setMaterialKey(0x1001u);
     newObject1->changeBehavior(new BirdSpawnerBehavior());
     newObject2->changeBehavior(new PlayerBehavior());
 

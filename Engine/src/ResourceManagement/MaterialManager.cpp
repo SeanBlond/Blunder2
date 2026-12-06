@@ -202,7 +202,7 @@ void MaterialManager::loadMaterialsFromFile()
 			continue; // Key already used, skip over this material
 
 		// Otherwise, create a new material and (should it not be null) add it to the map
-		MaterialWrapper* newMaterial = createMaterialFromFilename(materialFilename);
+		MaterialWrapper* newMaterial = createMaterialFromFilename(materialFilename, readValue);
 		if (!newMaterial) { continue; }
 		newMaterial->generateGraphicsPipeline();
 		mpMaterialsMap.insert({ readValue, newMaterial });
@@ -226,7 +226,7 @@ void MaterialManager::saveMaterialsToFile()
 		outputFile << pair.first << ' ' << pair.second->getMaterial()->getMaterialFilename() << std::endl;
 	}
 }
-MaterialWrapper* MaterialManager::createMaterialFromFilename(const std::string& filename)
+MaterialWrapper* MaterialManager::createMaterialFromFilename(const std::string& filename, const uint16_t& key)
 {
 	// Creating a filestream from the filepath
 	std::ifstream inputFile(getMaterialFilepath(filename));
@@ -282,7 +282,7 @@ MaterialWrapper* MaterialManager::createMaterialFromFilename(const std::string& 
 	}
 
 	// Creating a material with this basic information
-	Material* newMaterial = new Material(materialName, (uint16_t)shaderKey, getMaterialFilepath(filename));
+	Material* newMaterial = new Material(materialName, (uint16_t)shaderKey, getMaterialFilepath(filename), key);
 
 	// Looping until the end of the file to add uniforms
 	while (!(inputFile.eof()))

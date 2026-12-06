@@ -251,7 +251,7 @@ void ComponentWindow::handleEvent(const Event& event)
 		if (mpActiveObject->getObject())
 		{
 			// Setting material key
-			mpActiveObject->getObject()->setMaterialKey(0);
+			mpActiveObject->getObject()->setMaterial(ResourceManager::getInstance()->getMaterial(0)->getMaterial());
 
 			// Updating the material dropdown
 			if (mpComponentGroups.size() >= 2)

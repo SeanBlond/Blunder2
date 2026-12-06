@@ -22,7 +22,8 @@ public:
     ~GameObject();
 
     // Setters
-    void setMaterialKey(const uint16_t& key) { mMaterialKey = key; }
+    void setMaterial(Material* mat) { if (mpObjectBehavior) mpObjectBehavior->mMaterial.setMaterial(mat); }
+    void setMaterial(ObjectMaterial objMat) { if (mpObjectBehavior) mpObjectBehavior->mMaterial = objMat; }
     void setActive(const bool& activity);
 
     // Getters
@@ -30,7 +31,7 @@ public:
     GameObject* getChildAtIndex(const int& index);
     GameObject* getParent() { return mpParent; }
     bool getDestroyed() const { return mDeletionMark; }
-    uint16_t getMaterialKey() const { return mMaterialKey; }
+    uint16_t getMaterialKey() { return (mpObjectBehavior ? mpObjectBehavior->mMaterial.getMaterialKey() : 0); }
     bool getObjectActive() const { return mObjectActive; }
     ObjectUIData getUIData() const { return mUIData; }
 
@@ -60,7 +61,6 @@ private:
     bool mObjectActive = true;
     bool mDeletionMark = false;
     bool mBehaviorStarted = false;
-    uint16_t mMaterialKey = 0;
 
     // Making the windows a friend so it can access info on the object
     friend class ComponentWindow;

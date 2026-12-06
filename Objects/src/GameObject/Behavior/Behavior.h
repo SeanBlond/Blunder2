@@ -4,6 +4,7 @@
 #include <smath/smath.h>
 #include "../../Time/Time.h"
 #include "../../Input/GameInput.h"
+#include "../../Material/ObjectMaterial.h"
 
 class GameObject;
 class SceneManager;
@@ -36,6 +37,7 @@ public:
 
     // Object Data
     ObjectData mObjectData;
+    ObjectMaterial mMaterial;
 
     // Static members
     static Time mTime;
@@ -52,7 +54,6 @@ protected:
     GameObject* InstantiateObject(std::string name, smath::vec2 position, smath::vec2 scale = smath::vec2(1), float rotation = 0.0f, uint8_t layer = 0);
     GameObject* InstantiateParentedObject(std::string name, smath::vec2 position, smath::vec2 scale = smath::vec2(1), float rotation = 0.0f, uint8_t layer = 0);
     GameObject* FindObjectByName(std::string name);
-
 
 private:
     // Private game object reference so custom behaviors cannot delete it

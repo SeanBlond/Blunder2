@@ -5,3 +5,4 @@
 #include "../../src/Time/Time.h"
 #include "../../src/Material/Material.h"
 #include "../../src/Material/Uniforms.h"
+#include "../../src/Material/ObjectMaterial.h"
