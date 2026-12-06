@@ -38,6 +38,9 @@ namespace smath
 	{
 		return std::format("{:.{}f}", value, decimalPlaces);
 	}
+
+	// Getting the sign
+	inline bool isNegative(float value) { return value < 0.0f; }
 }
 
 #endif // !CLAMPING

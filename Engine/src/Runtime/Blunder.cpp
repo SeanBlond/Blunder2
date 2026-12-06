@@ -75,7 +75,6 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_CLOSE, this);
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_SAVE, this);
     EventSystem::getInstance()->addListener(EVENT_WINDOW_RESIZE, this);
-    EventSystem::getInstance()->addListener(EVENT_SOFTWARE_SET_ROOT_WINDOW, this);
     EventSystem::getInstance()->addListener(EVENT_CHANGE_ACTIVE_OBJECT, this);
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_FOCUS_ON_ACTIVE_OBJECT, this);
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_TOGGLE_SCENE_RUNNING, this);
@@ -138,14 +137,6 @@ void Blunder::handleEvent(const Event& event)
 
         // Udpating the renderer depth texture
         GraphicsDevice::getInstance()->getRenderer()->updateDepthTexture(castEvent.getSize());
-    }
-    else if (event.getType() == EVENT_SOFTWARE_SET_ROOT_WINDOW)
-    {
-        // Casting the event to the propper type
-        RootWindowChangeEvent castEvent = static_cast<const RootWindowChangeEvent&>(event);
-
-        // Calling the change window function and passing through the option
-        mWindowManager.changeRootWindow(castEvent.getWindowOption());
     }
     else if (event.getType() == EVENT_CHANGE_ACTIVE_OBJECT)
     {

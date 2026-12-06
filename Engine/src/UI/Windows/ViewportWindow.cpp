@@ -78,7 +78,7 @@ void ViewportWindow::ResizeWindow()
         renderer->getUIScale() * 5 + mPosition.getXOffset(),
         renderer->getUIScale() * 50 + mPosition.getYOffset(),
         mPosition.getWidth() - (renderer->getUIScale() * 10),
-        mPosition.getHeight() - (renderer->getUIScale() * 50)
+        mPosition.getHeight() - (renderer->getUIScale() * 55)
     );
 
     mViewTopQuad = UIQuad(

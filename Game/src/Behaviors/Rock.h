@@ -9,14 +9,39 @@ public:
 
     void Start() override
     {
+        // Setting initial velocity value
+        mVelocity.y = -20.0f;
 
     }
-
     void Update() override
     {
+        // Updating on ground value
+        mOnGround = (mObjectData.mTransform.mPosition.y >= GROUND_LEVEL);
 
+        // Applying gravity if the rock isn't on the ground
+        if (!mOnGround)
+            mVelocity.y += GRAVITY * mTime.deltaTime();
+
+        // Doing some other physics stuff if on ground
+        else
+        {
+            // Resetting y velocity if it's above a certain threshold
+            if (abs(mVelocity.y) > 0.1f)
+                mVelocity.y = 0.0f;
+
+            // Dampining x velocity due to friction
+            if (abs(mVelocity.x) > 0.1f)
+                mVelocity.x += (smath::isNegative(mVelocity.x) ? 1.0f : -1.0f) * GROUND_FRICTION * mTime.deltaTime();
+        }
+        // Setting the position of the rock
+        mObjectData.mTransform.mPosition += mVelocity * mTime.deltaTime();
+
+        // Clamping the position
+        mObjectData.mTransform.mPosition.x = smath::clamp(mObjectData.mTransform.mPosition.x, X_BOUNDS.x, X_BOUNDS.y);
+        mObjectData.mTransform.mPosition.y = smath::min(mObjectData.mTransform.mPosition.y, GROUND_LEVEL);
     }
 
+    void setXVelocity(float value) { this->mVelocity.x = value; }
 
     Behavior* clone() const override
     {
@@ -24,4 +49,10 @@ public:
     }
 
 private:
+    const float GRAVITY = 20.0f;
+    const float GROUND_FRICTION = 20.0f;
+    const float GROUND_LEVEL = 5.0f;
+    const smath::vec2 X_BOUNDS = smath::vec2(-10, 10);
+    smath::vec2 mVelocity = 0.0f;
+    bool mOnGround = false;
 };

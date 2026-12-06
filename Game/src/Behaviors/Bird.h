@@ -52,8 +52,7 @@ public:
         if (mDroppingTimer <= 0.0f)
         {
             // Spawn in dropping
-            //spawnDropping();
-            Destroy();
+            spawnDropping();
 
             // Reset timer
             mDroppingTimer = 3.0f;

@@ -61,8 +61,8 @@ public:
     bool getScenePaused() const { return mScenePaused; }
 
     // Setters
-    void setActiveObject(GameObject* object) { mpActiveObject = object; }
-    void setRuntimeActiveObject(GameObject* object) { mpRuntimeActiveObject = object; }
+    void setActiveObject(GameObject* object) { mpActiveObject.setObject(object); }
+    void setRuntimeActiveObject(GameObject* object) { mpRuntimeActiveObject.setObject(object); }
 
     // GameObject Creation/Removal
     GameObject* createGameObject(std::string name, smath::transform2D transform = smath::transform2D());

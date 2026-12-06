@@ -27,7 +27,6 @@ enum EventType
     EVENT_SOFTWARE_SAVE,
     EVENT_SOFTWARE_VIEWPORT_RESET,
     EVENT_SOFTWARE_RESET_INTERACTION_ELEMENTS,
-    EVENT_SOFTWARE_SET_ROOT_WINDOW,
     EVENT_SOFTWARE_COMPONENT_DROPDOWN,
     EVENT_SOFTWARE_HIERARCHY_DROPDOWN,
     EVENT_CHANGE_ACTIVE_OBJECT,
@@ -41,6 +40,11 @@ enum EventType
     EVENT_SOFTWARE_REMOVE_MATERIAL,
     EVENT_SOFTWARE_TOGGLE_SCENE_RUNNING,
     EVENT_SOFTWARE_TOGGLE_SCENE_PAUSED,
+
+    EVENT_SOFTWARE_FOLDER_OPEN,
+    EVENT_SOFTWARE_MATERIAL_OPEN,
+    EVENT_SOFTWARE_SHADER_OPEN,
+    EVENT_SOFTWARE_RETURN_BASE_FOLDERS,
 };
 
 
@@ -247,28 +251,6 @@ private:
     int mIntValue;
 };
 
-// * -------------------------- *
-// |  Root Window Change Event  |
-// * -------------------------- *
-enum RootWindowOptions
-{
-    WINDOW_NONE = -1,
-    WINDOW_VIEWPORT,
-};
-class RootWindowChangeEvent : public Event
-{
-public:
-
-    // Constructor
-    RootWindowChangeEvent(RootWindowOptions windowOption) : Event(EVENT_SOFTWARE_SET_ROOT_WINDOW), mWindowOption(windowOption) {}
-
-    // Getters
-    RootWindowOptions getWindowOption() { return mWindowOption; }
-
-
-private:
-    RootWindowOptions mWindowOption;
-};
 
 // * ---------------------------- *
 // |  Active Object Change Event  |

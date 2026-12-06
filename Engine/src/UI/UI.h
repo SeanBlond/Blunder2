@@ -5,7 +5,7 @@
 #include "UIWindows.h"
 
 // UI - Windows
-#include "Windows/TestWindow.h"
+#include "Windows/ResourceWindow.h"
 #include "Windows/ViewportWindow.h"
 #include "Windows/ComponentWindow.h"
 #include "Windows/HierarchyWindow.h"

@@ -13,16 +13,15 @@ bool WindowManager::init(const unsigned int& width, const unsigned int& height)
 	// Creating the default windows
 	mpViewport = new ViewportWindow();
 	mpHierarchy = new HierarchyWindow(nullptr);
-	mpExplorerer = new TestWindow();
+	mpResource = new ResourceWindow();
 	mpComponents = new ComponentWindow(nullptr);
 	mpMaterial = new MaterialWindow(nullptr);
 
 	// Creating locked windows from the default windows
 	mpRootWindow = new LockedWindow(mpViewport, nullptr, mScreenDimensions, LockedWindow::POS_NONE, GraphicsDevice::getInstance()->getRenderer()->getUIScale() * 3.0f);
-	mCurrentRootWindow = WINDOW_VIEWPORT;
 	mpRootWindow->getWindow()->OpenWindow();
 	mpRootWindow->setLeftWindow(mpHierarchy, 0.25f);
-	mpRootWindow->setBottomWindow(mpExplorerer, 0.333f);
+	mpRootWindow->setBottomWindow(mpResource, 0.333f);
 	mpRootWindow->setRightWindow(mpComponents, 0.25f);
 	mpRootWindow->getRightWindow()->setBottomWindow(mpMaterial, 0.35f);
 
@@ -66,42 +65,6 @@ UIElement* WindowManager::checkForElementCollision(smath::vec2 pos)
 
 	// Check for UI Element collision if window is not null
 	return selectedWindow->getElementAtPos({ (int)pos.x, (int)pos.y });
-}
-void WindowManager::changeRootWindow(RootWindowOptions option)
-{
-	// Checking if the new window is the same as the old
-	if (mCurrentRootWindow == option)
-		return;
-
-	// Setting the root window, and creating the respective UI window if need be
-	/*switch (option)
-	{
-	case WINDOW_VIEWPORT:
-		if (!mpViewport) { mpViewport = new ViewportWindow(); }
-		mpRootWindow->ChangeWindow(mpViewport);
-		break;
-
-	case WINDOW_PROJECT_LOADER:
-		if (!mpProjectLoader) { mpProjectLoader = new ProjectLoaderWindow(Shake::getInstance()->getRecentProjectManager()); }
-		mpRootWindow->ChangeWindow(mpProjectLoader);
-		break;
-
-	}
-
-	// Deleteing and setting the old root window pointer to null
-	switch (mCurrentRootWindow)
-	{
-	case WINDOW_VIEWPORT:
-		mpViewport = nullptr;
-		break;
-
-	case WINDOW_PROJECT_LOADER:
-		mpProjectLoader = nullptr;
-		break;
-	}
-
-	// Updating the current root window tracker
-	mCurrentRootWindow = option;*/
 }
 
 // Event-related functions
@@ -189,12 +152,14 @@ void WindowManager::handleEvent(const Event& event)
 		if (mClickedElement)
 		{
 			// Unclicking the element
-			mClickedElement->setClicked(false);
 			mClickedElement->onRelease(castEvent.getClickData());
 
 			// Checking if the release event happened to have deleted the click element
 			if (!mClickedElement)
 				return;
+
+			// Resetting the clicked elements boolean
+			mClickedElement->setClicked(false);
 
 			// Checking if the element has now started a text entry
 			TextInput* textInput = mClickedElement->getTextInput();

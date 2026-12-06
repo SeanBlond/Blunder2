@@ -22,6 +22,7 @@ enum ElementType
 	UI_TEXT_ENTRY,
 	UI_COLOR_ENTRY,
 	UI_DROPDOWN,
+	UI_RESOURCE,
 };
 
 // Base Class for a UI Element

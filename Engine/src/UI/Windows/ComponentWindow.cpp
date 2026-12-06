@@ -55,10 +55,6 @@ void ComponentWindow::generateComponentGroups()
 }
 void ComponentWindow::updateActiveObject(ActiveObject* newObject)
 {
-	// Checking if the new game object is the same as the old
-	if (mpActiveObject == newObject)
-		return;
-
 	// Setting new game object reference, then creating ui for it
 	mpActiveObject = newObject;
 	generateComponentGroups();

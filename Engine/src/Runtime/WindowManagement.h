@@ -31,12 +31,10 @@ public:
 	void updateWindows(smath::vec2 screenDimensions);
 	void drawWindows(GraphicsRenderer* renderer);
 	UIElement* checkForElementCollision(smath::vec2 pos);
-	void changeRootWindow(RootWindowOptions option);
 
 private:
 	smath::vec2 mScreenDimensions;
 	LockedWindow* mpRootWindow = nullptr;
-	RootWindowOptions mCurrentRootWindow = WINDOW_NONE;
 
 	// UI Element Interaction Members
 	UIElement* mClickedElement = nullptr;
@@ -46,7 +44,7 @@ private:
 	// Useful UI Windows 
 	ViewportWindow* mpViewport = nullptr;
 	HierarchyWindow* mpHierarchy = nullptr;
-	TestWindow* mpExplorerer = nullptr;
+	ResourceWindow* mpResource = nullptr;
 	ComponentWindow* mpComponents = nullptr;
 	MaterialWindow* mpMaterial = nullptr;
 };

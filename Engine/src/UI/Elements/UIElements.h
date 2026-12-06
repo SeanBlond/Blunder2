@@ -17,3 +17,5 @@
 #include "Labelled Elements/MaterialDropdown.h"
 #include "Labelled Elements/LabelledTextEntry.h"
 #include "Labelled Elements/LabelledToggle.h"
+#include "Resource Elements/ResourceElement.h"
+#include "Resource Elements/FolderElement.h"

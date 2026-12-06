@@ -24,7 +24,7 @@ add_library(
     "src/UI/TextInput.h" "src/UI/TextInput.cpp"
 
     # UI - Windows
-    "src/UI/Windows/TestWindow.h" "src/UI/Windows/TestWindow.cpp"
+    "src/UI/Windows/ResourceWindow.h" "src/UI/Windows/ResourceWindow.cpp"
     "src/UI/Windows/ComponentWindow.h" "src/UI/Windows/ComponentWindow.cpp"
     "src/UI/Windows/ViewportWindow.h" "src/UI/Windows/ViewportWindow.cpp"
     "src/UI/Windows/HierarchyWindow.h" "src/UI/Windows/HierarchyWindow.cpp"
@@ -79,7 +79,7 @@ add_library(
 
     # Blunder (Software Class)
     "src/Runtime/Blunder.h" "src/Runtime/Blunder.cpp"
-)
+ "src/UI/Elements/Resource Elements/ResourceElement.h" "src/UI/Elements/Resource Elements/ResourceElement.cpp" "src/UI/Elements/Resource Elements/FolderElement.h")
 target_include_directories(ENGINE PUBLIC include)
 
 target_link_libraries(ENGINE PUBLIC SDL3::SDL3)

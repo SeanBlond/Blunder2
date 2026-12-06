@@ -1,0 +1,160 @@
+#include "ResourceWindow.h"
+
+// Element related functions
+void ResourceWindow::createBaseFolders()
+{
+	// Clearing elements
+	removeAllElements();
+
+	// Defining the size of the elements
+	float elementSize = mExplorerQuad.h * 0.5f;
+
+	// Spawning in two folders, one for shaders and the other for materials
+	addElement(new FolderUIResource(
+		UIQuad(mExplorerQuad.TopLeft(), smath::vec2(elementSize)),
+		FolderUIResource::UI_FOLDER_SHADER
+	));
+	addElement(new FolderUIResource(
+		UIQuad(mExplorerQuad.TopLeft() + smath::vec2(elementSize, 0.0f), smath::vec2(elementSize)),
+		FolderUIResource::UI_FOLDER_MATERIAL
+	));
+}
+void ResourceWindow::createShaderElements()
+{
+	// Clearing elements
+	removeAllElements();
+
+	// Defining the size of the elements
+	float elementSize = mExplorerQuad.h * 0.5f;
+
+	// Spawning in two folders, one for shaders and the other for materials
+	addElement(new FolderUIResource(
+		UIQuad(mExplorerQuad.TopLeft(), smath::vec2(elementSize)),
+		FolderUIResource::UI_FOLDER_RETURN
+	));
+}
+void ResourceWindow::createMaterialElements()
+{
+	// Clearing elements
+	removeAllElements();
+
+	// Defining the size of the elements
+	float elementSize = mExplorerQuad.h * 0.5f;
+
+	// Spawning in two folders, one for shaders and the other for materials
+	addElement(new FolderUIResource(
+		UIQuad(mExplorerQuad.TopLeft(), smath::vec2(elementSize)),
+		FolderUIResource::UI_FOLDER_RETURN
+	));
+}
+
+
+// Event listener spawning function
+void ResourceWindow::addEvents()
+{
+	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_FOLDER_OPEN, this);
+	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_MATERIAL_OPEN, this);
+	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_SHADER_OPEN, this);
+	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_RETURN_BASE_FOLDERS, this);
+}
+
+// Override functions (UIWindow)
+void ResourceWindow::OpenWindow()
+{
+
+}
+void ResourceWindow::CloseWindow() 
+{
+    // Does nothing yet
+}
+void ResourceWindow::ResizeWindow() 
+{
+	// Getting ui scale
+	float uiScale = GraphicsDevice::getInstance()->getRenderer()->getUIScale();
+
+    // Define the size of the "file" explorer
+	mExplorerQuad = UIQuad(
+		uiScale * 5 + mPosition.getXOffset(), uiScale * 40 + mPosition.getYOffset(),
+		mPosition.getWidth() - (uiScale * 10), mPosition.getHeight() - (uiScale * 45)
+	);
+
+	// Creating base folders
+	createBaseFolders();
+}
+void ResourceWindow::DrawWindow(GraphicsRenderer* renderer) 
+{
+	// Setting the viewport
+	renderer->setNewViewport(mPosition.getRect());
+
+	// Drawing the background 
+	renderer->addRectangle(mPosition.getRect(), 0.0f, smath::Color(0.25f));
+
+	// Drawing the window title text
+	renderer->addText(mWindowName, smath::vec2(5, 25) * renderer->getUIScale() + mPosition.getOffset(), 0.01f, renderer->getTextSize(TEXT_LARGE));
+
+	// Drawing the line under the text
+	renderer->addLine(
+		smath::vec2(5, 35) * renderer->getUIScale() + mPosition.getOffset(),
+		smath::vec2(mPosition.getWidth(), 0.0f) + smath::vec2(-5, 35) * renderer->getUIScale() + mPosition.getOffset(),
+		0.01f, smath::Color(0.2f), 3.0f
+	);
+
+	// Drawing a background to the histogram
+	renderer->addRectangle(mExplorerQuad.getSDL_FRect(), 0.01f, smath::Color(0.2f));
+
+	// Drawing all elements
+	for (UIElement* element : mpElements)
+	{
+		element->drawElement(renderer, 0.03f);
+	}
+}
+
+
+// Override function definitions (EventListener)
+void ResourceWindow::handleEvent(const Event& event)
+{
+	// Checking if the event is the right type
+	if (event.getType() == EVENT_SOFTWARE_FOLDER_OPEN)
+	{
+		// Casting the event
+		const IntValueEvent castEvent = static_cast<const IntValueEvent&>(event);
+
+		// Checking which folder was opened
+		switch (castEvent.getIntValue())
+		{
+		case (int)FolderUIResource::UI_FOLDER_RETURN:
+			mState = ResourceWindow::EXPLORER_BASE;
+			createBaseFolders();
+			break;
+
+		case (int)FolderUIResource::UI_FOLDER_SHADER:
+			mState = ResourceWindow::EXPLORER_SHADERS;
+			createShaderElements();
+			break;
+
+		case (int)FolderUIResource::UI_FOLDER_MATERIAL:
+			mState = ResourceWindow::EXPLORER_MATERIALS;
+			createMaterialElements();
+			break;
+		}
+	}
+	else if (event.getType() == EVENT_SOFTWARE_MATERIAL_OPEN)
+	{
+		// Casting the event
+		const IntValueEvent castEvent = static_cast<const IntValueEvent&>(event);
+
+		std::cout << "Open Material: " << castEvent.getIntValue() << std::endl;
+	}
+	else if (event.getType() == EVENT_SOFTWARE_SHADER_OPEN)
+	{
+		// Casting the event
+		const IntValueEvent castEvent = static_cast<const IntValueEvent&>(event);
+
+		std::cout << "Open Shader: " << castEvent.getIntValue() << std::endl;
+	}
+	else if (event.getType() == EVENT_SOFTWARE_RETURN_BASE_FOLDERS)
+	{
+		mState = ResourceWindow::EXPLORER_BASE;
+		createBaseFolders();
+	}
+}
