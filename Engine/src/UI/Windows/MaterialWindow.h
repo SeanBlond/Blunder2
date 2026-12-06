@@ -20,7 +20,7 @@ public:
     void createMaterialSettings();
     void updateElementPositions();
     UIElement* createElementFromUniform(Uniform* uniform);
-    void createSettingsFromUniform(Uniform* uniform, int uniformIndex, float uiScale, float& yPos);
+    void createSettingsFromUniform(Uniform* uniform, int index, float uiScale, float& yPos);
 
     // Override functions (UIWindow)
     void OpenWindow() override;
@@ -45,8 +45,8 @@ private:
         "color",
     };
     std::vector<int*> mpUniformTypes;
+    std::vector<Uniform*> mpUniforms;
     bool mIsEditing = false;
-    Uniform* newUniformFromType();
 
     // Private function for adding events to listen to
     void addEvents();

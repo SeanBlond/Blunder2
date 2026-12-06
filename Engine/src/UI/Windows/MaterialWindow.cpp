@@ -38,10 +38,9 @@ void MaterialWindow::createMaterialElements()
     yPos += uiScale * 45;
 
     // Looping through each uniform in the material and adding it
-    for (int i = 0; i < mpMaterial->getMaterial()->getUniformCount(); i++)
+    std::vector<Uniform*> uniformVector = mpMaterial->getMaterial()->getUniformVector();
+    for (Uniform* uniform : uniformVector)
     {
-        Uniform* uniform = mpMaterial->getMaterial()->getUniformAtIndex(i);
-
         // If the uniform is null, skip
         if (!uniform)
             continue;
@@ -111,20 +110,21 @@ void MaterialWindow::createMaterialSettings()
     addElement(nameTextEntry);
     yPos += nameTextEntry->getQuad().h + uiScale * 5;
 
-    // Looping through each uniform in the material and creating settings for it
-    for (int i = 0; i < mpMaterial->getMaterial()->getUniformCount(); i++)
-    {
-        Uniform* uniform = mpMaterial->getMaterial()->getUniformAtIndex(i);
+    // Updating the uniform vector
+    mpUniforms = mpMaterial->getMaterial()->getUniformVector();
 
+    // Looping through each uniform in the material and creating settings for it
+    for (int i = 0; i < mpUniforms.size(); i++)
+    {
         // Adding a integer value for the uniform type
-        mpUniformTypes.push_back((!uniform ? 0 : new int(uniform->getType())));
+        mpUniformTypes.push_back(new int(mpUniforms[i]->getType()));
 
         // If the uniform is null, skip
-        if (!uniform)
+        if (!mpUniforms[i])
             continue;
 
         // Otherwise, create settings elements for it
-        createSettingsFromUniform(uniform, i, uiScale, yPos);
+        createSettingsFromUniform(mpUniforms[i], i, uiScale, yPos);
     }
 
     // Adding a button for adding a new uniform
@@ -190,7 +190,7 @@ UIElement* MaterialWindow::createElementFromUniform(Uniform* uniform)
     // Returning the (potentially) newly created elements
     return outputElement;
 }
-void MaterialWindow::createSettingsFromUniform(Uniform* uniform, int uniformIndex, float uiScale, float& yPos)
+void MaterialWindow::createSettingsFromUniform(Uniform* uniform, int index, float uiScale, float& yPos)
 {
     // Calculating the width of each ui element
     float elementWidth = (mPosition.getWidth() - uiScale * (25 + 45)) * 0.5f;
@@ -206,14 +206,14 @@ void MaterialWindow::createSettingsFromUniform(Uniform* uniform, int uniformInde
     UIElement* uniformTypeDropdown = new Dropdown(UIQuad(
         smath::vec2(mPosition.getXOffset() + uiScale * 15 + elementWidth, yPos),
         smath::vec2(elementWidth, 40 * uiScale)),
-        mpUniformTypes[uniformIndex], UNIFORM_OPTIONS, new IntValueEvent(EVENT_SOFTWARE_UPDATE_UNIFORM_TYPE, uniformIndex));
+        mpUniformTypes[index], UNIFORM_OPTIONS, new IntValueEvent(EVENT_SOFTWARE_UPDATE_UNIFORM_TYPE, index));
     addElement(uniformTypeDropdown);
 
     // Creating a uniform delete button
     UIElement* uniformDeleteButton = new ImageButton(UIQuad(
         smath::vec2(mPosition.getXOffset() + mPosition.getWidth() - 50 * uiScale, yPos),
         smath::vec2(40 * uiScale)),
-        "Trash_Symbol", new IntValueEvent(EVENT_SOFTWARE_REMOVE_UNIFORM, uniformIndex));
+        "Trash_Symbol", new IntValueEvent(EVENT_SOFTWARE_REMOVE_UNIFORM, index));
     addElement(uniformDeleteButton);
 
     yPos += uniformNameEntry->getQuad().h + uiScale * 5;
@@ -310,11 +310,11 @@ void MaterialWindow::handleEvent(const Event& event)
         if (mpMaterial)
         {
             // Checking if the new uniform type is the same as the previous
-            if (newType == mpMaterial->getMaterial()->getUniformAtIndex(castEvent.getIntValue())->getType())
+            if (newType == mpUniforms[castEvent.getIntValue()]->getType())
                 return; // Does nothing
 
             // Replacing the uniform
-            mpMaterial->getMaterial()->replaceUniformAt(newType, castEvent.getIntValue());
+            mpMaterial->getMaterial()->replaceUniform(newType, mpUniforms[castEvent.getIntValue()]->getUniformName());
 
             // Recompilig the material
             mpMaterial->generateGraphicsPipeline();
@@ -329,7 +329,7 @@ void MaterialWindow::handleEvent(const Event& event)
         if (mpMaterial)
         {
             // Removing the uniform
-            mpMaterial->getMaterial()->removeUniformAt(castEvent.getIntValue());
+            mpMaterial->getMaterial()->removeUniform(mpUniforms[castEvent.getIntValue()]->getUniformName());
 
             // Recreating settings UI
             createMaterialSettings();

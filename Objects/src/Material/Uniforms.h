@@ -63,6 +63,9 @@ public:
     uint32_t getSize() override { return (uint32_t)sizeof(int); }
     std::string getUniformSaveCode() override;
 
+    // Value setter
+    void setValue(const int& value) { mValue = value; }
+
 private:
     int mValue;
 };
@@ -77,6 +80,9 @@ public:
     void* getData() override { return static_cast<void*>(&mValue); }
     uint32_t getSize() override { return (uint32_t)sizeof(float); }
     std::string getUniformSaveCode() override;
+
+    // Value setter
+    void setValue(const float& value) { mValue = value; }
 
 
 private:
@@ -94,6 +100,9 @@ public:
     uint32_t getSize() override { return (uint32_t)sizeof(smath::vec2); }
     std::string getUniformSaveCode() override;
 
+    // Value setter
+    void setValue(const smath::vec2& value) { mValue = value; }
+
 private:
     smath::vec2 mValue;
 };
@@ -109,6 +118,9 @@ public:
     uint32_t getSize() override { return (uint32_t)sizeof(smath::vec3); }
     std::string getUniformSaveCode() override;
 
+    // Value setter
+    void setValue(const smath::vec3& value) { mValue = value; }
+
 private:
     smath::vec3 mValue;
 };
@@ -123,6 +135,9 @@ public:
     void* getData() override { return static_cast<void*>(&mValue); }
     uint32_t getSize() override { return (uint32_t)sizeof(smath::vec4); }
     std::string getUniformSaveCode() override;
+
+    // Value setter
+    void setValue(const smath::vec4& value) { mValue = value; }
 
 private:
     smath::vec4 mValue;

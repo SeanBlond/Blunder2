@@ -4,141 +4,110 @@
 Material::~Material()
 {
     // Deallocating all uniforms
-    for (Uniform* uniform : mpUniforms)
+    for (auto pair : mpUniformsMap)
     {
-        delete uniform;
-        uniform = nullptr;
+        delete pair.second;
+		pair.second = nullptr;
     }
-    mpUniforms.clear();
+    mpUniformsMap.clear();
 }
-
-// Shadercode filepath functions
-/*void Material::loadShadercodeFile()
-{
-	// If the code filepath can't be opened, create a new one
-	std::filesystem::path tempPath(mCodeFilepath);
-	if (std::filesystem::exists(tempPath))
-	{
-		// Shadercode file exists, return out!
-		return;
-	}
-
-
-	// Defining a propper filepath
-	std::string outputFilepath = (mCodeFilepath == "") ? ("resources/Materials/Shaders/" + mMaterialName + ".hlsl") : mCodeFilepath;
-
-	// Shadercode file doesn't exist, start creating a new one
-	std::cout << "Shadercode Filepath \"" << mCodeFilepath << "\" does not exist, creating a new one at " << outputFilepath << std::endl;
-	mCodeFilepath = outputFilepath;
-
-	// Creating the ostream file
-	std::ofstream shadercodeFile(outputFilepath);
-
-	// Outputting the blurb for the material name and available uniforms
-	shadercodeFile << "// Shadercode for Material: " << mMaterialName << std::endl;
-	shadercodeFile << R"(
-// Input Struct contains:
-// float3 input.Position, world position of the object
-// float2 input.TexCoord, texture coordinate of the object
-)" << std::endl;
-	shadercodeFile << "// Available Uniforms:" << std::endl;
-	for (Uniform* uniform : mpUniforms)
-	{
-		shadercodeFile << "// " << UniformTypeToString(uniform->getType()) << ' ' << uniform->getUniformName() << ";\n";
-	}
-	shadercodeFile << std::endl;
-
-	shadercodeFile << "// Main Function" << std::endl <<
-		"float4 mainColor(Input input) \n{\n    return float4(1.0, 1.0, 1.0, 1.0);\n};" << std::endl;
-}*/
 
 // Uniforms Management function definitions
 void Material::addUniform(Uniform* uniform)
 {
+	// If the uniform is null, return out
+	if (!uniform)
+		return;
+
 	// If the material already has the max amount of uniforms, delete the uniform and do nothing
-	if (mpUniforms.size() >= MAX_UNIFORM_AMOUNT)
+	if (mpUniformsMap.size() >= MAX_UNIFORM_AMOUNT)
 	{
 		delete uniform;
 		uniform = nullptr;
 		return;
 	}
 
-    mpUniforms.push_back(uniform);
+	// Checking if the new uniform has the same name as another
+	if (mpUniformsMap.contains(uniform->getUniformName()))
+	{
+		// Material has the same name as another, convert it to a valid name
+		std::cout << "MAP ALREADY CONTAINS " << uniform->getUniformName() << std::endl;
+		changeToValidName(uniform);
+		std::cout << "NAME CHANGED TO " << uniform->getUniformName() << std::endl;
+
+		delete uniform;
+		uniform = nullptr;
+		return;
+	}
+
+	mpUniformsMap.insert({ uniform->getUniformName(), uniform });
 }
 void Material::addBlankUniform()
 {
 	// Adding a blank float uniform with name "New_Float"
 	addUniform(new FloatUniform("_New_Float", 0.0f));
-
-	// Calling function to manage names
-	manageUniformNames();
 }
-void Material::removeUniformAt(const int& index)
+void Material::removeUniform(const std::string& key)
 {
-	// If index is invalid, return out
-	if (index < 0 || index >= mpUniforms.size())
-		return;
-
 	// Otherwise, remove the uniform!
-	mpUniforms.erase(mpUniforms.begin() + index);
+	mpUniformsMap.erase(key);
 }
-void Material::replaceUniformAt(const UniformType& newType, const int& index)
+void Material::replaceUniform(const UniformType& newType, const std::string& key)
 {
-	// Do nothing if invalid index
-	if (index < 0 || index >= mpUniforms.size())
+	// If the map does not contian the key, return out
+	if (!(mpUniformsMap.contains(key)))
 		return;
 
 	// Removing the old one
-	std::string uniformName = mpUniforms[index]->getUniformName();
-	mpUniforms.erase(mpUniforms.begin() + index);
+	std::string uniformName = mpUniformsMap[key]->getUniformName();
+	delete mpUniformsMap[key];
+	mpUniformsMap.erase(key);
 
 	// Adding the new uniform
-    mpUniforms.insert(mpUniforms.begin() + index, newUniformFromType(newType, uniformName));
+	mpUniformsMap.insert({ uniformName, newUniformFromType(newType, uniformName) });
 }
 int Material::getUniformCount() const
 {
-    return mpUniforms.size();
+    return mpUniformsMap.size();
 }
-Uniform* Material::getUniformAtIndex(const int& index)
+Uniform* Material::getUniform(const std::string& key)
 {
-    // Returning null if index is out of range
-    if (index < 0 || index >= mpUniforms.size())
-        return nullptr;
-
-    return mpUniforms[index];
+    return mpUniformsMap.at(key);
 }
 void Material::manageUniformNames()
 {
-	// Defining a set that will contain all uniform names
-	std::unordered_set<std::string> usedUniformNames;
-
-	// Loop through all uniforms and add it's name to a 
-	for (Uniform* uniform : mpUniforms)
+	// Generating a vector of the pairs of the map
+	std::vector<std::pair<std::string, Uniform*>> pairVector;
+	pairVector.reserve(mpUniformsMap.size());
+	for (auto pair : mpUniformsMap)
 	{
-		// Checking if the uniform is equivalent to one already used
-		if (usedUniformNames.count(uniform->getUniformName()))
+		pairVector.push_back(pair);
+	}
+
+	// Looping through each uniform and checking two things:
+	// 1. Is the uniform key the same as the uniform's name?
+	// 2. is the uniforms name/key already used in the map?
+	for (auto pair : pairVector)
+	{
+		// If the uniform value of the pair is invalid, remove it and continue on
+		if (!(pair.second))
 		{
-			std::string invalidName = uniform->getUniformName();
-
-			// Equivalent uniform name already taken, adding a footer to it's name then adding it
-			for (int i = 0; i < MAX_UNIFORM_AMOUNT + 1; i++)
-			{
-				// Defining a new name with a number-based footer
-				std::string newName = invalidName + '_' + std::to_string(i);
-
-				// If this name is not used, change and add it, then break out of the for loop
-				if (!(usedUniformNames.count(newName)))
-				{
-					uniform->setName(newName);
-					usedUniformNames.insert(uniform->getUniformName());
-					break;
-				}
-			}
+			mpUniformsMap.erase(pair.first);
+			continue;
 		}
-		else
+
+		// Checking if the key and uniform name are the same
+		if (pair.first != pair.second->getUniformName())
 		{
-			// Uniform equivalent not used, add it to the set
-			usedUniformNames.insert(uniform->getUniformName());
+			// Defining the uniform
+			Uniform* uniform = pair.second;
+
+			// First try to resolve any issues with a potential duplicate name
+			changeToValidName(uniform);
+
+			// Then erase the entry with the old key, and add in the new
+			mpUniformsMap.erase(pair.first);
+			mpUniformsMap.insert({ uniform->getUniformName(), uniform });
 		}
 	}
 }
@@ -161,8 +130,120 @@ void Material::saveMaterialToFile()
 	outputFile << "SHADERKEY " << mShaderKey << std::endl;
 
 	// Looping through each uniform and outputting it
-	for (Uniform* uniform : mpUniforms)
+	for (auto pair : mpUniformsMap)
 	{
-		outputFile << "UNIFORM " << uniform->getUniformSaveCode() << std::endl;
+		outputFile << "UNIFORM " << pair.second->getUniformSaveCode() << std::endl;
 	}
+}
+
+// Uniform name change function definition
+void Material::changeToValidName(Uniform* uniform)
+{
+	// If the uniform's name is not already within the map, do nothing
+	if (!mpUniformsMap.contains(uniform->getUniformName()))
+		return;
+
+	// Otherwise, continuely try to add a footer to it's name that makes it unique
+	std::string invalidName = uniform->getUniformName();
+	for (int i = 0; i < MAX_UNIFORM_AMOUNT + 1; i++)
+	{
+		// Defining a new name with a number-based footer
+		std::string newName = invalidName + '_' + std::to_string(i);
+
+		// If this name is not used, change and add it, then break out of the for loop
+		if (!(mpUniformsMap.contains(newName)))
+		{
+			uniform->setName(newName);
+			break;
+		}
+	}
+}
+
+// Getter definition(s)
+std::vector<Uniform*> Material::getUniformVector() const
+{
+	// Defining the vector
+	std::vector<Uniform*> uniformVector;
+	uniformVector.reserve(mpUniformsMap.size());
+
+	// Looping through each key pair and adding the second value to the vector
+	for (auto pair : mpUniformsMap)
+	{
+		uniformVector.push_back(pair.second);
+	}
+
+	// Returning the vector
+	return uniformVector;
+}
+
+// Material Uniform Value Setter definitions
+void Material::setInt(const std::string& key, const int& value)
+{
+	// If there is no uniform with the name 'key', return out
+	if (!mpUniformsMap.contains(key))
+		return;
+
+	// Otherwise, check if the keyed uniform matches the type of the function call
+	if (mpUniformsMap[key]->getType() != UNIFORM_INT)
+		return; // Mismatch type, return out
+
+	// Otherwise, set the value of the uniform
+	IntUniform* castUniform = static_cast<IntUniform*>(mpUniformsMap[key]);
+	castUniform->setValue(value);
+}
+void Material::setFloat(const std::string& key, const float& value)
+{
+	// If there is no uniform with the name 'key', return out
+	if (!mpUniformsMap.contains(key))
+		return;
+
+	// Otherwise, check if the keyed uniform matches the type of the function call
+	if (mpUniformsMap[key]->getType() != UNIFORM_FLOAT)
+		return; // Mismatch type, return out
+
+	// Otherwise, set the value of the uniform
+	FloatUniform* castUniform = static_cast<FloatUniform*>(mpUniformsMap[key]);
+	castUniform->setValue(value);
+}
+void Material::setFloat2(const std::string& key, const smath::vec2& value)
+{
+	// If there is no uniform with the name 'key', return out
+	if (!mpUniformsMap.contains(key))
+		return;
+
+	// Otherwise, check if the keyed uniform matches the type of the function call
+	if (mpUniformsMap[key]->getType() != UNIFORM_FLOAT2)
+		return; // Mismatch type, return out
+
+	// Otherwise, set the value of the uniform
+	Float2Uniform* castUniform = static_cast<Float2Uniform*>(mpUniformsMap[key]);
+	castUniform->setValue(value);
+}
+void Material::setFloat3(const std::string& key, const smath::vec3& value)
+{
+	// If there is no uniform with the name 'key', return out
+	if (!mpUniformsMap.contains(key))
+		return;
+
+	// Otherwise, check if the keyed uniform matches the type of the function call
+	if (mpUniformsMap[key]->getType() != UNIFORM_FLOAT3)
+		return; // Mismatch type, return out
+
+	// Otherwise, set the value of the uniform
+	Float3Uniform* castUniform = static_cast<Float3Uniform*>(mpUniformsMap[key]);
+	castUniform->setValue(value);
+}
+void Material::setFloat4(const std::string& key, const smath::vec4& value)
+{
+	// If there is no uniform with the name 'key', return out
+	if (!mpUniformsMap.contains(key))
+		return;
+
+	// Otherwise, check if the keyed uniform matches the type of the function call
+	if (mpUniformsMap[key]->getType() != UNIFORM_FLOAT4)
+		return; // Mismatch type, return out
+
+	// Otherwise, set the value of the uniform
+	Float4Uniform* castUniform = static_cast<Float4Uniform*>(mpUniformsMap[key]);
+	castUniform->setValue(value);
 }

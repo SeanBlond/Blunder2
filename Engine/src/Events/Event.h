@@ -252,6 +252,22 @@ private:
     int mIntValue;
 };
 
+// * -------------------- *
+// |  String Value Event  |
+// * -------------------- *
+class StringValueEvent : public Event
+{
+public:
+    // Constructor
+    StringValueEvent(EventType event, const std::string value) : Event(event), mString(value) {}
+
+    // Getters
+    std::string getString() const { return mString; }
+
+private:
+    std::string mString;
+};
+
 
 // * ---------------------------- *
 // |  Active Object Change Event  |

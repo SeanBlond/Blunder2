@@ -32,36 +32,17 @@ struct Input
 )" << std::endl;
 
 	// If there are any uniforms, add them as a uniform buffer
-	if (mpMaterial->mpUniforms.size() != 0)
+	if (mpMaterial->mpUniformsMap.size() != 0)
 	{
 		// Adding the buffer to the stream
 		shaderCodeStream << "cbuffer UBO : register(b0, space3) \n{\n";
 
-		// Creating an unordedred set to keep track of the uniforms added, so there can be no repeats
-		std::unordered_set<std::string> usedUniformNames;
-
 		// Adding each uniform
-		for (Uniform* uniform : mpMaterial->mpUniforms)
+		for (auto pair : mpMaterial->mpUniformsMap)
 		{
-			// Checking if the uniform is equivalent to one already used
-			if (usedUniformNames.count(uniform->getUniformName()))
-			{
-				// Equuivalent uniform already used, skipping over it
-				std::cout << "The uniform name \"" << uniform->getUniformName() << "\" has already been used" << std::endl;
-				continue;
-			}
-			else
-			{
-				// Uniform equivalent not used, add it to the set
-				usedUniformNames.insert(uniform->getUniformName());
-			}
-
-			// Adding the uniformto the shader code
-			shaderCodeStream << '\t' << UniformTypeToString(uniform->getType()) << ' ' << uniform->getUniformName() << ";\n";
+			// Adding the uniform to the shader code
+			shaderCodeStream << '\t' << UniformTypeToString(pair.second->getType()) << ' ' << pair.second->getUniformName() << ";\n";
 		}
-
-		// Clearing the set
-		usedUniformNames.clear();
 
 		// Closing the buffer
 		shaderCodeStream << "};\n";
@@ -236,14 +217,14 @@ bool MaterialWrapper::bind(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPas
 
 	// Calculating the total size of all the uniforms
 	uint32_t totalUniformSize = 0;
-	for (Uniform* uniform : mpMaterial->mpUniforms)
+	for (auto pair : mpMaterial->mpUniformsMap)
 	{
 		// If uniform is invalid, skip!
-		if (!uniform)
+		if (!pair.second)
 			continue;
 
 		// Adding the size
-		totalUniformSize += uniform->getSize();
+		totalUniformSize += pair.second->getSize();
 	}
 
 	// Reserving the space for the uniforms
@@ -251,17 +232,17 @@ bool MaterialWrapper::bind(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPas
 
 	// Writing each of the uniform's data into the memory
 	uint32_t byteOffset = 0;
-	for (Uniform* uniform : mpMaterial->mpUniforms)
+	for (auto pair : mpMaterial->mpUniformsMap)
 	{
 		// If uniform is invalid, skip!
-		if (!uniform)
+		if (!pair.second)
 			continue;
 
 		// Copying the memory
-		SDL_memcpy(uniformData + byteOffset, uniform->getData(), uniform->getSize());
+		SDL_memcpy(uniformData + byteOffset, pair.second->getData(), pair.second->getSize());
 
 		// Adding the byte offset
-		byteOffset += uniform->getSize();
+		byteOffset += pair.second->getSize();
 	}
 
 	// Sending the data to the gpu
