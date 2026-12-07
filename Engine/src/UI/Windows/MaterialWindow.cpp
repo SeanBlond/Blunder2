@@ -74,6 +74,7 @@ void MaterialWindow::createMaterialSettings()
 {
     // Removing all the old elements
     removeAllElements();
+    mpShaderDropdown = nullptr;
 
     // Clearing the uniform type vector
     for (int* type : mpUniformTypes)
@@ -102,13 +103,31 @@ void MaterialWindow::createMaterialSettings()
     addElement(settingsButton);
 
     // Adding a text entry for the name
-    UIElement* nameTextEntry = new TextEntry(UIQuad(
+    UIElement* nameTextEntry = new LabelledTextEntry(UIQuad(
         smath::vec2(mPosition.getXOffset() + uiScale * 10, yPos),
-        smath::vec2(mPosition.getWidth() - 80 * uiScale, 40 * uiScale)),
-        mpMaterial->getMaterial()->getNameAddress()
+        smath::vec2(mPosition.getWidth() - 70 * uiScale, 40 * uiScale)),
+        "Name", mpMaterial->getMaterial()->getNameAddress(),
+        new Event(EVENT_SOFTWARE_UPDATE_RESOURCE_NAMES)
     );
     addElement(nameTextEntry);
     yPos += nameTextEntry->getQuad().h + uiScale * 5;
+
+    // Adding a shader dropdown for the shadercode
+    mpShaderDropdown = new ShaderDropdown(UIQuad(
+        smath::vec2(mPosition.getXOffset() + uiScale * 10, yPos),
+        smath::vec2(mPosition.getWidth() - 70 * uiScale, 40 * uiScale)),
+        mpMaterial->getMaterial()
+    );
+    addElement(mpShaderDropdown);
+
+    // Adding a button to create a shader file specifically for the current material
+    UIElement* createShaderButton = new ImageButton(UIQuad(
+        smath::vec2(mPosition.getXOffset() + mPosition.getWidth() - uiScale * 50, yPos),
+        smath::vec2(uiScale * 40)),
+        "Add_Symbol", new Event(EVENT_SOFTWARE_CREATE_ACTIVE_MATERIAL_SHADERCODE)
+    );
+    addElement(createShaderButton);
+    yPos += mpShaderDropdown->getQuad().h + uiScale * 5;
 
     // Updating the uniform vector
     mpUniforms = mpMaterial->getMaterial()->getUniformVector();
@@ -218,7 +237,12 @@ void MaterialWindow::createSettingsFromUniform(Uniform* uniform, int index, floa
 
     yPos += uniformNameEntry->getQuad().h + uiScale * 5;
 }
-
+void MaterialWindow::updateShaderDropdown()
+{
+    // Calling the store name function of the dropdown (if it exists)
+    if (mpShaderDropdown)
+        mpShaderDropdown->storeShaderName();
+}
 
 // Override functions (UIWindow)
 void MaterialWindow::OpenWindow()
@@ -376,4 +400,5 @@ void MaterialWindow::addEvents()
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_ADD_UNIFORM, this);
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_RECOMPILE_MATERIAL, this);
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_MANAGE_UNIFORM_NAMES, this);
+    EventSystem::getInstance()->addListener(EVENT_SOFTWARE_CREATE_ACTIVE_MATERIAL_SHADERCODE, this);
 }

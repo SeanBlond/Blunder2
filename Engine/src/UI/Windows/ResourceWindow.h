@@ -6,6 +6,9 @@
 class ResourceWindow : public UIWindow, public EventListener
 {
 public:
+    // enum for storing current state
+    enum ExplorerState { EXPLORER_BASE, EXPLORER_SHADERS, EXPLORER_MATERIALS };
+    
     // Constructor(s)
     ResourceWindow(float width, float height, float xoffset, float yoffset)
         : UIWindow(width, height, xoffset, yoffset, "Resources") { addEvents(); }
@@ -14,6 +17,9 @@ public:
 
     // Event listener spawning function
     void addEvents();
+
+    // Change State Function
+    void changeState(ExplorerState state);
 
     // Override functions (UIWindow)
     void OpenWindow() override;
@@ -25,9 +31,6 @@ public:
     void handleEvent(const Event& event);
 
 private:
-    // Private enum for storing current state
-    enum ExplorerState { EXPLORER_BASE, EXPLORER_SHADERS, EXPLORER_MATERIALS };
-
     ExplorerState mState = EXPLORER_BASE;
     UIQuad mExplorerQuad;
     UIResource* mpSelectedResource = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE

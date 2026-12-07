@@ -35,7 +35,7 @@ void ShaderManager::loadShadersFromFile()
     // Checking if the shader filepath exists
     if (!shaderFile)
     {
-        std::cout << "Materials file does not exist, could not load any :(" << std::endl;
+        std::cout << "Shaders file does not exist, could not load any :(" << std::endl;
         return;
     }
 
@@ -72,6 +72,11 @@ void ShaderManager::loadShadersFromFile()
         std::getline(shaderFile, shaderFilename);
         shaderFilename = shaderFilename.substr(1);
 
+        // Checking if the shader filepath exists
+        std::filesystem::path tempPath(getShadercodeFilepath(shaderFilename));
+        if (!std::filesystem::exists(tempPath))
+            continue; // Shadercode file already exists, skip!
+
         // Checking if the key already exists
         if (mpShadersMap.find(readValue) != mpShadersMap.end())
             continue; // Key already used, skip over this shader
@@ -99,11 +104,11 @@ void ShaderManager::saveShadersToFile()
 }
 
 // Shaders map function definitions
-bool ShaderManager::addShader(Shader* newShader)
+uint16_t ShaderManager::addShader(Shader* newShader)
 {
     // If the shader is null, return out
     if (!newShader)
-        return false;
+        return 0;
 
     // Generating a new key for the shader
     int newKey = generateNewKey();
@@ -112,7 +117,7 @@ bool ShaderManager::addShader(Shader* newShader)
     if (newKey != 0)
         mpShadersMap.insert({ newKey, newShader });
 
-    return (newKey != 0);
+    return newKey;
 }
 void ShaderManager::removeShader(const uint16_t& shaderKey)
 {

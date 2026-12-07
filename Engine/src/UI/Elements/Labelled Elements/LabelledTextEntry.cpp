@@ -60,4 +60,8 @@ void LabelledTextEntry::handleInput()
 {
     // Setting new value
     setValue(getInputText());
+
+    // Firing the event (if it exists)
+    if (mpEnterEvent)
+        EventSystem::getInstance()->fire(*mpEnterEvent);
 }

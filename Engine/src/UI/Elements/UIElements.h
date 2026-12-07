@@ -15,6 +15,7 @@
 #include "Labelled Elements/IntEntry.h"
 #include "Labelled Elements/ColorEntry.h"
 #include "Labelled Elements/MaterialDropdown.h"
+#include "Labelled Elements/ShaderDropdown.h"
 #include "Labelled Elements/LabelledTextEntry.h"
 #include "Labelled Elements/LabelledToggle.h"
 #include "Resource Elements/ResourceElement.h"

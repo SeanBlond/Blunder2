@@ -21,6 +21,10 @@ public:
     void updateElementPositions();
     UIElement* createElementFromUniform(Uniform* uniform);
     void createSettingsFromUniform(Uniform* uniform, int index, float uiScale, float& yPos);
+    void updateShaderDropdown();
+
+    // Getter function
+    MaterialWrapper* getActiveMaterial() { return mpMaterial; }
 
     // Override functions (UIWindow)
     void OpenWindow() override;
@@ -46,6 +50,7 @@ private:
     };
     std::vector<int*> mpUniformTypes;
     std::vector<Uniform*> mpUniforms;
+    ShaderDropdown* mpShaderDropdown = nullptr;
     bool mIsEditing = false;
 
     // Private function for adding events to listen to

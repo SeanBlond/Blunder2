@@ -72,7 +72,7 @@ Shader* ResourceManager::getShader(uint16_t shaderID)
 {
     return mShaderManager.getShader(shaderID);
 }
-bool ResourceManager::addShader(Shader* shader)
+uint16_t ResourceManager::addShader(Shader* shader)
 {
     return mShaderManager.addShader(shader);
 }

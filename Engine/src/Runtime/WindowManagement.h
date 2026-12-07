@@ -26,6 +26,7 @@ public:
 	HierarchyWindow* getHierarchy() { return mpHierarchy; }
 	ComponentWindow* getComponents() { return mpComponents; }
 	MaterialWindow* getMaterial() { return mpMaterial; }
+	ResourceWindow* getResource() { return mpResource; }
 
 	// Runtime Functions
 	void updateWindows(smath::vec2 screenDimensions);

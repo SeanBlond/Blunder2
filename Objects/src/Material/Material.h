@@ -26,6 +26,9 @@ public:
     Uniform* getUniform(const std::string& key);
     void manageUniformNames();
 
+    // Setters
+    void setShaderKey(uint16_t key) { mShaderKey = key; }
+
     // Saving function
     void saveMaterialToFile();
 
@@ -36,6 +39,7 @@ public:
     std::string getMaterialFilename() { std::filesystem::path materialPath(mMaterialFilepath); return materialPath.filename().string(); }
     std::vector<Uniform*> getUniformVector() const;
     uint16_t getKey() const { return mMatKey; }
+    uint16_t getShaderKey() const { return mShaderKey; }
 
     // Material Uniform Value Setters
     void setInt(const std::string& key, const int& value);
@@ -66,6 +70,7 @@ private:
 
     // Friend class that will access all this data to create GPU stuff
     friend class MaterialWrapper;
+    friend class MaterialManager;
 };
 
 #endif // !MATERIAL

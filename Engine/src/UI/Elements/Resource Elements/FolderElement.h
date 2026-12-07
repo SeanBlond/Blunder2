@@ -24,7 +24,7 @@ public:
     void drawElementSymbol(GraphicsRenderer* renderer, const UIQuad& symbolQuad, const float& layerOffset) override
     {
         // Drawing an image of a folder
-        renderer->addTexQuad(symbolQuad.getSDL_FRect(), layerOffset + 0.01f, "Folder_Symbol");
+        renderer->addTexQuad(symbolQuad.getSDL_FRect(), layerOffset + 0.01f, (mFolderType == UI_FOLDER_RETURN ? "Folder_Return_Symbol" : "Folder_Symbol"));
     }
 
 private:

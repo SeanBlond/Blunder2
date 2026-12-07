@@ -29,6 +29,7 @@ void MaterialDropdown::onClick(MouseClickData clickData)
     if (!manager) { return; } // No manager, return out
 
     // Generating the material options
+    mMaterialOptions.push_back({ 0, "No Material" });
     for (auto materialOption : *(manager->getMaterialMap()))
     {
         mMaterialOptions.push_back({
@@ -187,7 +188,7 @@ void MaterialDropdown::storeMaterialName()
     // Checking for the game object's material name
     if (!mpObject)
     {
-        mStoredMaterialName = "INVALID GAMEOBJECT";
+        mStoredMaterialName = "Invalid GameObject";
         return;
     }
 
@@ -195,7 +196,7 @@ void MaterialDropdown::storeMaterialName()
     MaterialWrapper* material = ResourceManager::getInstance()->getMaterial(mpObject->getMaterialKey());
     if (!material)
     {
-        mStoredMaterialName = "NO MATERIAL";
+        mStoredMaterialName = "No Material";
         return;
     }
 

@@ -6,9 +6,14 @@
 class TextEntry : public UIElement, public TextInput
 {
 public:
-    TextEntry(UIQuad quad, std::string* value)
-        : mpValue(value), UIElement(quad, UI_TEXT_ENTRY), TextInput(*value) {
+    TextEntry(UIQuad quad, std::string* value, Event* enterEvent = nullptr)
+        : mpValue(value), mpEnterEvent(enterEvent), UIElement(quad, UI_TEXT_ENTRY), TextInput(*value) {
         setValue(*mpValue); generateInteractable();
+    }
+    ~TextEntry()
+    {
+        delete mpEnterEvent;
+        mpEnterEvent = nullptr;
     }
 
     // Element Functions
@@ -24,6 +29,7 @@ public:
 
 private:
     std::string* mpValue = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE
+    Event* mpEnterEvent = nullptr;
 };
 
 #endif // !TEXT_ENTRY

@@ -1,6 +1,7 @@
 #include "MaterialManager.h"
 #include "../graphics/GraphicsDevice.h"
 #include "../graphics/ShaderCross.h"
+#include "ResourceManager.h"
 
 // Data management function definitions
 bool MaterialManager::init(const std::string& projectRoot)
@@ -409,6 +410,53 @@ MaterialWrapper* MaterialManager::createMaterialFromFilename(const std::string& 
 	// Returning the new material
 	return new MaterialWrapper(newMaterial);
 }
+void MaterialManager::createMaterialShadercode(const uint16_t& key)
+{
+	// Checking if the wrapper exists
+	MaterialWrapper* materialWrapper = getMaterial(key);
+	if (!materialWrapper)
+		return; // wrapper does not exist, return out
+
+	// Getting the actual material
+	Material* material = materialWrapper->getMaterial();
+
+	// Creating the shadercode filepath
+	std::string shaderName = material->getName() + "_Shader.hlsl";
+	std::string shaderFilepath = ResourceManager::getInstance()->getShaderFilepath(shaderName);
+
+	// If the code filepath can't be opened, create a new one
+	std::filesystem::path tempPath(shaderFilepath);
+	if (std::filesystem::exists(tempPath))
+		return; // Shadercode file already exists, return out!
+
+	// Creating the ostream file
+	std::ofstream shadercodeFile(shaderFilepath);
+
+	// Outputting the blurb for the material name and available uniforms
+	shadercodeFile << "// Shadercode for Material: " << material->getName() << std::endl;
+	shadercodeFile << R"(
+// Input Struct contains:
+// float3 input.Position, world position of the object
+// float2 input.TexCoord, texture coordinate of the object
+)" << std::endl;
+	shadercodeFile << "// Available Uniforms:" << std::endl;
+	for (auto pair : material->mpUniformsMap)
+	{
+		shadercodeFile << "// " << UniformTypeToString(pair.second->getType()) << ' ' << pair.second->getUniformName() << ";\n";
+	}
+	shadercodeFile << std::endl;
+
+	shadercodeFile << 
+		"// Main Function" << std::endl << 
+		"float4 mainColor(Input input) \n{\n    return float4(1.0, 1.0, 1.0, 1.0);\n};" << std::endl;
+
+	// Adding the new shader via the resource manager
+	uint16_t shaderKey = ResourceManager::getInstance()->addShader(new Shader(shaderName));
+
+	// Setting this material's shader to be the newly created shader
+	material->setShaderKey(shaderKey);
+}
+
 
 // Materials map function definitions
 /*bool MaterialManager::addMaterial(Material* newMat)

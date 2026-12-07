@@ -79,6 +79,7 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_TOGGLE_SCENE_RUNNING, this);
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_TOGGLE_SCENE_PAUSED, this);
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_MATERIAL_OPEN, this);
+    EventSystem::getInstance()->addListener(EVENT_SOFTWARE_CREATE_ACTIVE_MATERIAL_SHADERCODE, this);
 
 
     // Returning true for succesful initiailization
@@ -193,5 +194,19 @@ void Blunder::handleEvent(const Event& event)
 
         // Setting the new active material
         mWindowManager.getMaterial()->changeMaterial(newMaterial);
+    }
+
+    else if (event.getType() == EVENT_SOFTWARE_CREATE_ACTIVE_MATERIAL_SHADERCODE)
+    {
+        // Checking if there is a material being referenced
+        if (!mWindowManager.getMaterial()->getActiveMaterial())
+            return; // No material, return out
+
+        // Creating a new shader from the material manager
+        uint16_t materialKey = mWindowManager.getMaterial()->getActiveMaterial()->getMaterial()->getKey();
+        ResourceManager::getInstance()->getMaterialManager()->createMaterialShadercode(materialKey);
+
+        // Telling the resource window to focus on the new object
+        mWindowManager.getResource()->changeState(ResourceWindow::EXPLORER_SHADERS);
     }
 }

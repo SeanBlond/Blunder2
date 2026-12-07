@@ -20,6 +20,7 @@ public:
     void loadMaterialsFromFile();
     void saveMaterialsToFile();
     MaterialWrapper* createMaterialFromFilename(const std::string& filename, const uint16_t& key);
+    void createMaterialShadercode(const uint16_t& key);
 
     // Materials map functions
     //bool addMaterial(Material* newMat);

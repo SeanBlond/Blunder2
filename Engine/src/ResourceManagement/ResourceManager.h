@@ -30,7 +30,7 @@ public:
 
 	// Shader Manager Functions
 	Shader* getShader(uint16_t shaderID);
-	bool addShader(Shader* shader);
+	uint16_t addShader(Shader* shader);
 	void removeShader(uint16_t shaderID);
 	std::string getShaderFilepath(const std::string& filename = "");
 	ShaderManager* getShaderManager() { return &mShaderManager; }

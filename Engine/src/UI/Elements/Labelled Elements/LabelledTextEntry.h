@@ -6,9 +6,14 @@
 class LabelledTextEntry : public UIElement, public TextInput
 {
 public:
-    LabelledTextEntry(UIQuad quad, const std::string& label, std::string* value)
-        : mLabel(label), mpValue(value), UIElement(quad, UI_TEXT_ENTRY), TextInput(*value) {
+    LabelledTextEntry(UIQuad quad, const std::string& label, std::string* value, Event* enterEvent = nullptr)
+        : mLabel(label), mpValue(value), mpEnterEvent(enterEvent), UIElement(quad, UI_TEXT_ENTRY), TextInput(*value) {
         setValue(*mpValue); generateInteractable();
+    }
+    ~LabelledTextEntry()
+    {
+        delete mpEnterEvent;
+        mpEnterEvent = nullptr;
     }
 
     // Element Functions
@@ -26,6 +31,7 @@ private:
     std::string* mpValue = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE
     std::string mLabel = "";
     UIQuad mInteractableQuad;
+    Event* mpEnterEvent = nullptr;
 };
 
 #endif // !LABELLED_TEXT_ENTRY

@@ -22,7 +22,7 @@ public:
     void saveShadersToFile();
 
     // Shaders map functions
-    bool addShader(Shader* newShader);
+    uint16_t addShader(Shader* newShader);
     void removeShader(const uint16_t& shaderKey);
     Shader* getShader(const uint16_t& shaderKey);
     std::unordered_map<uint16_t, Shader*>* getShadersMap() { return &mpShadersMap; }

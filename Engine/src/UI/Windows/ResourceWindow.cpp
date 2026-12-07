@@ -131,6 +131,30 @@ void ResourceWindow::addEvents()
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_FOLDER_OPEN, this);
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_RETURN_BASE_FOLDERS, this);
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_SELECT_RESOURCE, this);
+	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_UPDATE_RESOURCE_NAMES, this);
+}
+
+// Change State Function
+void ResourceWindow::changeState(ExplorerState state)
+{
+	// Changoing ui and state
+	switch (state)
+	{
+	case (int)FolderUIResource::UI_FOLDER_RETURN:
+		mState = ResourceWindow::EXPLORER_BASE;
+		createBaseFolders();
+		break;
+
+	case (int)FolderUIResource::UI_FOLDER_SHADER:
+		mState = ResourceWindow::EXPLORER_SHADERS;
+		createShaderElements();
+		break;
+
+	case (int)FolderUIResource::UI_FOLDER_MATERIAL:
+		mState = ResourceWindow::EXPLORER_MATERIALS;
+		createMaterialElements();
+		break;
+	}
 }
 
 // Override functions (UIWindow)
@@ -209,23 +233,8 @@ void ResourceWindow::handleEvent(const Event& event)
 		const IntValueEvent castEvent = static_cast<const IntValueEvent&>(event);
 
 		// Checking which folder was opened
-		switch (castEvent.getIntValue())
-		{
-		case (int)FolderUIResource::UI_FOLDER_RETURN:
-			mState = ResourceWindow::EXPLORER_BASE;
-			createBaseFolders();
-			break;
+		changeState((ExplorerState)castEvent.getIntValue());
 
-		case (int)FolderUIResource::UI_FOLDER_SHADER:
-			mState = ResourceWindow::EXPLORER_SHADERS;
-			createShaderElements();
-			break;
-
-		case (int)FolderUIResource::UI_FOLDER_MATERIAL:
-			mState = ResourceWindow::EXPLORER_MATERIALS;
-			createMaterialElements();
-			break;
-		}
 	}
 	else if (event.getType() == EVENT_SOFTWARE_RETURN_BASE_FOLDERS)
 	{
@@ -247,5 +256,16 @@ void ResourceWindow::handleEvent(const Event& event)
 		// If the selected resource isn't null, set it's selected bool
 		if (mpSelectedResource)
 			mpSelectedResource->setSelected(true);
+	}
+	else if (event.getType() == EVENT_SOFTWARE_UPDATE_RESOURCE_NAMES)
+	{
+		// Looping through all resource elements and updating their names
+		for (UIElement* element : mpElements)
+		{
+			if (element->getType() == UI_RESOURCE)
+			{
+				static_cast<UIResource*>(element)->updateName();
+			}
+		}
 	}
 }

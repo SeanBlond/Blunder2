@@ -23,7 +23,7 @@ bool WindowManager::init(const unsigned int& width, const unsigned int& height)
 	mpRootWindow->setLeftWindow(mpHierarchy, 0.25f);
 	mpRootWindow->setBottomWindow(mpResource, 0.333f);
 	mpRootWindow->setRightWindow(mpComponents, 0.25f);
-	mpRootWindow->getRightWindow()->setBottomWindow(mpMaterial, 0.35f);
+	mpRootWindow->getRightWindow()->setBottomWindow(mpMaterial, 0.95f);
 
 	// Add Event Listseners
 	EventSystem::getInstance()->addListener(EVENT_MOUSE_MOVE, this);

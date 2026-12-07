@@ -34,4 +34,8 @@ void TextEntry::handleInput()
 {
     // Setting new value
     setValue(getInputText());
+
+    // Broadcasting the enter event (if it exists)
+    if (mpEnterEvent)
+        EventSystem::getInstance()->fire(*mpEnterEvent);
 }
