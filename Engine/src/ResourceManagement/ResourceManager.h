@@ -25,12 +25,14 @@ public:
 	MaterialWrapper* getMaterial(uint16_t materialID);
 	SDL_GPUGraphicsPipeline* getBasicMaterialPipeline();
 	//bool addMaterial(Material* material);
+	void createNewMaterial();
 	void removeMaterial(uint16_t materialID);
 	MaterialManager* getMaterialManager() { return &mMaterialManager; }
 
 	// Shader Manager Functions
 	Shader* getShader(uint16_t shaderID);
 	uint16_t addShader(Shader* shader);
+	void createNewShader();
 	void removeShader(uint16_t shaderID);
 	std::string getShaderFilepath(const std::string& filename = "");
 	ShaderManager* getShaderManager() { return &mShaderManager; }

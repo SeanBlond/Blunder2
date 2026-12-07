@@ -24,6 +24,7 @@ public:
 
     // Materials map functions
     //bool addMaterial(Material* newMat);
+    void createNewMaterial();
     void removeMaterial(uint16_t matKey);
     MaterialWrapper* getMaterial(uint16_t matKey);
     std::unordered_map<uint16_t, MaterialWrapper*>* getMaterialMap() { return &mpMaterialsMap; }

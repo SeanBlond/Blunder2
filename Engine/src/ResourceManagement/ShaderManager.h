@@ -23,6 +23,7 @@ public:
 
     // Shaders map functions
     uint16_t addShader(Shader* newShader);
+    void createNewShader();
     void removeShader(const uint16_t& shaderKey);
     Shader* getShader(const uint16_t& shaderKey);
     std::unordered_map<uint16_t, Shader*>* getShadersMap() { return &mpShadersMap; }

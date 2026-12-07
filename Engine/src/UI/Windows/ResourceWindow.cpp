@@ -36,8 +36,12 @@ void ResourceWindow::createShaderElements()
 	// Clearing elements
 	removeAllElements();
 
+	// Making Renderer & UI scale more accessible
+	GraphicsRenderer* renderer = GraphicsDevice::getInstance()->getRenderer();
+	float uiScale = renderer->getUIScale();
+
 	// Defining the size of the elements
-	float elementSize = mExplorerQuad.h * 0.5f;
+	float elementSize = uiScale * 125.0f;
 
 	// Spawning in the return folder
 	addElement(new FolderUIResource(
@@ -73,6 +77,12 @@ void ResourceWindow::createShaderElements()
 		// Adding the element
 		addElement(new ShaderUIResource(elementQuad, shader.first));
 	}
+
+	// Adding a button for creating a material
+	addElement(new ImageButton(UIQuad(
+		mExplorerQuad.BottomRight() - smath::vec2(uiScale * 55),
+		smath::vec2(uiScale * 50)),
+		"Add_Symbol", new Event(EVENT_SOFTWARE_CREATE_SHADER)));
 }
 void ResourceWindow::createMaterialElements()
 {
@@ -85,8 +95,12 @@ void ResourceWindow::createMaterialElements()
 	// Clearing elements
 	removeAllElements();
 
+	// Making Renderer & UI scale more accessible
+	GraphicsRenderer* renderer = GraphicsDevice::getInstance()->getRenderer();
+	float uiScale = renderer->getUIScale();
+
 	// Defining the size of the elements
-	float elementSize = mExplorerQuad.h * 0.5f;
+	float elementSize = uiScale * 125.0f;
 
 	// Spawning in the return folder
 	addElement(new FolderUIResource(
@@ -122,8 +136,13 @@ void ResourceWindow::createMaterialElements()
 		// Adding the element
 		addElement(new MaterialUIResource(elementQuad, material.first));
 	}
-}
 
+	// Adding a button for creating a material
+	addElement(new ImageButton(UIQuad(
+		mExplorerQuad.BottomRight() - smath::vec2(uiScale * 55),
+		smath::vec2(uiScale * 50)),
+	"Add_Symbol", new Event(EVENT_SOFTWARE_CREATE_MATERIAL)));
+}
 
 // Event listener spawning function
 void ResourceWindow::addEvents()
@@ -132,6 +151,8 @@ void ResourceWindow::addEvents()
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_RETURN_BASE_FOLDERS, this);
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_SELECT_RESOURCE, this);
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_UPDATE_RESOURCE_NAMES, this);
+	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_CREATE_MATERIAL, this);
+	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_CREATE_SHADER, this);
 }
 
 // Change State Function
@@ -267,5 +288,23 @@ void ResourceWindow::handleEvent(const Event& event)
 				static_cast<UIResource*>(element)->updateName();
 			}
 		}
+	}
+	else if (event.getType() == EVENT_SOFTWARE_CREATE_MATERIAL)
+	{
+		// Telling the resource manager to create a new material
+		ResourceManager::getInstance()->createNewMaterial();
+
+		// Updating the explorer display
+		changeState(EXPLORER_MATERIALS);
+
+	}
+	else if (event.getType() == EVENT_SOFTWARE_CREATE_SHADER)
+	{
+		// Telling the resource manager to create a new shader
+		ResourceManager::getInstance()->createNewShader();
+
+
+		// Updating the explorer display
+		changeState(EXPLORER_SHADERS);
 	}
 }

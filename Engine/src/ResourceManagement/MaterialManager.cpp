@@ -474,6 +474,53 @@ void MaterialManager::createMaterialShadercode(const uint16_t& key)
 
 	return (newKey != 0);
 }*/
+void MaterialManager::createNewMaterial()
+{
+	std::string materialName = "New Material";
+	for (int i = 0; i <= 50; i++)
+	{
+		// If this is the 51st iteration, just return out
+		if (i == 50)
+			return;
+
+		// Checking if there is a material with the name "New Material (i)"
+		bool materialFine = true;
+		for (auto pair : mpMaterialsMap)
+		{
+			if (materialName == pair.second->getMaterial()->getName())
+			{
+				materialFine = false;
+				break;
+			}
+		}
+		if (!materialFine)
+		{
+			// There is, choose new name
+			materialName = "New Material " + std::to_string(i);
+		}
+		else
+		{
+			// There is not, break out of loop
+			break;
+		}
+	}
+
+	// Trying to get a key for the material
+	uint16_t newKey = generateNewKey();
+
+	// Checking if the key is valid
+	if (newKey == 0)
+		return;
+
+	// Creating a new basic material with the name
+	MaterialWrapper* newMaterial = new MaterialWrapper(new Material(
+		materialName, 0, getMaterialFilepath(materialName + ".mat"), newKey
+	));
+
+	// Adding the material (if it's valid)
+	if (newMaterial)
+		mpMaterialsMap.insert({ newKey, newMaterial });
+}
 void MaterialManager::removeMaterial(uint16_t matKey)
 {
 	// Attempting to erase a material at a key (that might or might not exist)

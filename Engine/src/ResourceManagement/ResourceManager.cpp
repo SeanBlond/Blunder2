@@ -61,6 +61,10 @@ SDL_GPUGraphicsPipeline* ResourceManager::getBasicMaterialPipeline()
 {
     return mMaterialManager.addMaterial(material);
 }*/
+void ResourceManager::createNewMaterial()
+{
+    mMaterialManager.createNewMaterial();
+}
 void ResourceManager::removeMaterial(uint16_t materialID)
 {
     mMaterialManager.removeMaterial(materialID);
@@ -75,6 +79,10 @@ Shader* ResourceManager::getShader(uint16_t shaderID)
 uint16_t ResourceManager::addShader(Shader* shader)
 {
     return mShaderManager.addShader(shader);
+}
+void ResourceManager::createNewShader()
+{
+    mShaderManager.createNewShader();
 }
 void ResourceManager::removeShader(uint16_t shaderID)
 {

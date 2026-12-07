@@ -119,6 +119,63 @@ uint16_t ShaderManager::addShader(Shader* newShader)
 
     return newKey;
 }
+void ShaderManager::createNewShader()
+{
+    std::string shaderName = "New Shader.hlsl";
+    for (int i = 0; i <= 50; i++)
+    {
+        // If this is the 51st iteration, just return out
+        if (i == 50)
+            return;
+
+        // Checking if there is a shader with the name "New Shader (i)"
+        bool shaderFine = true;
+        for (auto pair : mpShadersMap)
+        {
+            if (shaderName == pair.second->getShaderFilename())
+            {
+                shaderFine = false;
+                break;
+            }
+        }
+        if (!shaderFine)
+        {
+            // There is, choose new name
+            shaderName = "New Shader " + std::to_string(i) + ".hlsl";
+        }
+        else
+        {
+            // There is not, break out of loop
+            break;
+        }
+    }
+
+    // Trying to get a key for the shader
+    uint16_t newKey = generateNewKey();
+
+    // Checking if the key is valid
+    if (newKey == 0)
+        return;
+
+    // Attempting to create the shader file
+    std::ofstream shaderFile(getShadercodeFilepath(shaderName));
+
+    // If the file could not be created, return out
+    if (!shaderFile)
+        return;
+
+    // Otherwise, write in the mainColor function
+    shaderFile <<
+        "// Main Function" << std::endl <<
+        "float4 mainColor(Input input) \n{\n    return float4(1.0, 1.0, 1.0, 1.0);\n};" << std::endl;
+
+    // Creating a new basic shader with the name
+    Shader* newShader = new Shader(shaderName);
+
+    // Adding the shader (if it's valid)
+    if (newShader)
+        mpShadersMap.insert({ newKey, newShader });
+}
 void ShaderManager::removeShader(const uint16_t& shaderKey)
 {
     // Attempting to erase a shader at a key (that might or might not exist)
