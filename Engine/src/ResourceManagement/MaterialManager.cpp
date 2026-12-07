@@ -545,7 +545,7 @@ uint16_t MaterialManager::generateNewKey()
 	// Updating the smath::random seed
 	smath::Random::updateSeed();
 
-    // Looping until a random number that isn't already used or isn't 0 or 1
+    // Looping until a random number that isn't already used or isn't 0
     // After 100 iterations, the function will return 0, which means a key couldn't be found
     for (int i = 0; i < 100; i++)
     {
@@ -553,7 +553,7 @@ uint16_t MaterialManager::generateNewKey()
         uint16_t potentialKey = (uint16_t)smath::Random::getRandomInt();
 
         // Checking random number
-        if (!(mpMaterialsMap.contains(potentialKey)) && (potentialKey != 0 && potentialKey != 1))
+        if (!(mpMaterialsMap.contains(potentialKey)) && potentialKey != 0 )
             return potentialKey;
     }
 

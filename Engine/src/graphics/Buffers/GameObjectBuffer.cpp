@@ -543,12 +543,18 @@ void GameObjectBuffer::drawGameObjectToTexture(GameObject* object, SDL_GPUComman
 	// (The children are drawn first, so that if the parent has a material error, the children are still drawn)
 
 	// Checking if the gameobject's material is valid
-	MaterialWrapper* objectMaterial = ResourceManager::getInstance()->getMaterial(object->getMaterialKey());
+	uint16_t materialKey = object->getMaterialKey();
+	MaterialWrapper* objectMaterial = ResourceManager::getInstance()->getMaterial(materialKey);
 	if (objectMaterial && objectMaterial->hasValidPipeline())
 	{
 		// Material is valid, binding it
 		if (!(objectMaterial->bind(commandBuffer, renderPass)))
 			return; // Binding failed, return out!
+	}
+	else if (materialKey == 0)
+	{
+		// No Material used, do not render the object
+		return;
 	}
 	else
 	{

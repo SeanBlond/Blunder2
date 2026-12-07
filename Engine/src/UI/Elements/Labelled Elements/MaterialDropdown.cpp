@@ -29,7 +29,7 @@ void MaterialDropdown::onClick(MouseClickData clickData)
     if (!manager) { return; } // No manager, return out
 
     // Generating the material options
-    mMaterialOptions.push_back({ 0, "No Material" });
+    mMaterialOptions.push_back({ 1, "No Material" });
     for (auto materialOption : *(manager->getMaterialMap()))
     {
         mMaterialOptions.push_back({
@@ -88,7 +88,8 @@ void MaterialDropdown::onRelease(MouseClickData clickData)
     // Updating the gameobject material based on the selected option
     if (mpObject)
     {
-        mpObject->setMaterial(ResourceManager::getInstance()->getMaterial(mMaterialOptions[mIndex].mKey)->getMaterial());
+        MaterialWrapper* material = ResourceManager::getInstance()->getMaterial(mMaterialOptions[mIndex].mKey);
+        mpObject->setMaterial((material ? material->getMaterial() : nullptr));
     }
 
     // Storing the newly selected material name

@@ -59,9 +59,9 @@ struct Input
 
 float4 main(Input input) : SV_Target0
 {
-    float checker = (floor(input.TexCoord.x * 5.0) + floor(input.TexCoord.y * 5.0)) % 2.0;
-    float3 col = float3(lerp(0.6, 0.8, checker), 0.0, 1.0);
-    return float4(col, 1.0);
+    float checker = (floor(input.TexCoord.x * 4.0) + floor(input.TexCoord.y * 4.0)) % 2.0;
+    float checkerBoard = lerp(0.7, 0.9, checker);
+    return float4(checkerBoard, checkerBoard, checkerBoard, 1.0);
 }
 )";
 
