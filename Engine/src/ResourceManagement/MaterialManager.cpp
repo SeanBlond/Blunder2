@@ -221,10 +221,10 @@ void MaterialManager::saveMaterialsToFile()
 	for (auto pair : mpMaterialsMap)
 	{
 		// Saving the material
-		pair.second->getMaterial()->saveMaterialToFile();
+		pair.second->getMaterial()->saveMaterialToFile(getMaterialFilepath(""));
 
 		// Storing the material map data
-		outputFile << pair.first << ' ' << pair.second->getMaterial()->getMaterialFilename() << std::endl;
+		outputFile << pair.first << ' ' << (pair.second->getMaterial()->getName() + ".mat") << std::endl;
 	}
 }
 MaterialWrapper* MaterialManager::createMaterialFromFilename(const std::string& filename, const uint16_t& key)
@@ -283,7 +283,7 @@ MaterialWrapper* MaterialManager::createMaterialFromFilename(const std::string& 
 	}
 
 	// Creating a material with this basic information
-	Material* newMaterial = new Material(materialName, (uint16_t)shaderKey, getMaterialFilepath(filename), key);
+	Material* newMaterial = new Material(materialName, (uint16_t)shaderKey, key);
 
 	// Looping until the end of the file to add uniforms
 	while (!(inputFile.eof()))
@@ -514,7 +514,7 @@ void MaterialManager::createNewMaterial()
 
 	// Creating a new basic material with the name
 	MaterialWrapper* newMaterial = new MaterialWrapper(new Material(
-		materialName, 0, getMaterialFilepath(materialName + ".mat"), newKey
+		materialName, 0, newKey
 	));
 
 	// Adding the material (if it's valid)
@@ -529,7 +529,7 @@ void MaterialManager::removeMaterial(uint16_t matKey)
 	// Deleting the material file (if the material exists)
 	if (material)
 	{
-		std::filesystem::remove(material->getMaterial()->getMaterialFilepath());
+		std::filesystem::remove(getMaterialFilepath(material->getMaterial()->getName() + ".mat"));
 	}
 
 	// Deallocating the material

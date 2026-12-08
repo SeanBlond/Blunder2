@@ -18,6 +18,9 @@ void MaterialWindow::createMaterialElements()
     // Removing all the old elements
     removeAllElements();
 
+    // Updating editting bool
+    mIsEditing = false;
+
     // Checking if the material is null
     if (!mpMaterial)
         return; // Do nothing!
@@ -75,6 +78,9 @@ void MaterialWindow::createMaterialSettings()
     // Removing all the old elements
     removeAllElements();
     mpShaderDropdown = nullptr;
+
+    // Updating editting bool
+    mIsEditing = true;
 
     // Clearing the uniform type vector
     for (int* type : mpUniformTypes)

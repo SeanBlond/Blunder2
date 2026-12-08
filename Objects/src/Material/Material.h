@@ -13,8 +13,8 @@ class Material
 {
 public:
     // Constructor & Deconstructor
-    Material(std::string materialName, uint16_t shaderKey, std::string materialFilepath, uint16_t materialKey) :
-        mMaterialName(materialName), mShaderKey(shaderKey), mMaterialFilepath(materialFilepath), mMatKey(materialKey) {}
+    Material(std::string materialName, uint16_t shaderKey, uint16_t materialKey) :
+        mMaterialName(materialName), mShaderKey(shaderKey), mMatKey(materialKey) {}
     ~Material();
 
     // Uniforms Management functions
@@ -30,13 +30,11 @@ public:
     void setShaderKey(uint16_t key) { mShaderKey = key; }
 
     // Saving function
-    void saveMaterialToFile();
+    std::string saveMaterialToFile(const std::string& materialRoot);
 
     // Getters
     std::string getName() const { return mMaterialName; }
     std::string* getNameAddress() { return &mMaterialName; }
-    std::string getMaterialFilepath() const { return mMaterialFilepath; }
-    std::string getMaterialFilename() { std::filesystem::path materialPath(mMaterialFilepath); return materialPath.filename().string(); }
     std::vector<Uniform*> getUniformVector() const;
     uint16_t getKey() const { return mMatKey; }
     uint16_t getShaderKey() const { return mShaderKey; }
@@ -57,7 +55,6 @@ public:
 
 private:
     std::string mMaterialName = "";
-    std::string mMaterialFilepath = "";
     std::unordered_map<std::string, Uniform*> mpUniformsMap;
     uint16_t mShaderKey = 0;
     uint16_t mMatKey = 0;

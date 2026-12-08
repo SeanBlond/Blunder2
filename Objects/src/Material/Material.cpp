@@ -113,16 +113,17 @@ void Material::manageUniformNames()
 }
 
 // Saving function defintiion
-void Material::saveMaterialToFile()
+std::string Material::saveMaterialToFile(const std::string& materialRoot)
 {
 	// Creating the output file
-	std::ofstream outputFile(mMaterialFilepath);
+	std::string matFilepath = materialRoot + mMaterialName + ".mat";
+	std::ofstream outputFile(matFilepath);
 
 	// Checking if the output file is valid
 	if (!outputFile)
 	{
-		std::cout << "Could not save material \"" << mMaterialName << "\" to file \"" << mMaterialFilepath << '\"' << std::endl;
-		return;
+		std::cout << "Could not save material \"" << mMaterialName << "\" to file \"" << matFilepath << '\"' << std::endl;
+		return "";
 	}
 
 	// Otherwise, start outputting material info
@@ -134,6 +135,9 @@ void Material::saveMaterialToFile()
 	{
 		outputFile << "UNIFORM " << pair.second->getUniformSaveCode() << std::endl;
 	}
+
+	// Returning the filepath
+	return matFilepath;
 }
 
 // Uniform name change function definition

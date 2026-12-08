@@ -180,16 +180,19 @@ void ResourceWindow::changeState(ExplorerState state)
 	case (int)FolderUIResource::UI_FOLDER_RETURN:
 		mState = ResourceWindow::EXPLORER_BASE;
 		createBaseFolders();
+		mWindowName = "Resources";
 		break;
 
 	case (int)FolderUIResource::UI_FOLDER_SHADER:
 		mState = ResourceWindow::EXPLORER_SHADERS;
 		createShaderElements();
+		mWindowName = "Resources - Shaders";
 		break;
 
 	case (int)FolderUIResource::UI_FOLDER_MATERIAL:
 		mState = ResourceWindow::EXPLORER_MATERIALS;
 		createMaterialElements();
+		mWindowName = "Resources - Materials";
 		break;
 	}
 }
@@ -325,6 +328,10 @@ void ResourceWindow::handleEvent(const Event& event)
 	}
 	else if (event.getType() == EVENT_SOFTWARE_DELETE_MATERIAL)
 	{
+		// Checking if there is no selected resource
+		if (!mpSelectedResource)
+			return; // No resource, return out!
+
 		// Checking if the actively selected resource is a material
 		if (mpSelectedResource->getResourceType() == UIResource::UI_MATERIAL_FILE)
 		{
@@ -340,6 +347,10 @@ void ResourceWindow::handleEvent(const Event& event)
 	}
 	else if (event.getType() == EVENT_SOFTWARE_DELETE_SHADER)
 	{
+		// Checking if there is no selected resource
+		if (!mpSelectedResource)
+			return; // No resource, return out!
+
 		// Checking if the actively selected resource is a shader
 		if (mpSelectedResource->getResourceType() == UIResource::UI_SHADER_FILE)
 		{
