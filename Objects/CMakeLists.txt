@@ -25,6 +25,7 @@ add_library(
     # Materials
     "src/Material/Material.h" "src/Material/Material.cpp"
     "src/Material/Uniforms.h" "src/Material/Uniforms.cpp"
+    "src/Material/MaterialMap.h" "src/Material/MaterialMap.cpp"
     "src/Material/ObjectMaterial.h"
 )
 target_include_directories(OBJECTS PUBLIC include)

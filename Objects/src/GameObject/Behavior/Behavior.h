@@ -5,6 +5,7 @@
 #include "../../Time/Time.h"
 #include "../../Input/GameInput.h"
 #include "../../Material/ObjectMaterial.h"
+#include "../../Material/MaterialMap.h"
 
 class GameObject;
 class SceneManager;
@@ -42,6 +43,7 @@ public:
     // Static members
     static Time mTime;
     static GameInput mInput;
+    static MaterialMap mMaterialMap;
 
     // GameObject Modifier Functions
     void Destroy();

@@ -5,6 +5,7 @@
 // Defining the static members
 Time Behavior::mTime;
 GameInput Behavior::mInput;
+MaterialMap Behavior::mMaterialMap;
 SceneManager* Behavior::mpSceneManager = nullptr;
 
 // GameObject Modifier Function definitions

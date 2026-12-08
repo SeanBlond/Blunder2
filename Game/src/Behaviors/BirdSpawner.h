@@ -42,6 +42,7 @@ public:
         // Creating a new game object
         std::string birdName = "Bird_" + std::to_string(mBirdsInPlay);
         GameObject* newBird = InstantiateParentedObject(birdName, smath::vec2(0), smath::vec2(2, 1));
+        newBird->setMaterial(mMaterialMap.getMaterial("third"));
         
         // Attaching the bird behavior to the new object
         newBird->changeBehavior(new BirdBehavior());

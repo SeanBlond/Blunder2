@@ -58,6 +58,7 @@ void GameObject::changeBehavior(Behavior* newBehavior)
     {
         // Creating the basic behavior
         Behavior* newBehavior = new BaseBehavior(mpObjectBehavior->mObjectData);
+        newBehavior->mMaterial = mpObjectBehavior->mMaterial;
 
         // Deleting and assigning the new behavior
         delete mpObjectBehavior;
@@ -67,6 +68,7 @@ void GameObject::changeBehavior(Behavior* newBehavior)
     {
         // Otherwise, update the new behavior object data
         newBehavior->mObjectData = mpObjectBehavior->mObjectData;
+        newBehavior->mMaterial = mpObjectBehavior->mMaterial;
 
         // Deleting and assigning the new behavior
         delete mpObjectBehavior;

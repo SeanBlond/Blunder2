@@ -36,6 +36,9 @@ public:
     // Misc. Getters
     SDL_GPUGraphicsPipeline* getBasicPipeline() { return mpBasicPipeline; }
 
+    // Behavior material map update function
+    void updateBehaviorMaterialMap();
+
 private:
     std::string mProjectRootPath = "";
     std::unordered_map<uint16_t, MaterialWrapper*> mpMaterialsMap;

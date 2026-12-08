@@ -560,3 +560,22 @@ uint16_t MaterialManager::generateNewKey()
     // Returning 0
     return 0;
 }
+
+// Private function for updating the behavior material map
+void MaterialManager::updateBehaviorMaterialMap()
+{
+	// Clearing the material map
+	Behavior::mMaterialMap.mpMaterialsMap.clear();
+
+	// Adding each material in the map to the behavior map
+	for (auto pair : mpMaterialsMap)
+	{
+		// Ensuring the material isn't null
+		Material* material = pair.second->getMaterial();
+		if (!material)
+			continue; // Skip this one
+
+		// Inserting the material into the map
+		Behavior::mMaterialMap.mpMaterialsMap.insert({ material->getName(), material });
+	}
+}

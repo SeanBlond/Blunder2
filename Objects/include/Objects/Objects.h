@@ -6,3 +6,4 @@
 #include "../../src/Material/Material.h"
 #include "../../src/Material/Uniforms.h"
 #include "../../src/Material/ObjectMaterial.h"
+#include "../../src/Material/MaterialMap.h"

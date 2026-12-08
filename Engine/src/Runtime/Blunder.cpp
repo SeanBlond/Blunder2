@@ -51,17 +51,15 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
     successfulInit &= mUniversalKeyMap.init(UNIVERSAL_KEYMAP_FILE);
     successfulInit &= mWindowManager.init(width, height);
 
-    // Temporarily setting the material for the material window
-    mWindowManager.getMaterial()->changeMaterial(ResourceManager::getInstance()->getMaterial(4097));
-
     // Setting the information of the game object buffer
     GraphicsDevice::getInstance()->getRenderer()->getGameObjectBuffer()->setSceneManager(&mSceneManager);
 
     // Adding some objects
     GameObject* newObject1 = mSceneManager.createGameObject("Bird Spawner", smath::transform2D(smath::vec2(0, -3), 0, 0.0f, smath::vec2(0.1f)));
     GameObject* newObject2 = mSceneManager.createGameObject("Player", smath::transform2D(smath::vec2(0, 4), 0, 0.0f, smath::vec2(1, 2)));
-    newObject1->changeBehavior(new BirdSpawnerBehavior());
-    newObject2->changeBehavior(new PlayerBehavior());
+
+    newObject1->changeBehavior(Game::getBehaviorFromType(Game::BIRD_SPAWNER));
+    newObject2->changeBehavior(Game::getBehaviorFromType(Game::PLAYER));
 
     // Setting the scene manager reference in the hierarchy window
     mWindowManager.getHierarchy()->setSceneManager(&mSceneManager);
@@ -171,9 +169,18 @@ void Blunder::handleEvent(const Event& event)
     {
         // Changing what to do depending on whether the scene is running
         if (mSceneManager.getSceneRunning())
-            mSceneManager.EndScene(); // Stopping the scene
+        {
+            // Stopping the scene
+            mSceneManager.EndScene();
+        }
         else
-            mSceneManager.StartScene(); // Starting the scene
+        {
+            // Updating the behavior material map
+            ResourceManager::getInstance()->getMaterialManager()->updateBehaviorMaterialMap();
+
+            // Starting the scene
+            mSceneManager.StartScene();
+        }
 
         // Updating the hierarchy and component windows
         mWindowManager.getHierarchy()->updateRootObject();
