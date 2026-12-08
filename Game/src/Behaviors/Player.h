@@ -33,6 +33,7 @@ public:
         {
             // Instantiating a new object at a point
             GameObject* rock = InstantiateObject("ROCK", mObjectData.mTransform.mPosition - smath::vec2(0, 1), smath::vec2(0.5f));
+            rock->setMaterial(mMaterialMap.getMaterial("Rock"));
 
             // Defining the behavior
             RockBehavior* behavior = new RockBehavior();

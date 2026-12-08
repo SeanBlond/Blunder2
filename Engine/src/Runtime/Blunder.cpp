@@ -81,7 +81,6 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_ADD_OBJECT, this);
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_REMOVE_OBJECT, this);
 
-
     // Returning true for succesful initiailization
     return true;
 }

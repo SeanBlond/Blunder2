@@ -9,5 +9,6 @@
 // Main Function
 float4 mainColor(Input input) 
 {
-    return float4(1.0, 1.0, 1.0, 1.0);
+    bool circle = length(input.TexCoord - float2(0.5, 0.5)) <= 0.5;
+    return float4(_Color, (float)circle);
 };

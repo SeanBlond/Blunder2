@@ -333,9 +333,6 @@ ComponentUIGroup* ComponentWindow::generateMaterialGroup(GameObject* gameObject,
 	// Adding the material dropdown
 	materialGroup->mpElements.push_back(new MaterialDropdown(UIQuad(), gameObject));
 
-	// Adding material removal button
-	materialGroup->mpElements.push_back(new TextButton(UIQuad(), "Remove Material", new SoftwareRuntimeEvent(EVENT_SOFTWARE_REMOVE_MATERIAL), uiScale * 20.0f));
-
 	// Returning the newly created group
 	return materialGroup;
 }

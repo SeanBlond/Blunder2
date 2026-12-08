@@ -179,7 +179,7 @@ void SceneManager::removeAllObjects()
 void SceneManager::cleanupDestroyedObjects()
 {
     // Looping through every objects and checking if it is destroyed
-    for (const auto& object : mpObjects)
+    for (const auto& object : mpRuntimeObjects)
     {
         // If destroyed, unlink parent
         if (object->getDestroyed())
