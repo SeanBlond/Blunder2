@@ -20,12 +20,15 @@ public:
     };
 
     // Constructor & Deconstructor
-    UIResource(UIQuad quad, std::string name, UIResourceType type) : mName(name), mType(type), UIElement(quad, UI_RESOURCE) { generateInteractable(); updateSymbolQuad(); }
+    UIResource(UIQuad quad, std::string name, UIResourceType type) : mName(name), mResourceType(type), UIElement(quad, UI_RESOURCE) { generateInteractable(); updateSymbolQuad(); }
     ~UIResource() {}
 
     // Selected Setter/Getter
     void setSelected(bool value) { mSelected = value; }
     bool getSelected() const { return mSelected; }
+
+    // Type Getter
+    UIResourceType getResourceType() const { return mResourceType; }
 
     // Override Functions (UIElement)
     void generateInteractable() override;
@@ -45,7 +48,7 @@ protected:
     std::string mName = "";
 
 private:
-    UIResourceType mType;
+    UIResourceType mResourceType;
     UIQuad mSymbolQuad;
     inline static float msDoubleClickLimit = 0.5f; // Allows for a 0.5 second delay between double clicks
     float mFirstClickTime = -1.0f;

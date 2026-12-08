@@ -8,12 +8,12 @@ class ShaderUIResource : public UIResource
 public:
     // Constructor
     ShaderUIResource(UIQuad quad, uint16_t shaderKey)
-        : mShaderKey(shaderKey), UIResource(quad, "SHADER", UI_FOLDER) {  updateName(); }
+        : mShaderKey(shaderKey), UIResource(quad, "SHADER", UI_SHADER_FILE) {  updateName(); }
 
     // Override Functions (UIResource)
     void deleteResource() override
     {
-        std::cout << "DELTE SHADER " << mShaderKey << std::endl;
+        ResourceManager::getInstance()->removeShader(mShaderKey);
     }
     void updateName() override
     {

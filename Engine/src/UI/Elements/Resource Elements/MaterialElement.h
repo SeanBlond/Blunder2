@@ -8,12 +8,12 @@ class MaterialUIResource : public UIResource
 public:
     // Constructor
     MaterialUIResource(UIQuad quad, uint16_t materialKey)
-        : mMaterialKey(materialKey), UIResource(quad, "MATERIAL", UI_FOLDER) { updateName(); }
+        : mMaterialKey(materialKey), UIResource(quad, "MATERIAL", UI_MATERIAL_FILE) { updateName(); }
 
     // Override Functions (UIResource)
     void deleteResource() override
     {
-        std::cout << "DELTE MATERIAL " << mMaterialKey << std::endl;
+        ResourceManager::getInstance()->removeMaterial(mMaterialKey);
     }
     void updateName() override
     {

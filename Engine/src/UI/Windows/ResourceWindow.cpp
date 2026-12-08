@@ -83,6 +83,12 @@ void ResourceWindow::createShaderElements()
 		mExplorerQuad.BottomRight() - smath::vec2(uiScale * 55),
 		smath::vec2(uiScale * 50)),
 		"Add_Symbol", new Event(EVENT_SOFTWARE_CREATE_SHADER)));
+
+	// Adding a button for deleting the active shader
+	addElement(new ImageButton(UIQuad(
+		mExplorerQuad.BottomRight() - smath::vec2(uiScale * 110, uiScale * 55),
+		smath::vec2(uiScale * 50)),
+		"Trash_Symbol", new Event(EVENT_SOFTWARE_DELETE_SHADER)));
 }
 void ResourceWindow::createMaterialElements()
 {
@@ -142,6 +148,13 @@ void ResourceWindow::createMaterialElements()
 		mExplorerQuad.BottomRight() - smath::vec2(uiScale * 55),
 		smath::vec2(uiScale * 50)),
 	"Add_Symbol", new Event(EVENT_SOFTWARE_CREATE_MATERIAL)));
+
+
+	// Adding a button for deleting the active material
+	addElement(new ImageButton(UIQuad(
+		mExplorerQuad.BottomRight() - smath::vec2(uiScale * 110, uiScale * 55),
+		smath::vec2(uiScale * 50)),
+		"Trash_Symbol", new Event(EVENT_SOFTWARE_DELETE_MATERIAL)));
 }
 
 // Event listener spawning function
@@ -153,6 +166,8 @@ void ResourceWindow::addEvents()
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_UPDATE_RESOURCE_NAMES, this);
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_CREATE_MATERIAL, this);
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_CREATE_SHADER, this);
+	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_DELETE_MATERIAL, this);
+	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_DELETE_SHADER, this);
 }
 
 // Change State Function
@@ -306,5 +321,35 @@ void ResourceWindow::handleEvent(const Event& event)
 
 		// Updating the explorer display
 		changeState(EXPLORER_SHADERS);
+	}
+	else if (event.getType() == EVENT_SOFTWARE_DELETE_MATERIAL)
+	{
+		// Checking if the actively selected resource is a material
+		if (mpSelectedResource->getResourceType() == UIResource::UI_MATERIAL_FILE)
+		{
+			// Calling the delete function of the resource
+			mpSelectedResource->deleteResource();
+
+			// Resetting the selected resource
+			mpSelectedResource = nullptr;
+
+			// Recreating UI
+			changeState(EXPLORER_MATERIALS);
+		}
+	}
+	else if (event.getType() == EVENT_SOFTWARE_DELETE_SHADER)
+	{
+		// Checking if the actively selected resource is a shader
+		if (mpSelectedResource->getResourceType() == UIResource::UI_SHADER_FILE)
+		{
+			// Calling the delete function of the resource
+			mpSelectedResource->deleteResource();
+
+			// Resetting the selected resource
+			mpSelectedResource = nullptr;
+
+			// Recreating UI
+			changeState(EXPLORER_SHADERS);
+		}
 	}
 }

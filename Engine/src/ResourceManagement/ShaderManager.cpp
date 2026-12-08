@@ -178,6 +178,19 @@ void ShaderManager::createNewShader()
 }
 void ShaderManager::removeShader(const uint16_t& shaderKey)
 {
+    // Getting the shader
+    Shader* shader = getShader(shaderKey);
+
+    // Deleting the shader file (if the shader exists)
+    if (shader)
+    {
+        std::filesystem::remove(getShadercodeFilepath(shader->getShaderFilename()));
+    }
+
+    // Deallocating the shader
+    delete shader;
+    shader = nullptr;
+
     // Attempting to erase a shader at a key (that might or might not exist)
     mpShadersMap.erase(shaderKey);
 }

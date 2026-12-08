@@ -523,6 +523,19 @@ void MaterialManager::createNewMaterial()
 }
 void MaterialManager::removeMaterial(uint16_t matKey)
 {
+	// Getting the material
+	MaterialWrapper* material = getMaterial(matKey);
+
+	// Deleting the material file (if the material exists)
+	if (material)
+	{
+		std::filesystem::remove(material->getMaterial()->getMaterialFilepath());
+	}
+
+	// Deallocating the material
+	delete material;
+	material = nullptr;
+
 	// Attempting to erase a material at a key (that might or might not exist)
 	mpMaterialsMap.erase(matKey);
 }
