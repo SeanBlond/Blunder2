@@ -31,6 +31,8 @@ enum EventType
     EVENT_SOFTWARE_HIERARCHY_DROPDOWN,
     EVENT_CHANGE_ACTIVE_OBJECT,
     EVENT_SOFTWARE_FOCUS_ON_ACTIVE_OBJECT,
+    EVENT_SOFTWARE_ADD_OBJECT,
+    EVENT_SOFTWARE_REMOVE_OBJECT,
     EVENT_SOFTWARE_TOGGLE_MATERIAL_EDITING,
     EVENT_SOFTWARE_UPDATE_UNIFORM_TYPE,
     EVENT_SOFTWARE_REMOVE_UNIFORM,
@@ -40,7 +42,6 @@ enum EventType
     EVENT_SOFTWARE_REMOVE_MATERIAL,
     EVENT_SOFTWARE_TOGGLE_SCENE_RUNNING,
     EVENT_SOFTWARE_TOGGLE_SCENE_PAUSED,
-    EVENT_SOFTWARE_CREATE_ACTIVE_MATERIAL_SHADERCODE,
 
     EVENT_SOFTWARE_FOLDER_OPEN,
     EVENT_SOFTWARE_MATERIAL_OPEN,
@@ -53,6 +54,7 @@ enum EventType
     EVENT_SOFTWARE_DELETE_MATERIAL,
     EVENT_SOFTWARE_DELETE_SHADER,
     EVENT_SOFTWARE_OPEN_SHADERCODE,
+    EVENT_SOFTWARE_CREATE_ACTIVE_MATERIAL_SHADERCODE,
 };
 
 
@@ -276,23 +278,23 @@ private:
 };
 
 
-// * ---------------------------- *
-// |  Active Object Change Event  |
-// * ---------------------------- *
+// * ------------------- *
+// |  Game Object Event  |
+// * ------------------- *
 class GameObject;
-class ActiveObjectChangeEvent : public Event
+class GameObjectEvent : public Event
 {
 public:
 
     // Constructor
-    ActiveObjectChangeEvent(GameObject* newObject) : Event(EVENT_CHANGE_ACTIVE_OBJECT), mpNewObject(newObject) {}
+    GameObjectEvent(GameObject* object, EventType type) : Event(type), mpObject(object) {}
 
     // Getters
-    GameObject* getNewObject() { return mpNewObject; }
+    GameObject* getObject() { return mpObject; }
 
 
 private:
-    GameObject* mpNewObject = nullptr; // DO NOT OWN, DO NOT DEALLOCATE
+    GameObject* mpObject = nullptr; // DO NOT OWN, DO NOT DEALLOCATE
 };
 
 

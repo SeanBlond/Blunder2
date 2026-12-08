@@ -66,6 +66,7 @@ public:
 
     // GameObject Creation/Removal
     GameObject* createGameObject(std::string name, smath::transform2D transform = smath::transform2D());
+    void removeObject(GameObject* deleteObject);
     void removeAllObjects();
     void cleanupDestroyedObjects();
     GameObject* createRuntimeGameObject(std::string name, smath::transform2D transform = smath::transform2D());

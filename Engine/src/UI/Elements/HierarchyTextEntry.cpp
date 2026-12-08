@@ -24,7 +24,7 @@ void HierarchyTextEntry::onRelease(MouseClickData clickData)
     if (!mDoubleClicked)
     {
         // Single click, set active object
-        EventSystem::getInstance()->fire(ActiveObjectChangeEvent(mpRefObject));
+        EventSystem::getInstance()->fire(GameObjectEvent(mpRefObject, EVENT_CHANGE_ACTIVE_OBJECT));
     }
     else
     {

@@ -24,7 +24,7 @@ void HierarchyWindow::addGroupFromObject(GameObject* object, float uiScale, floa
 		mPosition.getXOffset() + ((float)indent * INDENT_SCALE * uiScale) + 5 * uiScale,
 		yPos,
 		mPosition.getWidth() - ((float)indent * INDENT_SCALE * uiScale + 10 * uiScale),
-		uiScale * 25
+		uiScale * 30
 	);
 
 	// Adding offset to yPos
@@ -35,7 +35,7 @@ void HierarchyWindow::addGroupFromObject(GameObject* object, float uiScale, floa
 		UIQuad(
 			group->mQuad.x + uiScale * 25,
 			group->mQuad.y,
-			group->mQuad.w - uiScale * 50,
+			group->mQuad.w - uiScale * 100,
 			group->mQuad.h
 		),
 		&(object->getObjectData()->mName),
@@ -45,15 +45,43 @@ void HierarchyWindow::addGroupFromObject(GameObject* object, float uiScale, floa
 	// Adding visibility toggle to the group
 	group->mpElements.push_back(new ImageToggle(
 		UIQuad(
-			group->mQuad.x + group->mQuad.w - uiScale * 25,
+			group->mQuad.x + group->mQuad.w - uiScale * 30 * (mpSceneManager && !mpSceneManager->getSceneRunning() ? 3 : 1),
 			group->mQuad.y,
-			uiScale * 20,
-			uiScale * 20
+			uiScale * 25,
+			uiScale * 25
 		),
 		&(object->mUIData.mVisible),
 		"Show_True_Symbol",
 		"Show_False_Symbol"
 	));
+
+	// Adding creation and deletion objects only if the scene is not running
+	if (mpSceneManager && !mpSceneManager->getSceneRunning())
+	{
+		// Adding creation button to the group
+		group->mpElements.push_back(new ImageButton(
+			UIQuad(
+				group->mQuad.x + group->mQuad.w - uiScale * 30 * 2,
+				group->mQuad.y,
+				uiScale * 25,
+				uiScale * 25
+			),
+			"Add_Symbol",
+			new GameObjectEvent(object, EVENT_SOFTWARE_ADD_OBJECT)
+		));
+
+		// Adding deletion button to the group
+		group->mpElements.push_back(new ImageButton(
+			UIQuad(
+				group->mQuad.x + group->mQuad.w - uiScale * 30,
+				group->mQuad.y,
+				uiScale * 25,
+				uiScale * 25
+			),
+			"Trash_Symbol",
+			new GameObjectEvent(object, EVENT_SOFTWARE_REMOVE_OBJECT)
+		));
+	}
 
 	// Adding dropdown toggle to the group (if the object has children)
 	if (object->getChildrenCount() > 0)
@@ -62,8 +90,8 @@ void HierarchyWindow::addGroupFromObject(GameObject* object, float uiScale, floa
 			UIQuad(
 				group->mQuad.x,
 				group->mQuad.y,
-				uiScale * 20,
-				uiScale * 20
+				uiScale * 25,
+				uiScale * 25
 			),
 			&(object->mUIData.mDroppedDown),
 			"Dropdown_True_Symbol",
@@ -88,6 +116,7 @@ void HierarchyWindow::generateHierarchyGroups()
 {
 	// Deleting all previous groups
 	removeAllHierarchyGroups();
+	removeAllElements();
 
 	// Checking if the root is null
 	if (!mpRootObject)
@@ -101,6 +130,20 @@ void HierarchyWindow::generateHierarchyGroups()
 	for (int i = 0; i < mpRootObject->getChildrenCount(); i++)
 	{
 		addGroupFromObject(mpRootObject->getChildAtIndex(i), uiScale, yPos, 0);
+	}
+
+	// Adding a button for object creation at the bottom right of the screen (if the scene isn't running)
+	if (mpSceneManager && !mpSceneManager->getSceneRunning())
+	{
+		// Adding creation button to the group
+		addElement(new ImageButton(
+			UIQuad(
+				mPosition.offset + mPosition.dimensions - smath::vec2(uiScale * 40),
+				smath::vec2(uiScale * 30)
+			),
+			"Add_Symbol",
+			new GameObjectEvent(mpSceneManager->getRootObject(), EVENT_SOFTWARE_ADD_OBJECT)
+		));
 	}
 }
 void HierarchyWindow::updateHierarchyGroupPositions()
@@ -223,6 +266,12 @@ void HierarchyWindow::DrawWindow(GraphicsRenderer* renderer)
 		{
 			element->drawElement(renderer, 0.03f);
 		}
+	}
+
+	// Drawing all other UI
+	for (UIElement* element : mpElements)
+	{
+		element->drawElement(renderer, 0.03f);
 	}
 }
 

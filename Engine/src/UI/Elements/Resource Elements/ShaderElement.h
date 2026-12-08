@@ -50,7 +50,7 @@ public:
             );
 
             // Getting the path as a string
-            std::string pathStr = fullPath.parent_path().generic_string();
+            std::string pathStr = fullPath.generic_string();
 
             // Attempting to open the path
             SDL_OpenURL(pathStr.c_str());

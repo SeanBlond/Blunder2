@@ -145,6 +145,29 @@ GameObject* SceneManager::createGameObject(std::string name, smath::transform2D 
     // Returning the new object's pointer
     return objectPtr;
 }
+void SceneManager::removeObject(GameObject* deleteObject)
+{
+    // Searching through the vector until the object is found (or isn't)
+    for (int i = mpObjects.size() - 1; i >= 0; i--)
+    {
+        // Defining the object
+        GameObject* object = mpObjects[i].get();
+
+        // Checking if the object is the one to be deleted
+        if (object == deleteObject)
+        {
+            // Checking if the active object is being deleted
+            if (object == mpActiveObject.getObject())
+                mpActiveObject.deleteObject();
+
+            // Updating the hierarchy
+            object->setParent(nullptr);
+
+            // Erasing the object
+            mpObjects.erase(mpObjects.begin() + i);
+        }
+    }
+}
 void SceneManager::removeAllObjects()
 {
     // Clearing the vector
@@ -156,7 +179,7 @@ void SceneManager::removeAllObjects()
 void SceneManager::cleanupDestroyedObjects()
 {
     // Looping through every objects and checking if it is destroyed
-    for (const auto& object : mpRuntimeObjects)
+    for (const auto& object : mpObjects)
     {
         // If destroyed, unlink parent
         if (object->getDestroyed())

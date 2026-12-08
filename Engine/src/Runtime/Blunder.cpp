@@ -78,6 +78,8 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_TOGGLE_SCENE_PAUSED, this);
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_MATERIAL_OPEN, this);
     EventSystem::getInstance()->addListener(EVENT_SOFTWARE_CREATE_ACTIVE_MATERIAL_SHADERCODE, this);
+    EventSystem::getInstance()->addListener(EVENT_SOFTWARE_ADD_OBJECT, this);
+    EventSystem::getInstance()->addListener(EVENT_SOFTWARE_REMOVE_OBJECT, this);
 
 
     // Returning true for succesful initiailization
@@ -141,13 +143,13 @@ void Blunder::handleEvent(const Event& event)
     else if (event.getType() == EVENT_CHANGE_ACTIVE_OBJECT)
     {
         // Casting the event to be a window resiae event
-        ActiveObjectChangeEvent castEvent = static_cast<const ActiveObjectChangeEvent&>(event);
+        GameObjectEvent castEvent = static_cast<const GameObjectEvent&>(event);
 
         // Setting the new active object in the project manager
         if (mSceneManager.getSceneRunning())
-            mSceneManager.setRuntimeActiveObject(castEvent.getNewObject());
+            mSceneManager.setRuntimeActiveObject(castEvent.getObject());
         else
-            mSceneManager.setActiveObject(castEvent.getNewObject());
+            mSceneManager.setActiveObject(castEvent.getObject());
 
         // Updating the active object in the component & hierarchy windows
         mWindowManager.getComponents()->updateActiveObject(mSceneManager.getCurrentActiveObject());
@@ -202,7 +204,6 @@ void Blunder::handleEvent(const Event& event)
         // Setting the new active material
         mWindowManager.getMaterial()->changeMaterial(newMaterial);
     }
-
     else if (event.getType() == EVENT_SOFTWARE_CREATE_ACTIVE_MATERIAL_SHADERCODE)
     {
         // Checking if there is a material being referenced
@@ -215,5 +216,36 @@ void Blunder::handleEvent(const Event& event)
 
         // Telling the resource window to focus on the new object
         mWindowManager.getResource()->changeState(ResourceWindow::EXPLORER_SHADERS);
+    }
+    else if (event.getType() == EVENT_SOFTWARE_ADD_OBJECT)
+    {
+        // Casting the event
+        GameObjectEvent castEvent = static_cast<const GameObjectEvent&>(event);
+
+        // If the object is null, do nothing
+        if (!castEvent.getObject())
+            return;
+
+        // Adding a blank object child
+        GameObject* newObject = mSceneManager.createGameObject("New Object");
+        newObject->setParent(castEvent.getObject());
+
+        // Updating the hierarchy UI
+        mWindowManager.getHierarchy()->generateHierarchyGroups();
+    }
+    else if (event.getType() == EVENT_SOFTWARE_REMOVE_OBJECT)
+    {
+        // Casting the event
+        GameObjectEvent castEvent = static_cast<const GameObjectEvent&>(event);
+
+        // If the object is null, do nothing
+        if (!castEvent.getObject())
+            return;
+
+        // Removing the object
+        mSceneManager.removeObject(castEvent.getObject());
+
+        // Updating the hierarchy UI
+        mWindowManager.getHierarchy()->generateHierarchyGroups();
     }
 }
