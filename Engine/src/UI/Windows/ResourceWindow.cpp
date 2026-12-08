@@ -168,6 +168,7 @@ void ResourceWindow::addEvents()
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_CREATE_SHADER, this);
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_DELETE_MATERIAL, this);
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_DELETE_SHADER, this);
+	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_OPEN_SHADERCODE, this);
 }
 
 // Change State Function

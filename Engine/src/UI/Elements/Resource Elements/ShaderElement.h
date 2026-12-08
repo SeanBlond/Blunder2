@@ -35,6 +35,26 @@ public:
     {
         // Broadcasting an int event that contains the folder type
         EventSystem::getInstance()->fire(IntValueEvent(EVENT_SOFTWARE_SHADER_OPEN, (int)mShaderKey));
+
+        // Opening the shader in the OS's file explorer (if the shader exists)
+        Shader* shader = ResourceManager::getInstance()->getShader(mShaderKey);
+        if (shader)
+        {
+            // Defining the two paths that need to be connected
+            const char* basePath = SDL_GetBasePath();
+            std::string relativePath = ResourceManager::getInstance()->getShaderManager()->getShadercodeFilepath(shader->getShaderFilename());
+
+            // Attempting to connect the paths
+            std::filesystem::path fullPath = std::filesystem::weakly_canonical(
+                std::filesystem::path(basePath ? basePath : "") / relativePath
+            );
+
+            // Getting the path as a string
+            std::string pathStr = fullPath.parent_path().generic_string();
+
+            // Attempting to open the path
+            SDL_OpenURL(pathStr.c_str());
+        }
     }
     void drawElementSymbol(GraphicsRenderer* renderer, const UIQuad& symbolQuad, const float& layerOffset) override
     {
