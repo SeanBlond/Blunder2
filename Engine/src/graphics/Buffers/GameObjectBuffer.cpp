@@ -566,10 +566,18 @@ void GameObjectBuffer::drawGameObjectToTexture(GameObject* object, SDL_GPUComman
 		SDL_BindGPUGraphicsPipeline(renderPass, ResourceManager::getInstance()->getBasicMaterialPipeline());
 	}
 
+	// Determining what camra to use
+	smath::Camera cam = mCamera;
+	if (mpSceneManager && mpSceneManager->getSceneRunning())
+	{
+		Behavior::mCamera.mAspectRatio = mCamera.mAspectRatio;
+		cam = Behavior::mCamera;
+	}
+
 	// Passing in the project matrix & world transformation matrix
 	DualTransformMatrices matrices =
 	{
-		mCamera.getProjectionMatrix() * object->getObjectData()->mTransform.getTransformMatrix(),
+		cam.getProjectionMatrix() * object->getObjectData()->mTransform.getTransformMatrix(),
 		object->getObjectData()->mTransform.getTransformMatrix(),
 	};
 	SDL_PushGPUVertexUniformData(commandBuffer, 0, &matrices, (uint32_t)sizeof(DualTransformMatrices));

@@ -44,6 +44,7 @@ public:
     static Time mTime;
     static GameInput mInput;
     static MaterialMap mMaterialMap;
+    static smath::Camera mCamera;
 
     // GameObject Modifier Functions
     void Destroy();

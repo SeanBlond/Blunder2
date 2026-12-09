@@ -6,6 +6,7 @@
 Time Behavior::mTime;
 GameInput Behavior::mInput;
 MaterialMap Behavior::mMaterialMap;
+smath::Camera Behavior::mCamera;
 SceneManager* Behavior::mpSceneManager = nullptr;
 
 // GameObject Modifier Function definitions
