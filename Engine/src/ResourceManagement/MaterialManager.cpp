@@ -440,6 +440,7 @@ void MaterialManager::createMaterialShadercode(const uint16_t& key)
 // float2 input.TexCoord, texture coordinate of the object
 )" << std::endl;
 	shadercodeFile << "// Available Uniforms:" << std::endl;
+	shadercodeFile << "// float _Time:" << std::endl;
 	for (auto pair : material->mpUniformsMap)
 	{
 		shadercodeFile << "// " << UniformTypeToString(pair.second->getType()) << ' ' << pair.second->getUniformName() << ";\n";

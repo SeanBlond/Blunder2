@@ -155,7 +155,7 @@ void Material::changeToValidName(Uniform* uniform)
 		std::string newName = invalidName + '_' + std::to_string(i);
 
 		// If this name is not used, change and add it, then break out of the for loop
-		if (!(mpUniformsMap.contains(newName)))
+		if (!(mpUniformsMap.contains(newName)) && newName != "_Time")
 		{
 			uniform->setName(newName);
 			break;

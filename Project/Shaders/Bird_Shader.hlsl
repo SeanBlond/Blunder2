@@ -9,5 +9,7 @@
 // Main Function
 float4 mainColor(Input input) 
 {
-    return float4(1.0, 1.0, 1.0, 1.0);
+    float lineBase = abs(input.TexCoord.x - 0.5) - (1.0 / (1.5 * sin(_Time * 4.0) + 1.7)) * input.TexCoord.y + 0.55;
+    bool birdLine = lineBase > 0.4 && lineBase < 0.6;
+    return float4(1.0, 1.0, 1.0, (float) birdLine);
 };

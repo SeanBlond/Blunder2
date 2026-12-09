@@ -31,22 +31,21 @@ struct Input
 };
 )" << std::endl;
 
-	// If there are any uniforms, add them as a uniform buffer
-	if (mpMaterial->mpUniformsMap.size() != 0)
+	// Adding the uniform buffer to the stream
+	shaderCodeStream << "cbuffer UBO : register(b0, space3) \n{\n";
+
+	// Adding the time uniform
+	shaderCodeStream << "float _Time;\n";
+
+	// Adding each uniform
+	for (auto pair : mpMaterial->mpUniformsMap)
 	{
-		// Adding the buffer to the stream
-		shaderCodeStream << "cbuffer UBO : register(b0, space3) \n{\n";
-
-		// Adding each uniform
-		for (auto pair : mpMaterial->mpUniformsMap)
-		{
-			// Adding the uniform to the shader code
-			shaderCodeStream << '\t' << UniformTypeToString(pair.second->getType()) << ' ' << pair.second->getUniformName() << ";\n";
-		}
-
-		// Closing the buffer
-		shaderCodeStream << "};\n";
+		// Adding the uniform to the shader code
+		shaderCodeStream << '\t' << UniformTypeToString(pair.second->getType()) << ' ' << pair.second->getUniformName() << ";\n";
 	}
+
+	// Closing the uniform buffer
+	shaderCodeStream << "};\n";
 
 	// If a shader can be found from the key, add in it's shadercode
 	Shader* shader = ResourceManager::getInstance()->getShader(mpMaterial->mShaderKey);
@@ -75,7 +74,7 @@ float4 main(Input input) : SV_Target0
 			std::cout << "Material \"" << mpMaterial->mMaterialName << "\" has compilation errors: " << std::endl;
 			for (HLSLError error : fragShader.mErrors)
 			{
-				std::cout << "ERROR " << (error.mLine - 12) << ':' << error.mCharacter << ": " << error.mErrorMessage << std::endl;
+				std::cout << "ERROR " << (error.mLine - 14) << ':' << error.mCharacter << ": " << error.mErrorMessage << std::endl;
 			}
 			std::cout << std::endl;
 		}
@@ -217,6 +216,11 @@ bool MaterialWrapper::bind(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPas
 
 	// Calculating the total size of all the uniforms
 	uint32_t totalUniformSize = 0;
+
+	// Adding the time uniform
+	totalUniformSize += sizeof(float);
+
+	// Adding the size of all the uniforms
 	for (auto pair : mpMaterial->mpUniformsMap)
 	{
 		// If uniform is invalid, skip!
@@ -229,9 +233,14 @@ bool MaterialWrapper::bind(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPas
 
 	// Reserving the space for the uniforms
 	uint8_t* uniformData = new uint8_t[totalUniformSize];
+	uint32_t byteOffset = 0;
+
+	// Writing in the time uniform
+	float timeValue = Behavior::mTime.getTimeInSeconds();
+	SDL_memcpy(uniformData, &timeValue, sizeof(float));
+	byteOffset += sizeof(float);
 
 	// Writing each of the uniform's data into the memory
-	uint32_t byteOffset = 0;
 	for (auto pair : mpMaterial->mpUniformsMap)
 	{
 		// If uniform is invalid, skip!
