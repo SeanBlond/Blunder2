@@ -71,6 +71,10 @@ public:
     void cleanupDestroyedObjects();
     GameObject* createRuntimeGameObject(std::string name, smath::transform2D transform = smath::transform2D());
 
+    // Collision Detection (very very simple)
+    //std::vector<GameObject*> checkForCollision(GameObject* origin);
+    //std::vector<GameObject*> checkForCollisionWithName(GameObject* origin, const std::string& targetName);
+
 private:
     GameObject mRootObject = GameObject("ROOT");
     ActiveObject mpActiveObject;

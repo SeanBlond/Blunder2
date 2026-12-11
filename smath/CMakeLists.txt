@@ -15,7 +15,7 @@ add_library(
 
     # Math - Tansforms
     "src/transform.h"
-    "src/transform2D.h"
+    "src/transform2D.h" "src/transform2D.cpp"
 
     # Math - Color
     "src/color.h" "src/color.cpp"

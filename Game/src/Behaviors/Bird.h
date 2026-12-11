@@ -34,7 +34,7 @@ public:
     void Update() override
     {
         // Moving the bird along the x
-        mObjectData.mTransform.mPosition.x += (mGoingLeft ? -1.0f : 1.0f) * MOVE_SPEED * mTime.deltaTime();
+        //mObjectData.mTransform.mPosition.x += (mGoingLeft ? -1.0f : 1.0f) * MOVE_SPEED * mTime.deltaTime();
 
         // Checking if the bird's direction should be switched
         if (mObjectData.mTransform.mPosition.x <= X_BOUNDS.x && mGoingLeft)
@@ -63,7 +63,7 @@ public:
     {
         // Creating a new game object
         std::string droppingName = mObjectData.mName + "_Dropping";
-        GameObject* newBirdDropping = InstantiateObject(droppingName, mObjectData.mTransform.getWorldPosition(), smath::vec2(0.5f), 0.0f, mObjectData.mTransform.mLayer + 1);
+        GameObject* newBirdDropping = InstantiateObject(droppingName, mObjectData.mTransform.getWorldPosition() + smath::vec2(0.0f, 0.5f), smath::vec2(0.35f), 0.0f, mObjectData.mTransform.mLayer + 1);
         newBirdDropping->setMaterial(mMaterialMap.getMaterial("Dropping"));
 
         // Attaching the bird dropping behavior to the new object

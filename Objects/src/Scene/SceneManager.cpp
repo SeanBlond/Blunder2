@@ -294,3 +294,34 @@ GameObject* SceneManager::createRuntimeGameObject(std::string name, smath::trans
     // Returning the new object's pointer
     return objectPtr;
 }
+
+// Collision Detection (very very simple)
+//std::vector<GameObject*> SceneManager::checkForCollision(GameObject* origin)
+//{
+//    // Defining the collision result vector
+//    std::vector<GameObject*> collisions;
+//
+//    // Checking if the origin object is null
+//    if (!origin)
+//        return collisions;
+//
+//    // Looping through every game object and checking for a collision
+//    for (const auto& objectPtr : mpRuntimeObjects)
+//    {
+//        // Getting the objects
+//        GameObject* object = objectPtr.get();
+//
+//        // If the object is null, skip
+//        if (!object)
+//            continue;
+//
+//        // Checking for collision between the two transforms
+//
+//    }
+//
+//    return {};
+//}
+//std::vector<GameObject*> SceneManager::checkForCollisionWithName(GameObject* origin, const std::string& targetName)
+//{
+//    return {};
+//}

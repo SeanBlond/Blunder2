@@ -72,12 +72,12 @@ GameObject* Behavior::FindObjectByName(std::string name)
         return nullptr;
 
     // Looping through each object in the scene
-    for (int i = 0; i < mpSceneManager->getObjectCount(); i++)
+    for (int i = 0; i < mpSceneManager->getRuntimeObjectCount(); i++)
     {
-        if (mpSceneManager->getObjectAt(i)->getObjectData()->mName == name)
+        if (mpSceneManager->getRuntimeObjectAt(i)->getObjectData()->mName == name)
         {
             // Object found! return out
-            return mpSceneManager->getObjectAt(i);
+            return mpSceneManager->getRuntimeObjectAt(i);
         }
     }
 

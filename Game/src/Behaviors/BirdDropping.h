@@ -2,6 +2,8 @@
 #include <Objects/Objects.h>
 #include <smath/smath.h>
 
+#include "Player.h"
+
 class BirdDroppingBehavior : public Behavior
 {
 public:
@@ -13,8 +15,10 @@ public:
         mDropTimer = 0.0f;
 
         // Setting initial velocity value
-        mVelocity = 2.0f;
+        mVelocity = 4.0f;
 
+        // Trying to access the player
+        mpPlayer = FindObjectByName("Player");
     }
     void Update() override
     {
@@ -31,6 +35,13 @@ public:
             // Destroying the object
             Destroy();
         }
+
+        // Checking for collision with the player
+        if (mpPlayer && smath::transform2D::checkForTransform2DCollision(mObjectData.mTransform, mpPlayer->getObjectData()->mTransform))
+        {
+            std::cout << "COLLIDE" << std::endl;
+            Destroy();
+        }
     }
 
 
@@ -45,4 +56,5 @@ private:
     const float MAX_FALL_TIME = 5.0f;
     float mDropTimer = 0.0f;
     float mVelocity = 0.0f;
+    GameObject* mpPlayer = nullptr;
 };

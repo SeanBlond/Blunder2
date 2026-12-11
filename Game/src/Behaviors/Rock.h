@@ -35,9 +35,18 @@ public:
         }
         // Setting the position of the rock
         mObjectData.mTransform.mPosition += mVelocity * mTime.deltaTime();
+        
+        // Bouncing the rock if it hits the sides
+        if (mObjectData.mTransform.mPosition.x <= X_BOUNDS.x || mObjectData.mTransform.mPosition.x >= X_BOUNDS.y)
+        {
+            // Clamping the x position
+            mObjectData.mTransform.mPosition.x = smath::clamp(mObjectData.mTransform.mPosition.x, X_BOUNDS.x, X_BOUNDS.y);
 
-        // Clamping the position
-        mObjectData.mTransform.mPosition.x = smath::clamp(mObjectData.mTransform.mPosition.x, X_BOUNDS.x, X_BOUNDS.y);
+            // Flip the x-velocity
+            mVelocity.x = -0.5 * mVelocity.x;
+        }
+
+        // Clamping the y position
         mObjectData.mTransform.mPosition.y = smath::min(mObjectData.mTransform.mPosition.y, GROUND_LEVEL);
     }
 

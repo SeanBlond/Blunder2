@@ -1,6 +1,8 @@
 #ifndef TRASNFORM_2D
 #pragma once
 
+#include <vector>
+#include "trig.h"
 #include "vectors.h"
 #include "mat4.h"
 
@@ -40,43 +42,22 @@ namespace smath
 		}
 
 		// Functions
-		transform2D& operator=(const transform2D& transform)
-		{
-			this->mPosition = transform.mPosition;
-			this->mLayer = transform.mLayer;
-			this->mRotation = transform.mRotation;
-			this->mScale = transform.mScale;
-			this->mpParent = transform.mpParent;
-
-			return *this;
-		}
-		smath::mat4 getTransformMatrix()
-		{
-			// Applying transformations
-			smath::mat4 transformMatrix = smath::mat4();
-			if (mpParent) { transformMatrix *= mpParent->getParentTransformMatrix(); }
-			transformMatrix *= smath::translate(smath::vec3(mPosition, (float)mLayer / 255.0f));
-			transformMatrix *= smath::rotateZ(smath::DEG2RAD * mRotation);
-			transformMatrix *= smath::scale(smath::vec3(mScale, 1.0f));
-
-			return transformMatrix;
-		}
-		smath::mat4 getParentTransformMatrix()
-		{
-			// Applying transformations
-			smath::mat4 transformMatrix = smath::mat4();
-			if (mpParent) { transformMatrix *= mpParent->getParentTransformMatrix(); }
-			transformMatrix *= smath::translate(smath::vec3(mPosition, 0.0f));
-			transformMatrix *= smath::rotateZ(smath::DEG2RAD * mRotation);
-
-			return transformMatrix;
-		}
+		transform2D& operator=(const transform2D& transform);
+		smath::mat4 getTransformMatrix();
+		smath::mat4 getParentTransformMatrix();
 
 		smath::vec2 mPosition;
 		int mLayer;
 		smath::vec2 mScale;
 		float mRotation;
 		transform2D* mpParent = nullptr;
+
+
+		// Function for checking the collisions of two transforms
+		std::vector<vec2> generateCorners() const;
+		// Projects all 4 corners onto an axis and returns the min and max scalar values
+		static void projectOntoAxis(const std::vector<vec2>& corners, const vec2& axis, float& minProj, float& maxProj);
+		static bool checkForTransform2DCollision(const transform2D& transformA, const transform2D& transformB);
 	};
 }
 
