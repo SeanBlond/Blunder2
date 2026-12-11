@@ -37,13 +37,15 @@ smath::mat4 transform2D::getParentTransformMatrix()
 
 std::vector<vec2> transform2D::generateCorners() const
 {
+	smath::vec2 position = getWorldPosition();
+
 	// Generating the paths
 	std::vector<vec2> corners =
 	{
-		{ mPosition + smath::vec2(-1, -1) * 0.5f * mScale },
-		{ mPosition + smath::vec2(-1,  1) * 0.5f * mScale },
-		{ mPosition + smath::vec2( 1,  1) * 0.5f * mScale },
-		{ mPosition + smath::vec2( 1, -1) * 0.5f * mScale },
+		{ position + smath::vec2(-1, -1) * 0.5f * mScale },
+		{ position + smath::vec2(-1,  1) * 0.5f * mScale },
+		{ position + smath::vec2(1,  1) * 0.5f * mScale },
+		{ position + smath::vec2( 1, -1) * 0.5f * mScale },
 	};
 
 	// Rotating each path

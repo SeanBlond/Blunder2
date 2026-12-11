@@ -13,7 +13,8 @@ struct Game
         BIRD_DROPPING,
         BIRD_SPAWNER,
         PLAYER,
-        ROCK
+        ROCK,
+        ROCK_MANAGER,
     };
 
     // Behavior getters
@@ -26,6 +27,7 @@ struct Game
         { "BirdDropping", BIRD_DROPPING },
         { "BirdSpawner", BIRD_SPAWNER },
         { "Player", PLAYER },
-        { "Rock", ROCK }
+        { "Rock", ROCK },
+        { "RockManager", ROCK_MANAGER },
     };
 };

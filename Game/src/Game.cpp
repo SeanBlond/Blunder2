@@ -27,6 +27,10 @@ Behavior* Game::getBehaviorFromType(const BehaviorType& type)
     case ROCK:
         newBehavior = new RockBehavior();
         break;
+
+    case ROCK_MANAGER:
+        newBehavior = new RockManagerBehavior();
+        break;
     }
 
     // Returning the new behavior

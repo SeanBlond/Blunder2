@@ -2,8 +2,6 @@
 #include <Objects/Objects.h>
 #include <smath/smath.h>
 
-#include "Bird.h"
-
 class BirdSpawnerBehavior : public Behavior
 {
 public:
@@ -17,7 +15,17 @@ public:
 
     void Update() override
     {
+        // Decrasing wave timer if it's greater than 0
+        if (mWaveTimer > 0.0f)
+        {
+            mWaveTimer -= mTime.deltaTime();
 
+            // When timer reaches zero, start next wave
+            if (mWaveTimer <= 0.0f)
+            {
+                nextWave();
+            }
+        }
     }
 
     void nextWave()
@@ -32,23 +40,20 @@ public:
         float birdsToSpawn = smath::clamp(mWaveNumber * 3, 0, 150);
 
         // Looping through and creating that number of birds
-        for (int i = 0; i < 1; i++)
+        for (int i = 0; i < birdsToSpawn; i++)
         {
             spawnBird();
         }
     }
-    void spawnBird()
+    void spawnBird();
+    void birdDestroyed()
     {
-        // Creating a new game object
-        std::string birdName = "Bird_" + std::to_string(mBirdsInPlay);
-        GameObject* newBird = InstantiateParentedObject(birdName, smath::vec2(0), smath::vec2(2, 1));
-        newBird->setMaterial(mMaterialMap.getMaterial("Bird"));
-        
-        // Attaching the bird behavior to the new object
-        newBird->changeBehavior(new BirdBehavior());
+        // Decreasing bird counter
+        mBirdsInPlay--;
 
-        // Increasing number of birds spawned
-        mBirdsInPlay++;
+        // If all birds gone, start timer to spawn wave
+        if (mBirdsInPlay <= 0)
+            mWaveTimer = WAVE_WAIT_TIME;
     }
 
 
@@ -58,6 +63,8 @@ public:
     }
 
 private:
+    const float WAVE_WAIT_TIME = 3.0f;
+    float mWaveTimer = 0.0f;
     int mWaveNumber = 0;
     int mBirdsInPlay = 0;
 };

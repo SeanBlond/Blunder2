@@ -34,7 +34,7 @@ namespace smath
 		void addScaleY(float scale) { this->mScale.y += scale; }
 
 		// Getters
-		smath::vec2 getWorldPosition()
+		smath::vec2 getWorldPosition() const
 		{
 			smath::vec4 posVector = smath::vec4(mPosition, 0.0f, 1.0f);
 			if (mpParent) { posVector = mpParent->getParentTransformMatrix() * posVector; }

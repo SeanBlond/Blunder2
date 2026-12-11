@@ -18,7 +18,11 @@ public:
         mVelocity = 4.0f;
 
         // Trying to access the player
-        mpPlayer = FindObjectByName("Player");
+        GameObject* playerObject = FindObjectByName("Player");
+        if (playerObject)
+        {
+            mpPlayer = static_cast<PlayerBehavior*>(playerObject->getBehavior());
+        }
     }
     void Update() override
     {
@@ -37,9 +41,12 @@ public:
         }
 
         // Checking for collision with the player
-        if (mpPlayer && smath::transform2D::checkForTransform2DCollision(mObjectData.mTransform, mpPlayer->getObjectData()->mTransform))
+        if (mpPlayer && smath::transform2D::checkForTransform2DCollision(mObjectData.mTransform, mpPlayer->mObjectData.mTransform))
         {
-            std::cout << "COLLIDE" << std::endl;
+            // Player takes damage
+            mpPlayer->takeDamage();
+
+            // Destroying the dropping
             Destroy();
         }
     }
@@ -56,5 +63,5 @@ private:
     const float MAX_FALL_TIME = 5.0f;
     float mDropTimer = 0.0f;
     float mVelocity = 0.0f;
-    GameObject* mpPlayer = nullptr;
+    PlayerBehavior* mpPlayer = nullptr;
 };

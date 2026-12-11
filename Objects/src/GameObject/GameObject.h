@@ -34,6 +34,7 @@ public:
     uint16_t getMaterialKey() { return (mpObjectBehavior ? mpObjectBehavior->mMaterial.getMaterialKey() : 0); }
     bool getObjectActive() const { return mObjectActive; }
     ObjectUIData getUIData() const { return mUIData; }
+    Behavior* getBehavior() const { return mpObjectBehavior; }
 
     // Behavior-Related Functions
     void changeBehavior(Behavior* newBehavior);

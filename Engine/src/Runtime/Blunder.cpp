@@ -55,11 +55,13 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
     GraphicsDevice::getInstance()->getRenderer()->getGameObjectBuffer()->setSceneManager(&mSceneManager);
 
     // Adding some objects
-    GameObject* newObject1 = mSceneManager.createGameObject("Bird Spawner", smath::transform2D(smath::vec2(0, -3), 0, 0.0f, smath::vec2(0.1f)));
-    GameObject* newObject2 = mSceneManager.createGameObject("Player", smath::transform2D(smath::vec2(0, 4), 0, 0.0f, smath::vec2(1, 2)));
+    GameObject* newObject1 = mSceneManager.createGameObject("Bird Spawner", smath::transform2D(smath::vec2(0, -3), 0, 0.0f, smath::vec2(0.0f)));
+    GameObject* newObject2 = mSceneManager.createGameObject("Rock Manager", smath::transform2D(smath::vec2(0, 0), 0, 0.0f, smath::vec2(0.0f)));
+    GameObject* newObject3 = mSceneManager.createGameObject("Player", smath::transform2D(smath::vec2(0, 4), 0, 0.0f, smath::vec2(1, 2)));
 
     newObject1->changeBehavior(Game::getBehaviorFromType(Game::BIRD_SPAWNER));
-    newObject2->changeBehavior(Game::getBehaviorFromType(Game::PLAYER));
+    newObject2->changeBehavior(Game::getBehaviorFromType(Game::ROCK_MANAGER));
+    newObject3->changeBehavior(Game::getBehaviorFromType(Game::PLAYER));
 
     // Setting the scene manager reference in the hierarchy window
     mWindowManager.getHierarchy()->setSceneManager(&mSceneManager);
