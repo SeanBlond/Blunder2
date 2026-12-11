@@ -14,6 +14,7 @@
 #include "Labelled Elements/Float4Entry.h"
 #include "Labelled Elements/IntEntry.h"
 #include "Labelled Elements/ColorEntry.h"
+#include "Labelled Elements/BehaviorDropdown.h"
 #include "Labelled Elements/MaterialDropdown.h"
 #include "Labelled Elements/ShaderDropdown.h"
 #include "Labelled Elements/LabelledTextEntry.h"

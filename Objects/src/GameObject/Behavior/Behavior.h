@@ -50,6 +50,9 @@ public:
     void Destroy();
     void SetActive(const bool& activity);
 
+    // Behavior Type Getter
+    int getBehaviorType() const { return mBehaviorType; }
+
 protected:
     // SceneManager Functions
     GameObject* InstantiateObject(std::string name, smath::transform2D position = smath::transform2D());
@@ -66,6 +69,10 @@ private:
     // Private static reference to the scene manager
     static SceneManager* mpSceneManager; // DOES NOT OWN, DO NOT DEALLOCATE
     friend class SceneManager;
+
+    // Int that will track the type of the behavior (as managed by the game class)
+    int mBehaviorType;
+    friend class Game;
 };
 
 #endif // !BEHAVIOR

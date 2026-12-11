@@ -1,3 +1,6 @@
+#ifndef GAME
+#pragma once
+
 #include "../../src/Behaviors/Player.h"
 #include "../../src/Behaviors/Rock.h"
 #include "../../src/Behaviors/Bird.h"
@@ -9,6 +12,7 @@ struct Game
     // Enum for behavior types
     enum BehaviorType 
     { 
+        BASE = -1,
         BIRD,
         BIRD_DROPPING,
         BIRD_SPAWNER,
@@ -18,16 +22,20 @@ struct Game
     };
 
     // Behavior getters
-    static Behavior* getBehaviorFromString(const std::string& string);
     static Behavior* getBehaviorFromType(const BehaviorType& type);
+    static std::string getBehaviorName(const BehaviorType& type) { return mBehaviorMap.at(type); }
+    static std::unordered_map<BehaviorType, std::string> getBehaviorMap() { return mBehaviorMap; }
 
-    inline static const std::unordered_map<std::string, BehaviorType> mBehaviorMap =
+    inline static const std::unordered_map<BehaviorType, std::string> mBehaviorMap =
     {
-        { "Bird", BIRD },
-        { "BirdDropping", BIRD_DROPPING },
-        { "BirdSpawner", BIRD_SPAWNER },
-        { "Player", PLAYER },
-        { "Rock", ROCK },
-        { "RockManager", ROCK_MANAGER },
+        { BASE,             "Base"},
+        { BIRD,             "Bird"},
+        { BIRD_DROPPING,    "BirdDropping"},
+        { BIRD_SPAWNER,     "BirdSpawner"},
+        { PLAYER,           "Player"},
+        { ROCK,             "Rock"},
+        { ROCK_MANAGER,     "RockManager"},
     };
 };
+
+#endif // !GAME

@@ -14,7 +14,7 @@ bool WindowManager::init(const unsigned int& width, const unsigned int& height)
 	mpViewport = new ViewportWindow();
 	mpHierarchy = new HierarchyWindow(nullptr);
 	mpResource = new ResourceWindow();
-	mpComponents = new ComponentWindow(nullptr);
+	mpComponent = new ComponentWindow(nullptr);
 	mpMaterial = new MaterialWindow(nullptr);
 
 	// Creating locked windows from the default windows
@@ -22,7 +22,7 @@ bool WindowManager::init(const unsigned int& width, const unsigned int& height)
 	mpRootWindow->getWindow()->OpenWindow();
 	mpRootWindow->setLeftWindow(mpHierarchy, 0.25f);
 	mpRootWindow->setBottomWindow(mpResource, 0.333f);
-	mpRootWindow->setRightWindow(mpComponents, 0.25f);
+	mpRootWindow->setRightWindow(mpComponent, 0.25f);
 	mpRootWindow->getRightWindow()->setBottomWindow(mpMaterial, 0.5f);
 
 	// Add Event Listseners

@@ -2,8 +2,6 @@
 #include "../../UIElement.h"
 #include <Objects/Objects.h>
 
-class Material;
-
 class MaterialDropdown : public UIElement
 {
 public:

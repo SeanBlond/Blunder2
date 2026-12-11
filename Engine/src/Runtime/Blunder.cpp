@@ -65,6 +65,7 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
 
     // Setting the scene manager reference in the hierarchy window
     mWindowManager.getHierarchy()->setSceneManager(&mSceneManager);
+    mWindowManager.getComponent()->setSceneManager(&mSceneManager);
 
     // Returning false if failed to init
     if (!successfulInit)
@@ -153,7 +154,7 @@ void Blunder::handleEvent(const Event& event)
             mSceneManager.setActiveObject(castEvent.getObject());
 
         // Updating the active object in the component & hierarchy windows
-        mWindowManager.getComponents()->updateActiveObject(mSceneManager.getCurrentActiveObject());
+        mWindowManager.getComponent()->updateActiveObject();
     }
     else if (event.getType() == EVENT_SOFTWARE_FOCUS_ON_ACTIVE_OBJECT)
     {
@@ -187,7 +188,7 @@ void Blunder::handleEvent(const Event& event)
 
         // Updating the hierarchy and component windows
         mWindowManager.getHierarchy()->updateRootObject();
-        mWindowManager.getComponents()->updateActiveObject(mSceneManager.getCurrentActiveObject());
+        mWindowManager.getComponent()->updateActiveObject();
     }
     else if (event.getType() == EVENT_SOFTWARE_TOGGLE_SCENE_PAUSED)
     {

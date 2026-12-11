@@ -53,10 +53,12 @@ void ComponentWindow::generateComponentGroups()
 	if (materialGroup)
 		addComponentGroup(materialGroup);
 }
-void ComponentWindow::updateActiveObject(ActiveObject* newObject)
+void ComponentWindow::updateActiveObject()
 {
-	// Setting new game object reference, then creating ui for it
-	mpActiveObject = newObject;
+	// Trying to access the active object
+	mpActiveObject = (mpSceneManager ? mpSceneManager->getCurrentActiveObject() : nullptr);
+
+	// Creating the UI for the object
 	generateComponentGroups();
 	updateComponentGroupPositions();
 }
@@ -151,14 +153,17 @@ UIElement* ComponentWindow::getElementAtPos(smath::ivec2 position)
 	// No collision detected, return null
 	return nullptr;
 }
-
-// Override functions (UIWindow)
-void ComponentWindow::OpenWindow()
+void ComponentWindow::addEvents()
 {
 	// Adding event listener
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_COMPONENT_DROPDOWN, this);
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_REMOVE_MATERIAL, this);
+	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_BEHAVIOR_CHANGED, this);
+}
 
+// Override functions (UIWindow)
+void ComponentWindow::OpenWindow()
+{
 	// Generating component groups
 	generateComponentGroups();
 
@@ -245,6 +250,12 @@ void ComponentWindow::handleEvent(const Event& event)
 		// Updating component group positions
 		updateComponentGroupPositions();
 	}
+	else if (event.getType() == EVENT_SOFTWARE_BEHAVIOR_CHANGED)
+	{
+		// Updating component groups to use the new behavior
+		generateComponentGroups();
+		updateComponentGroupPositions();
+	}
 	else if (event.getType() == EVENT_SOFTWARE_REMOVE_MATERIAL)
 	{
 		// Setting the gameobjects material to be null (if the objet exists)
@@ -285,6 +296,13 @@ ComponentUIGroup* ComponentWindow::generateBasicGroup(GameObject* gameObject, fl
 	// Adding toggle for active
 	basicGroup->mpElements.push_back(new LabelledToggle(UIQuad(), "Active", &(gameObject->mObjectActive)));
 	yPos += basicGroup->mpElements.back()->getQuad().h + uiScale * 5;
+
+	// If the scene isn't running, add a behavior dropdown
+	if (mpSceneManager && !mpSceneManager->getSceneRunning())
+	{
+		basicGroup->mpElements.push_back(new BehaviorDropdown(UIQuad(), gameObject));
+		yPos += basicGroup->mpElements.back()->getQuad().h + uiScale * 5;
+	}
 
 	// Returning the component group
 	return basicGroup;

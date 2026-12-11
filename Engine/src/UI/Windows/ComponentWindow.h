@@ -29,19 +29,21 @@ class ComponentWindow : public UIWindow, public EventListener
 {
 public:
     // Constructor(s)
-    ComponentWindow(ActiveObject* gameObject, float width, float height, float xoffset, float yoffset)
-        : mpActiveObject(gameObject), UIWindow(width, height, xoffset, yoffset, "Components") {}
-    ComponentWindow(ActiveObject* gameObject)
-        : mpActiveObject(gameObject), UIWindow(0, 0, 0, 0, "Components") {}
+    ComponentWindow(SceneManager* sceneManager, float width, float height, float xoffset, float yoffset)
+        : mpSceneManager(sceneManager), UIWindow(width, height, xoffset, yoffset, "Components") { addEvents(); }
+    ComponentWindow(SceneManager* sceneManager)
+        : mpSceneManager(sceneManager), UIWindow(0, 0, 0, 0, "Components") { addEvents(); }
     ~ComponentWindow() { removeAllComponentGroups(); }
 
     // Component & Element related functions (some overrides)
     void removeAllComponentGroups();
     void addComponentGroup(ComponentUIGroup* componentGroup);
     void generateComponentGroups();
-    void updateActiveObject(ActiveObject* newObject);
+    void updateActiveObject();
     void updateComponentGroupPositions();
     UIElement* getElementAtPos(smath::ivec2 position) override;
+    void setSceneManager(SceneManager* sceneManager) { this->mpSceneManager = sceneManager; updateActiveObject(); }
+    void addEvents();
 
     // Override functions (UIWindow)
     void OpenWindow() override;
@@ -53,6 +55,7 @@ public:
     void handleEvent(const Event& event) override;
 
 private:
+    SceneManager* mpSceneManager = nullptr;
     ActiveObject* mpActiveObject = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE
     std::vector<ComponentUIGroup*> mpComponentGroups;
 

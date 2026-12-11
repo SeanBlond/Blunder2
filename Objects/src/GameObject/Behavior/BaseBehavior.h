@@ -6,6 +6,7 @@
 class BaseBehavior : public Behavior
 {
 public:
+    BaseBehavior() {}
     BaseBehavior(ObjectData objectData) : Behavior(objectData) {}
     BaseBehavior(std::string name, smath::transform2D transform) : Behavior(name, transform) {}
 

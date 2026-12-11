@@ -24,7 +24,7 @@ public:
 	LockedWindow* getRootWindow() { return mpRootWindow; }
 	ViewportWindow* getViewport() { return mpViewport; }
 	HierarchyWindow* getHierarchy() { return mpHierarchy; }
-	ComponentWindow* getComponents() { return mpComponents; }
+	ComponentWindow* getComponent() { return mpComponent; }
 	MaterialWindow* getMaterial() { return mpMaterial; }
 	ResourceWindow* getResource() { return mpResource; }
 
@@ -46,7 +46,7 @@ private:
 	ViewportWindow* mpViewport = nullptr;
 	HierarchyWindow* mpHierarchy = nullptr;
 	ResourceWindow* mpResource = nullptr;
-	ComponentWindow* mpComponents = nullptr;
+	ComponentWindow* mpComponent = nullptr;
 	MaterialWindow* mpMaterial = nullptr;
 };
 

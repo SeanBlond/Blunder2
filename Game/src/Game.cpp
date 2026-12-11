@@ -8,38 +8,42 @@ Behavior* Game::getBehaviorFromType(const BehaviorType& type)
     // Assigning the new behavior dependent on the string
     switch (type)
     {
+    case BASE:
+        newBehavior = new BaseBehavior();
+        newBehavior->mBehaviorType = (int)BASE;
+        break;
+
     case BIRD:
         newBehavior = new BirdBehavior();
+        newBehavior->mBehaviorType = (int)BIRD;
         break;
 
     case BIRD_DROPPING:
         newBehavior = new BirdDroppingBehavior();
+        newBehavior->mBehaviorType = (int)BIRD_DROPPING;
         break;
 
     case BIRD_SPAWNER:
         newBehavior = new BirdSpawnerBehavior();
+        newBehavior->mBehaviorType = (int)BIRD_SPAWNER;
         break;
 
     case PLAYER:
         newBehavior = new PlayerBehavior();
+        newBehavior->mBehaviorType = (int)PLAYER;
         break;
 
     case ROCK:
         newBehavior = new RockBehavior();
+        newBehavior->mBehaviorType = (int)ROCK;
         break;
 
     case ROCK_MANAGER:
         newBehavior = new RockManagerBehavior();
-        break;
+        newBehavior->mBehaviorType = (int)ROCK_MANAGER;
+    break;
     }
 
     // Returning the new behavior
     return newBehavior;
-}
-Behavior* Game::getBehaviorFromString(const std::string& string)
-{
-    BehaviorType type = mBehaviorMap.at(string);
-
-    // Calling the string function with the map value of the type
-    return getBehaviorFromType(type);
 }
