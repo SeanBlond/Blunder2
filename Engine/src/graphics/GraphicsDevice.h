@@ -47,6 +47,8 @@ public:
     GraphicsDevice(GraphicsDevice& instance) = delete;
     void operator=(const GraphicsDevice& instance) = delete;
 
+    // Public time class
+    Time mTime;
 private:
     // Instance and thread-safety member variables
     static GraphicsDevice* mpInstance;

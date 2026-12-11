@@ -205,7 +205,7 @@ bool MaterialWrapper::generateGraphicsPipeline()
 
 	return (mpPipeline != nullptr);
 }
-bool MaterialWrapper::bind(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPass* renderPass)
+bool MaterialWrapper::bind(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPass* renderPass, const float& time)
 {
 	// If the pipeline is invalid, return false for failed binding
 	if (!mpPipeline)
@@ -236,7 +236,7 @@ bool MaterialWrapper::bind(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPas
 	uint32_t byteOffset = 0;
 
 	// Writing in the time uniform
-	float timeValue = Behavior::mTime.getTimeInSeconds();
+	float timeValue = time;
 	SDL_memcpy(uniformData, &timeValue, sizeof(float));
 	byteOffset += sizeof(float);
 

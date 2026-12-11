@@ -547,8 +547,11 @@ void GameObjectBuffer::drawGameObjectToTexture(GameObject* object, SDL_GPUComman
 	MaterialWrapper* objectMaterial = ResourceManager::getInstance()->getMaterial(materialKey);
 	if (objectMaterial && objectMaterial->hasValidPipeline())
 	{
+		// Getting the proper time value
+		float time = (mpSceneManager && mpSceneManager->getSceneRunning() ? Behavior::mTime.getTimeInSeconds() : GraphicsDevice::getInstance()->mTime.getTimeInSeconds());
+
 		// Material is valid, binding it
-		if (!(objectMaterial->bind(commandBuffer, renderPass)))
+		if (!(objectMaterial->bind(commandBuffer, renderPass, time)))
 			return; // Binding failed, return out!
 	}
 	else if (materialKey == 0)

@@ -111,6 +111,9 @@ bool GraphicsDevice::init(
         return false;
     }
 
+    // Initializing time
+    mTime.init();
+
     // Updating initialized member variable
     mInitialized = true;
 

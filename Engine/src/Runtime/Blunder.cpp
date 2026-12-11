@@ -100,6 +100,9 @@ void Blunder::runLoop()
         Behavior::mInput.updateKeyState();
         Behavior::mInput.updateMouseState();
 
+        // Updating the graphics device time
+        GraphicsDevice::getInstance()->mTime.UpdateTime();
+
         // Updating Scene
         mSceneManager.UpdateScene();
 

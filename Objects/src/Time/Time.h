@@ -45,8 +45,7 @@ public:
 		mPaused = true;
 
 		// Modifying time values
-		mPausedTime = SDL_GetTicksNS();
-		mPreviousTime = mTime = 0;
+		mPreviousTime = mTime = mPausedTime = SDL_GetTicksNS();
 	}
 	void Unpause()
 	{
@@ -65,7 +64,7 @@ public:
 	}
 
 	// Getters
-	float getTime() { return SDL_GetTicksNS() - mInitialTime; }
+	float getTime() { return mTime - mInitialTime; }
 	float getTimeInSeconds() { return getTime() / 1000000000.0f; }
 	float deltaTime() { return (mTime - mPreviousTime) / 1000000000.0f; }
 	int getFPS() { return (int)round(1.0f / deltaTime()); }
