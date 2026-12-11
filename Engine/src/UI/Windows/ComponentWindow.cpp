@@ -36,7 +36,7 @@ void ComponentWindow::generateComponentGroups()
 	float uiScale = renderer->getUIScale();
 
 	// Determining the starting y position of the component groups
-	float yPos = 40 * uiScale + mPosition.getYOffset();
+	float yPos = 5 * uiScale + mPosition.getYOffset();
 
 	// Creating the basic group
 	ComponentUIGroup* basicGroup = generateBasicGroup(mpActiveObject->getObject(), uiScale, yPos);
@@ -72,7 +72,7 @@ void ComponentWindow::updateComponentGroupPositions()
 	float uiScale = GraphicsDevice::getInstance()->getRenderer()->getUIScale();
 
 	// Determining the starting y position of the component groups
-	float yPos = 40 * uiScale + mPosition.getYOffset();
+	float yPos = 5 * uiScale + mPosition.getYOffset();
 
 	// Looping through each component group and updating its position
 	for (ComponentUIGroup* compGroup : mpComponentGroups)
@@ -187,19 +187,9 @@ void ComponentWindow::DrawWindow(GraphicsRenderer* renderer)
 	// Drawing the background 
 	renderer->addRectangle(mPosition.getRect(), 0.0f, smath::Color(0.25f));
 
-	// Drawing the window title text
-	renderer->addText(mWindowName, smath::vec2(5, 25) * renderer->getUIScale() + mPosition.getOffset(), 0.01f, renderer->getTextSize(TEXT_LARGE));
-
-	// Drawing the line under the text
-	renderer->addLine(
-		smath::vec2(5, 35) * renderer->getUIScale() + mPosition.getOffset(),
-		smath::vec2(mPosition.getWidth(), 0.0f) + smath::vec2(-5, 35) * renderer->getUIScale() + mPosition.getOffset(),
-		0.01f, smath::Color(0.2f), 3.0f
-	);
-
 	// Keeping track of yPos for compGroups
 	float uiScale = renderer->getUIScale();
-	float yPos = 40 * uiScale + mPosition.getYOffset();
+	//float yPos = 5 * uiScale + mPosition.getYOffset();
 
 	// Checking if the active object has been deallocated
 	if (mpComponentGroups.size() > 0 && (mpActiveObject && mpActiveObject->getDeallocated()))

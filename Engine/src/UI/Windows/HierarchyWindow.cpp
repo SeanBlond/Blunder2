@@ -124,7 +124,7 @@ void HierarchyWindow::generateHierarchyGroups()
 
 	// Defining starting values
 	float uiScale = GraphicsDevice::getInstance()->getRenderer()->getUIScale();
-	float yPos = mPosition.getYOffset() + 45 * uiScale;
+	float yPos = mPosition.getYOffset() + 10 * uiScale;
 
 	// Looping through all of the root objects children and creating gruops from them
 	for (int i = 0; i < mpRootObject->getChildrenCount(); i++)
@@ -223,21 +223,11 @@ void HierarchyWindow::DrawWindow(GraphicsRenderer* renderer)
 	// Drawing the background 
 	renderer->addRectangle(mPosition.getRect(), 0.0f, smath::Color(0.25f));
 
-	// Drawing the window title text
-	renderer->addText(mWindowName, smath::vec2(5, 25) * renderer->getUIScale() + mPosition.getOffset(), 0.01f, renderer->getTextSize(TEXT_LARGE));
-
-	// Drawing the line under the text
-	renderer->addLine(
-		smath::vec2(5, 35) * renderer->getUIScale() + mPosition.getOffset(),
-		smath::vec2(mPosition.getWidth(), 0.0f) + smath::vec2(-5, 35) * renderer->getUIScale() + mPosition.getOffset(),
-		0.01f, smath::Color(0.2f), 3.0f
-	);
-
 	// Drawing a background to the heirarchy
 	renderer->addRectangle(
 		{
-			renderer->getUIScale() * 5 + mPosition.getXOffset(), renderer->getUIScale() * 40 + mPosition.getYOffset(),
-			mPosition.getWidth() - (renderer->getUIScale() * 10), mPosition.getHeight() - (renderer->getUIScale() * 45)
+			renderer->getUIScale() * 5 + mPosition.getXOffset(), renderer->getUIScale() * 5 + mPosition.getYOffset(),
+			mPosition.getWidth() - (renderer->getUIScale() * 10), mPosition.getHeight() - (renderer->getUIScale() * 10)
 		},
 		0.01f, smath::Color(0.2f)
 	);

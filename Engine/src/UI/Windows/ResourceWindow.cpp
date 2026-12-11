@@ -180,19 +180,16 @@ void ResourceWindow::changeState(ExplorerState state)
 	case (int)FolderUIResource::UI_FOLDER_RETURN:
 		mState = ResourceWindow::EXPLORER_BASE;
 		createBaseFolders();
-		mWindowName = "Resources";
 		break;
 
 	case (int)FolderUIResource::UI_FOLDER_SHADER:
 		mState = ResourceWindow::EXPLORER_SHADERS;
 		createShaderElements();
-		mWindowName = "Resources - Shaders";
 		break;
 
 	case (int)FolderUIResource::UI_FOLDER_MATERIAL:
 		mState = ResourceWindow::EXPLORER_MATERIALS;
 		createMaterialElements();
-		mWindowName = "Resources - Materials";
 		break;
 	}
 }
@@ -213,8 +210,8 @@ void ResourceWindow::ResizeWindow()
 
     // Define the size of the "file" explorer
 	mExplorerQuad = UIQuad(
-		uiScale * 5 + mPosition.getXOffset(), uiScale * 40 + mPosition.getYOffset(),
-		mPosition.getWidth() - (uiScale * 10), mPosition.getHeight() - (uiScale * 45)
+		mPosition.offset + smath::vec2(uiScale * 5),
+		mPosition.dimensions - smath::vec2(uiScale * 10)
 	);
 
 
@@ -242,17 +239,7 @@ void ResourceWindow::DrawWindow(GraphicsRenderer* renderer)
 	// Drawing the background 
 	renderer->addRectangle(mPosition.getRect(), 0.0f, smath::Color(0.25f));
 
-	// Drawing the window title text
-	renderer->addText(mWindowName, smath::vec2(5, 25) * renderer->getUIScale() + mPosition.getOffset(), 0.01f, renderer->getTextSize(TEXT_LARGE));
-
-	// Drawing the line under the text
-	renderer->addLine(
-		smath::vec2(5, 35) * renderer->getUIScale() + mPosition.getOffset(),
-		smath::vec2(mPosition.getWidth(), 0.0f) + smath::vec2(-5, 35) * renderer->getUIScale() + mPosition.getOffset(),
-		0.01f, smath::Color(0.2f), 3.0f
-	);
-
-	// Drawing a background to the histogram
+	// Drawing a background to the explorer
 	renderer->addRectangle(mExplorerQuad.getSDL_FRect(), 0.01f, smath::Color(0.2f));
 
 	// Drawing all elements

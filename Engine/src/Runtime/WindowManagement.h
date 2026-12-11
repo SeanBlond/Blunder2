@@ -48,6 +48,8 @@ private:
 	ResourceWindow* mpResource = nullptr;
 	ComponentWindow* mpComponent = nullptr;
 	MaterialWindow* mpMaterial = nullptr;
+
+	LockedWindow* mpActiveWindow = nullptr; // DO NOT DEALLOCATE THIS POINTER
 };
 
 #endif // !WINDOW_MANAGEMENT

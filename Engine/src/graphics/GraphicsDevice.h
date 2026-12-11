@@ -33,6 +33,7 @@ public:
     float getDisplayWidth() const { return mDisplayDimensions.x; }
     float getDisplayHeight() const { return mDisplayDimensions.y; }
     smath::vec2 getDisplayDimensions() const { return mDisplayDimensions; }
+    SDL_FRect getDisplayRect() const { return { 0, 0, mDisplayDimensions.x, mDisplayDimensions.y }; }
     SDL_Window* getWindow() const { return mpWindow; }
     GraphicsRenderer* getRenderer() const { return mpGraphicsRenderer; }
     smath::mat4 getProjectionMatrix() const;

@@ -30,7 +30,7 @@ void MaterialWindow::createMaterialElements()
     float uiScale = renderer->getUIScale();
 
     // Determining the starting y position of the elements
-    float yPos = 45 * uiScale + mPosition.getYOffset();
+    float yPos = 5 * uiScale + mPosition.getYOffset();
 
     // Adding a button for settings
     UIElement* settingsButton = new ImageButton(UIQuad(
@@ -99,7 +99,7 @@ void MaterialWindow::createMaterialSettings()
     float uiScale = renderer->getUIScale();
 
     // Determining the starting y position of the elements
-    float yPos = 45 * uiScale + mPosition.getYOffset();
+    float yPos = 5 * uiScale + mPosition.getYOffset();
 
     // Adding a button for settings
     UIElement* settingsButton = new ImageButton(UIQuad(
@@ -168,7 +168,7 @@ void MaterialWindow::updateElementPositions()
     float uiScale = renderer->getUIScale();
 
     // Determining the starting y position of the elements
-    float yPos = 45 * uiScale + mPosition.getYOffset();
+    float yPos = 5 * uiScale + mPosition.getYOffset();
 
     // Looping through each element and updating its quad & interactable
     for (UIElement* element : mpElements)
@@ -273,21 +273,11 @@ void MaterialWindow::DrawWindow(GraphicsRenderer* renderer)
     // Drawing the background 
     renderer->addRectangle(mPosition.getRect(), 0.0f, smath::Color(0.25f));
 
-    // Drawing the window title text
-    renderer->addText(mWindowName, smath::vec2(5, 25) * renderer->getUIScale() + mPosition.getOffset(), 0.01f, renderer->getTextSize(TEXT_LARGE));
-
-    // Drawing the line under the text
-    renderer->addLine(
-        smath::vec2(5, 35) * renderer->getUIScale() + mPosition.getOffset(),
-        smath::vec2(mPosition.getWidth(), 0.0f) + smath::vec2(-5, 35) * renderer->getUIScale() + mPosition.getOffset(),
-        0.01f, smath::Color(0.2f), 3.0f
-    );
-
     // Drawing a background to the elements
     renderer->addRectangle(
         {
-            renderer->getUIScale() * 5 + mPosition.getXOffset(), renderer->getUIScale() * 40 + mPosition.getYOffset(),
-            mPosition.getWidth() - (renderer->getUIScale() * 10), mPosition.getHeight() - (renderer->getUIScale() * 45)
+            renderer->getUIScale() * 5 + mPosition.getXOffset(), renderer->getUIScale() * 5 + mPosition.getYOffset(),
+            mPosition.getWidth() - (renderer->getUIScale() * 10), mPosition.getHeight() - (renderer->getUIScale() * 10)
         },
         0.01f, smath::Color(0.2f)
     );
@@ -297,7 +287,7 @@ void MaterialWindow::DrawWindow(GraphicsRenderer* renderer)
     {
         renderer->addText(
             mpMaterial->getMaterial()->getName(),
-            mPosition.getOffset() + smath::vec2(renderer->getUIScale() * 10, renderer->getUIScale() * 55), 0.04f, renderer->getTextSize(TEXT_NORMAL),
+            mPosition.getOffset() + smath::vec2(renderer->getUIScale() * 15, renderer->getUIScale() * 10), 0.04f, renderer->getTextSize(TEXT_NORMAL),
             smath::Color(1), TEXT_H_LEFT, TEXT_V_TOP
         );
     }

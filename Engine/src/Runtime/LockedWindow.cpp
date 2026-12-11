@@ -1,12 +1,17 @@
 #include "LockedWindow.h"
 
-
 // Deconstructor
 LockedWindow::~LockedWindow()
 {
-	// Deleting Window
-	delete mpWindow;
-	mpWindow = nullptr;
+	// Deleting windows
+	for (UIWindow* window : mpWindows)
+	{
+		delete window;
+	}
+	mpWindows.clear();
+
+	// Deleting the buttons
+	removeAllButtons();
 
 	// Deleting Connected Windows
 	delete mpLeftWindow;
@@ -78,45 +83,73 @@ float LockedWindow::getYOffset() const
 }
 
 // Setters
-void LockedWindow::setLeftWindow(UIWindow* window, float width)
+void LockedWindow::addLeftWindow(UIWindow* window, float width)
 {
-	// Creating the LockedWindow encapsulating the UI Window
-	this->mpLeftWindow = new LockedWindow(window, this, smath::vec2(0), POS_LEFT, mSpacing);
+	// If there is not already a left locked window, create it
+	if (!mpLeftWindow)
+		this->mpLeftWindow = new LockedWindow(window, this, smath::vec2(0), POS_LEFT, mSpacing);
+
+	// Otherwise, just add the window
+	else
+		this->mpLeftWindow->addWindow(window);
+
+	// Updating the window dimensions
 	mpLeftWindow->setParent(this);
 	setLeftWidth(width);
 
 	// Opening the window
-	mpLeftWindow->getWindow()->OpenWindow();
+	window->OpenWindow();
 }
-void LockedWindow::setRightWindow(UIWindow* window, float width)
+void LockedWindow::addRightWindow(UIWindow* window, float width)
 {
-	// Creating the LockedWindow encapsulating the UI Window
-	this->mpRightWindow = new LockedWindow(window, this, smath::vec2(0), POS_RIGHT, mSpacing);
+	// If there is not already a right locked window, create it
+	if (!mpRightWindow)
+		this->mpRightWindow = new LockedWindow(window, this, smath::vec2(0), POS_RIGHT, mSpacing);
+
+	// Otherwise, just add the window
+	else
+		this->mpRightWindow->addWindow(window);
+
+	// Updating the window dimensions
 	mpRightWindow->setParent(this);
 	setRightWidth(width);
 
 	// Opening the window
-	mpRightWindow->getWindow()->OpenWindow();
+	window->OpenWindow();
 }
-void LockedWindow::setTopWindow(UIWindow* window, float height)
+void LockedWindow::addTopWindow(UIWindow* window, float height)
 {
-	// Creating the LockedWindow encapsulating the UI Window
-	this->mpTopWindow = new LockedWindow(window, this, smath::vec2(0), POS_TOP, mSpacing);
+	// If there is not already a top locked window, create it
+	if (!mpTopWindow)
+		this->mpTopWindow = new LockedWindow(window, this, smath::vec2(0), POS_TOP, mSpacing);
+
+	// Otherwise, just add the window
+	else
+		this->mpTopWindow->addWindow(window);
+
+	// Updating the window dimensions
 	mpTopWindow->setParent(this);
 	setTopHeight(height);
 
 	// Opening the window
-	mpTopWindow->getWindow()->OpenWindow();
+	window->OpenWindow();
 }
-void LockedWindow::setBottomWindow(UIWindow* window, float height)
+void LockedWindow::addBottomWindow(UIWindow* window, float height)
 {
-	// Creating the LockedWindow encapsulating the UI Window
-	this->mpBottomWindow = new LockedWindow(window, this, smath::vec2(0), POS_BOTTOM, mSpacing);
+	// If there is not already a bottom locked window, create it
+	if (!mpBottomWindow)
+		this->mpBottomWindow = new LockedWindow(window, this, smath::vec2(0), POS_BOTTOM, mSpacing);
+
+	// Otherwise, just add the window
+	else
+		this->mpBottomWindow->addWindow(window);
+
+	// Updating the window dimensions
 	mpBottomWindow->setParent(this);
 	setBottomHeight(height);
 
 	// Opening the window
-	mpBottomWindow->getWindow()->OpenWindow();
+	window->OpenWindow();
 }
 
 // Functions
@@ -162,39 +195,61 @@ void LockedWindow::UpdateDimensions()
 		(mpTopWindow ? mSpacing : 0.0f)
 	);
 
-	mpWindow->mPosition.setPosition(mainWindowDimensions, windowOffset);
-	mpWindow->ResizeWindow();
-}
-UIWindow* LockedWindow::checkForCollisions(smath::vec2 position)
-{
-	// Checking the main screen
-	if (checkUICollision(position, getRect().getSDL_FRect()))
+	// Defining the button quad
+	float buttonQuadHeight = GraphicsDevice::getInstance()->getRenderer()->getTextSize(TEXT_NORMAL) * 1.5f;
+	mButtonQuad = UIQuad(
+		windowOffset,
+		smath::vec2(mainWindowDimensions.x, buttonQuadHeight)
+	);
+
+	// Regenerating the buttons
+	generateWindowButtons();
+
+	// Modifying the window stuff
+	mainWindowDimensions -= smath::vec2(0.0f, buttonQuadHeight);
+	windowOffset += smath::vec2(0.0f, buttonQuadHeight);
+
+	// Looping through each window and updating it's position
+	for (UIWindow* window : mpWindows)
 	{
-		return this->mpWindow;
+		window->mPosition.setPosition(mainWindowDimensions, windowOffset);
+		window->ResizeWindow();
+	}
+}
+LockedWindow* LockedWindow::checkWindowForCollisions(smath::vec2 position)
+{
+	// Checking a modified quad that also contains the button quad
+	UIQuad checkQuad = UIQuad(
+		mButtonQuad.getPosition(), 
+		getMainWindowDimensions() + smath::vec2(0.0f, mButtonQuad.h)
+	);
+	if (checkUICollision(position, checkQuad.getSDL_FRect()))
+	{
+		return this;
 	}
 
 	// Checking connected windows
 	if (mpLeftWindow)
 	{
-		UIWindow* checkedWindow = mpLeftWindow->checkForCollisions(position);
+		LockedWindow* checkedWindow = mpLeftWindow->checkWindowForCollisions(position);
 		if (checkedWindow != nullptr)
 			return checkedWindow;
 	}
 	if (mpRightWindow)
 	{
-		UIWindow* checkedWindow = mpRightWindow->checkForCollisions(position);
+		LockedWindow* checkedWindow = mpRightWindow->checkWindowForCollisions(position);
 		if (checkedWindow != nullptr)
 			return checkedWindow;
 	}
 	if (mpTopWindow)
 	{
-		UIWindow* checkedWindow = mpTopWindow->checkForCollisions(position);
+		LockedWindow* checkedWindow = mpTopWindow->checkWindowForCollisions(position);
 		if (checkedWindow != nullptr)
 			return checkedWindow;
 	}
 	if (mpBottomWindow)
 	{
-		UIWindow* checkedWindow = mpBottomWindow->checkForCollisions(position);
+		LockedWindow* checkedWindow = mpBottomWindow->checkWindowForCollisions(position);
 		if (checkedWindow != nullptr)
 			return checkedWindow;
 	}
@@ -202,10 +257,58 @@ UIWindow* LockedWindow::checkForCollisions(smath::vec2 position)
 	// No Collision Detected
 	return nullptr;
 }
+UIElement* LockedWindow::checkElementsForCollision(smath::vec2 position)
+{
+	// Checking the window buttons
+	for (TextButton* button : mpWindowButtons)
+	{
+		if (button->getInteractable()->checkCollision(position))
+		{
+			return button;
+		}
+	}
+
+	// Checking the active window
+	if (getActiveWindow())
+	{
+		UIElement* potentialElement = getActiveWindow()->getElementAtPos((smath::ivec2)position);
+		if (potentialElement)
+			return potentialElement;
+	}
+
+	// Checking connected windows
+	if (mpLeftWindow)
+	{
+		UIElement* checkedElement = mpLeftWindow->checkElementsForCollision(position);
+		if (checkedElement != nullptr)
+			return checkedElement;
+	}
+	if (mpRightWindow)
+	{
+		UIElement* checkedElement = mpRightWindow->checkElementsForCollision(position);
+		if (checkedElement != nullptr)
+			return checkedElement;
+	}
+	if (mpTopWindow)
+	{
+		UIElement* checkedElement = mpTopWindow->checkElementsForCollision(position);
+		if (checkedElement != nullptr)
+			return checkedElement;
+	}
+	if (mpBottomWindow)
+	{
+		UIElement* checkedElement = mpBottomWindow->checkElementsForCollision(position);
+		if (checkedElement != nullptr)
+			return checkedElement;
+	}
+
+	// Otherwise, return null
+	return nullptr;
+}
 void LockedWindow::DrawWindows(GraphicsRenderer* renderer)
 {
 	// Drawing the main window
-	mpWindow->DrawWindow(renderer);
+	getActiveWindow()->DrawWindow(renderer);
 
 	// Drawing connected windows
 	if (mpLeftWindow)
@@ -217,24 +320,100 @@ void LockedWindow::DrawWindows(GraphicsRenderer* renderer)
 	if (mpBottomWindow)
 		mpBottomWindow->DrawWindows(renderer);
 }
-void LockedWindow::ChangeWindow(UIWindow* newWindow)
+void LockedWindow::DrawWindowButtons(GraphicsRenderer* renderer)
 {
-	// If the new window is the same as the old, do nothing
-	if (newWindow == mpWindow)
+	// Drawing the buttons
+	for (TextButton* button : mpWindowButtons)
+	{
+		button->drawElement(renderer, 0.1f);
+	}
+
+	// Drawing connected windows
+	if (mpLeftWindow)
+		mpLeftWindow->DrawWindowButtons(renderer);
+	if (mpRightWindow)
+		mpRightWindow->DrawWindowButtons(renderer);
+	if (mpTopWindow)
+		mpTopWindow->DrawWindowButtons(renderer);
+	if (mpBottomWindow)
+		mpBottomWindow->DrawWindowButtons(renderer);
+}
+
+// Window Functions
+void LockedWindow::setWindowIndex(uint8_t index)
+{
+	// Clamping the index to the range
+	mWindowIndex = smath::clamp(index, (uint8_t)0, (uint8_t)mpWindows.size());
+}
+void LockedWindow::addWindow(UIWindow* newWindow)
+{
+	// If there's already 4 windows, or if the window is null, delete the new window and return
+	if (!newWindow || mpWindows.size() >= 4)
+	{
+		delete newWindow;
+		return;
+	}
+
+	// Otherwise, add and open it
+	mpWindows.push_back(newWindow);
+	newWindow->OpenWindow();
+	UpdateDimensions();
+}
+void LockedWindow::removeWindow(uint8_t index)
+{
+	// Returning out if the index is invalid
+	if (index >= mpWindows.size())
 		return;
 
-	// Calling the close function on the old window
-	mpWindow->CloseWindow();
+	// Otherwise, close the window, delete, and erase it
+	mpWindows[index]->CloseWindow();
+	delete mpWindows[index];
+	mpWindows.erase(mpWindows.begin() + index);
 
-	// Deleting the old window
-	delete mpWindow;
+	// If the active window was removed, reset the index
+	if (mWindowIndex == index)
+		mWindowIndex = 0;
 
-	// Assigning the new window
-	mpWindow = newWindow;
+	// Regenerating buttons
+	generateWindowButtons();
+}
+UIWindow* LockedWindow::getWindow(uint8_t index)
+{
+	// Returning null if the index is out of range
+	if (index >= mpWindows.size())
+		return nullptr;
 
-	// Calling open function on the new window
-	mpWindow->OpenWindow();
+	// Returning the window
+	return mpWindows[index];
+}
+void LockedWindow::generateWindowButtons()
+{
+	// Removing previous buttons
+	removeAllButtons();
 
-	// Updating the dimensions of the window
-	UpdateDimensions();
+	// If there are no windows, return out
+	if (mpWindows.size() == 0)
+		return;
+
+	// Defining button size
+	float buttonSize = mButtonQuad.w / mpWindows.size();
+
+	// Creating a button for each window
+	for (int i = 0; i < mpWindows.size(); i++)
+	{
+		mpWindowButtons.push_back(new TextButton(UIQuad(
+			mButtonQuad.getPosition() + smath::vec2(buttonSize * i, 0.0f),
+			smath::vec2(buttonSize, mButtonQuad.h)),
+			mpWindows[i]->getWindowName(), new IntValueEvent(EVENT_SOFTWARE_CHANGE_WINDOW, i),
+			GraphicsDevice::getInstance()->getRenderer()->getTextSize(TEXT_NORMAL)
+		));
+	}
+}
+void LockedWindow::removeAllButtons()
+{
+	for (auto button : mpWindowButtons)
+	{
+		delete button;
+	}
+	mpWindowButtons.clear();
 }

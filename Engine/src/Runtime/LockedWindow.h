@@ -11,11 +11,10 @@ public:
 	enum ChildWindowPosition { POS_NONE, POS_LEFT, POS_RIGHT, POS_BOTTOM, POS_TOP };
 
 	// Constructor & Deconstructor
-	LockedWindow(UIWindow* window, LockedWindow* parent, smath::vec2 dimensions, ChildWindowPosition position, float spacing) : mpWindow(window), mpParent(parent), mDimensions(dimensions), mChildPosition(position), mSpacing(spacing) {}
+	LockedWindow(UIWindow* window, LockedWindow* parent, smath::vec2 dimensions, ChildWindowPosition position, float spacing) : mpParent(parent), mDimensions(dimensions), mChildPosition(position), mSpacing(spacing) { addWindow(window); }
 	~LockedWindow();
 
 	// Getters
-	UIWindow* getWindow() const { return this->mpWindow; }
 	LockedWindow* getLeftWindow() const { return mpLeftWindow; };
 	LockedWindow* getRightWindow() const { return mpRightWindow; };
 	LockedWindow* getTopWindow() const { return mpTopWindow; };
@@ -38,10 +37,10 @@ public:
 	// Setters
 	void setDimensions(smath::vec2 dimensions) { this->mDimensions = dimensions; UpdateDimensions(); }
 	void setDimensions(smath::vec2 dimensions, float spacing) { this->mDimensions = dimensions; UpdateDimensions(); this->mSpacing = spacing; }
-	void setLeftWindow(UIWindow* window, float width = 0.25f);
-	void setRightWindow(UIWindow* window, float width = 0.25f);
-	void setTopWindow(UIWindow* window, float height = 0.25f);
-	void setBottomWindow(UIWindow* window, float height = 0.25f);
+	void addLeftWindow(UIWindow* window, float width = 0.25f);
+	void addRightWindow(UIWindow* window, float width = 0.25f);
+	void addTopWindow(UIWindow* window, float height = 0.25f);
+	void addBottomWindow(UIWindow* window, float height = 0.25f);
 
 	void setLeftWidth(float leftWidth) { this->mLeftWidth = smath::clamp(leftWidth, 0.0f, 1.0f - mPercentageUsed.x - (mSpacing * 2.0f / mDimensions.x)); UpdateDimensions(); }
 	void setRightWidth(float rightWidth) { this->mRightWidth = smath::clamp(rightWidth, 0.0f, 1.0f - mPercentageUsed.x - (mSpacing * 2.0f / mDimensions.x)); UpdateDimensions(); }
@@ -51,18 +50,34 @@ public:
 
 	// Functions
 	void UpdateDimensions();
-	UIWindow* checkForCollisions(smath::vec2 position);
+	LockedWindow* checkWindowForCollisions(smath::vec2 position);
+	UIElement* checkElementsForCollision(smath::vec2 position);
 	void DrawWindows(GraphicsRenderer* renderer);
-	void ChangeWindow(UIWindow* newWindow);
+	void DrawWindowButtons(GraphicsRenderer* renderer);
+
+	// Window Functions
+	uint8_t getWindowIndex() const { return mWindowIndex; }
+	void setWindowIndex(uint8_t index);
+	void addWindow(UIWindow* newWindow);
+	void removeWindow(uint8_t index);
+	void removeActiveWindow() { removeWindow(mWindowIndex); }
+	UIWindow* getWindow(uint8_t index);
+	UIWindow* getActiveWindow() { return getWindow(mWindowIndex); }
+	void generateWindowButtons();
+	void removeAllButtons();
+
 
 private:
 	// Window data
-	ChildWindowPosition mChildPosition;
+	std::vector<UIWindow*> mpWindows;
+	std::vector<TextButton*> mpWindowButtons;
 	LockedWindow* mpParent = nullptr;
-	UIWindow* mpWindow = nullptr;
 	smath::vec2 mDimensions;
 	smath::vec2 mPercentageUsed; // Between 0.0 to 1.0
+	ChildWindowPosition mChildPosition;
 	float mSpacing = 0.0f;
+	UIQuad mButtonQuad;
+	uint8_t mWindowIndex = 0;
 
 	// Connected Windows
 	LockedWindow* mpLeftWindow = nullptr;

@@ -19,11 +19,11 @@ bool WindowManager::init(const unsigned int& width, const unsigned int& height)
 
 	// Creating locked windows from the default windows
 	mpRootWindow = new LockedWindow(mpViewport, nullptr, mScreenDimensions, LockedWindow::POS_NONE, GraphicsDevice::getInstance()->getRenderer()->getUIScale() * 3.0f);
-	mpRootWindow->getWindow()->OpenWindow();
-	mpRootWindow->setLeftWindow(mpHierarchy, 0.25f);
-	mpRootWindow->setBottomWindow(mpResource, 0.333f);
-	mpRootWindow->setRightWindow(mpComponent, 0.25f);
-	mpRootWindow->getRightWindow()->setBottomWindow(mpMaterial, 0.5f);
+	mpRootWindow->getActiveWindow()->OpenWindow();
+	mpRootWindow->addLeftWindow(mpHierarchy, 0.25f);
+	mpRootWindow->addBottomWindow(mpResource, 0.333f);
+	mpRootWindow->addRightWindow(mpComponent, 0.25f);
+	mpRootWindow->addRightWindow(mpMaterial, 0.25f);
 
 	// Add Event Listseners
 	EventSystem::getInstance()->addListener(EVENT_MOUSE_MOVE, this);
@@ -32,6 +32,7 @@ bool WindowManager::init(const unsigned int& width, const unsigned int& height)
 	EventSystem::getInstance()->addListener(EVENT_TEXT_INPUT, this);
 	EventSystem::getInstance()->addListener(EVENT_KEY_DOWN, this);
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_RESET_INTERACTION_ELEMENTS, this);
+	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_CHANGE_WINDOW, this);
 
 	return true;
 }
@@ -52,19 +53,17 @@ void WindowManager::updateWindows(smath::vec2 screenDimensions)
 }
 void WindowManager::drawWindows(GraphicsRenderer* renderer)
 {
+	// Drawing the windows
 	mpRootWindow->DrawWindows(renderer);
+
+	// Setting the full viewport then drawing the buttons
+	renderer->setNewViewport(GraphicsDevice::getInstance()->getDisplayRect());
+	mpRootWindow->DrawWindowButtons(renderer);
 }
 UIElement* WindowManager::checkForElementCollision(smath::vec2 pos)
 {
-	// Checking what window (if any) is under the mouse
-	UIWindow* selectedWindow = mpRootWindow->checkForCollisions(pos);
-
-	// If window is null, return null
-	if (!selectedWindow)
-		return nullptr;
-
-	// Check for UI Element collision if window is not null
-	return selectedWindow->getElementAtPos({ (int)pos.x, (int)pos.y });
+	// Checking through the root window
+	return mpRootWindow->checkElementsForCollision(pos);
 }
 
 // Event-related functions
@@ -77,10 +76,22 @@ void WindowManager::handleEvent(const Event& event)
 		mHighlightedElement = mClickedElement = nullptr;
 		mActiveTextInput = nullptr;
 	}
+	if (event.getType() == EVENT_SOFTWARE_CHANGE_WINDOW)
+	{
+		// Casting the event to the proper type
+		const IntValueEvent castEvent = static_cast<const IntValueEvent&>(event);
+
+		// Change the window of the active locked window
+		if (mpActiveWindow)
+			mpActiveWindow->setWindowIndex(castEvent.getIntValue());
+	}
 	else if (event.getType() == EVENT_MOUSE_MOVE)
 	{
 		// Casting the event
 		MouseMoveEvent castEvent = static_cast<const MouseMoveEvent&>(event);
+
+		// Updating the active window
+		mpActiveWindow = mpRootWindow->checkWindowForCollisions(castEvent.getPosition());
 
 		// Updating previously highlighted element first
 		if (mHighlightedElement)
@@ -119,7 +130,6 @@ void WindowManager::handleEvent(const Event& event)
 			mClickedElement->onHold(castEvent.getClickData());
 		}
 	}
-	
 	else if (event.getType() == EVENT_MOUSE_DOWN)
 	{
 		// Casting the event
@@ -142,7 +152,6 @@ void WindowManager::handleEvent(const Event& event)
 			selectedElement->onClick(castEvent.getClickData());
 		}
 	}
-
 	else if (event.getType() == EVENT_MOUSE_UP)
 	{
 		// Casting the event
