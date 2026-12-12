@@ -30,7 +30,7 @@ add_executable(
     "Apps/src/EngineMain.cpp"
 )
 set_target_properties(BlunderEngine PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Engine"
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/EngineBuild"
 )
 
 # Creating the game executable
@@ -44,7 +44,7 @@ add_executable(
     "Apps/src/GameMain.cpp"
 )
 set_target_properties(BlunderGame PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Game"
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/GameBuild"
 )
 
 # Custom libraries for smath and engine

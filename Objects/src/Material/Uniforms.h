@@ -13,7 +13,6 @@ enum UniformType
     UNIFORM_FLOAT2,
     UNIFORM_FLOAT3,
     UNIFORM_FLOAT4,
-    UNIFORM_COLOR,
 };
 
 // * ---------------------- *
@@ -143,22 +142,6 @@ private:
     smath::vec4 mValue;
 };
 
-// Color Uniform
-class ColorUniform : public Uniform
-{
-public:
-    ColorUniform(std::string name, const smath::Color& value) : mValue(value), Uniform(name, UNIFORM_COLOR) {}
-
-    // Value getter override
-    void* getData() override { return static_cast<void*>(&mValue); }
-    uint32_t getSize() override { return (uint32_t)sizeof(smath::Color); }
-    std::string getUniformSaveCode() override;
-
-private:
-    smath::Color mValue;
-};
-
-
 // Function for converting UniformTypes to strings
 inline std::string UniformTypeToString(UniformType type)
 {
@@ -179,9 +162,6 @@ inline std::string UniformTypeToString(UniformType type)
         output = "float3";
         break;
     case UNIFORM_FLOAT4:
-        output = "float4";
-        break;
-    case UNIFORM_COLOR:
         output = "float4";
         break;
     }
@@ -209,9 +189,6 @@ inline Uniform* newUniformFromType(UniformType type, std::string name)
         break;
     case UNIFORM_FLOAT4:
         output = new Float4Uniform(name, smath::vec4());
-        break;
-    case UNIFORM_COLOR:
-        output = new ColorUniform(name, smath::Color());
         break;
     }
 

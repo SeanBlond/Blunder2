@@ -372,36 +372,6 @@ MaterialWrapper* MaterialManager::createMaterialFromFilename(const std::string& 
 				break;
 			}
 		}
-		else if (uniformType == "COLOR")
-		{
-			std::vector<float> floatValues;
-			for (int i = 0; i < 4; i++)
-			{
-				float readValue;
-				try
-				{
-					readValue = std::stof(tempString);
-				}
-				catch (const std::invalid_argument& e)
-				{
-					std::cout << "Uniform \"" << uniformName << "\" was not formatted properly resulting in error: " << e.what() << std::endl;
-					continue;
-				}
-				catch (const std::out_of_range& e)
-				{
-					std::cout << "Uniform \"" << uniformName << "\" was not formatted properly resulting in error: " << e.what() << std::endl;
-					continue;
-				}
-				floatValues.push_back(readValue);
-			}
-
-			// If the number of floats added doesn't equal the expected number, skip!
-			if (floatValues.size() != 4)
-				continue;
-
-			// Otherwise, create a color uniform from the read values
-			newMaterial->addUniform(new ColorUniform(uniformName, { floatValues[0], floatValues[1], floatValues[2], floatValues[3] }));
-		}
 	}
 
 	// Closing the input file

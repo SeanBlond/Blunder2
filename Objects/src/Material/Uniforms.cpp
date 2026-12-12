@@ -89,12 +89,3 @@ std::string Float4Uniform::getUniformSaveCode()
     }
     return outputString;
 }
-std::string ColorUniform::getUniformSaveCode()
-{
-    std::string outputString = "COLOR " + getUniformName();
-    for (int i = 0; i < 4; i++)
-    {
-        outputString += ' ' + std::to_string(*((float*)(&mValue) + i));
-    }
-    return outputString;
-}
