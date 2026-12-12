@@ -12,8 +12,12 @@ void ResourceWindow::createBaseFolders()
 	// Clearing elements
 	removeAllElements();
 
+	// Making Renderer & UI scale more accessible
+	GraphicsRenderer* renderer = GraphicsDevice::getInstance()->getRenderer();
+	float uiScale = renderer->getUIScale();
+
 	// Defining the size of the elements
-	float elementSize = mExplorerQuad.h * 0.5f;
+	float elementSize = uiScale * 125.0f;
 
 	// Spawning in two folders, one for shaders and the other for materials
 	addElement(new FolderUIResource(
@@ -62,7 +66,7 @@ void ResourceWindow::createShaderElements()
 		index.x++;
 
 		// Checking if should move onto the next row
-		if (index.x * elementSize > mPosition.getWidth())
+		if ((index.x + 1) * elementSize > mPosition.getWidth())
 		{
 			index.x = 0;
 			index.y++;
@@ -127,7 +131,7 @@ void ResourceWindow::createMaterialElements()
 		index.x++;
 
 		// Checking if should move onto the next row
-		if (index.x * elementSize > mPosition.getWidth())
+		if ((index.x + 1) * elementSize > mPosition.getWidth())
 		{
 			index.x = 0;
 			index.y++;

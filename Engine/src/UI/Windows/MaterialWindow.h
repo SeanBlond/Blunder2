@@ -46,7 +46,6 @@ private:
         "float2",
         "float3",
         "float4",
-        "color",
     };
     std::vector<int*> mpUniformTypes;
     std::vector<Uniform*> mpUniforms;
