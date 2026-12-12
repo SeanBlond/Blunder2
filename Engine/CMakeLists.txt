@@ -66,7 +66,7 @@ add_library(
     # Runtime
     "src/Runtime/WindowManagement.h" "src/Runtime/WindowManagement.cpp" 
     "src/Runtime/LockedWindow.h" "src/Runtime/LockedWindow.cpp" 
-    "../Objects/src/Time/Time.h" 
+    "src/Runtime/SceneLoader.h" "src/Runtime/SceneLoader.cpp"
     
     # Event System
     "src/Events/Event.h" 
@@ -95,3 +95,4 @@ target_link_libraries(ENGINE PUBLIC SDL3::SDL3)
 target_link_libraries(ENGINE PUBLIC $<IF:$<TARGET_EXISTS:SDL3_image::SDL3_image-shared>,SDL3_image::SDL3_image-shared,SDL3_image::SDL3_image-static>)
 target_link_libraries(ENGINE PUBLIC SDL3_ttf::SDL3_ttf)
 target_link_libraries(ENGINE PUBLIC SDL3_shadercross::SDL3_shadercross-shared)
+target_link_libraries(ENGINE PUBLIC nlohmann_json::nlohmann_json)

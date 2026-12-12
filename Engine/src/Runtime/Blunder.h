@@ -4,6 +4,7 @@
 #include <string>
 #include <Objects/Objects.h>
 #include <Game/Game.h>
+#include "SceneLoader.h"
 #include "../UI/UI.h"
 #include "../Input/Input.h"
 #include "../Input/KeyMap.h"

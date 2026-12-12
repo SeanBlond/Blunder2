@@ -2,12 +2,22 @@
 project ("Blunder2")
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_COMPILE_WARNING_AS_ERROR ON)
+include(FetchContent)
 
 # Finding the various SDL libraries from vcpkg
 find_package(SDL3 CONFIG REQUIRED)
 find_package(SDL3_image CONFIG REQUIRED)
 find_package(SDL3_ttf CONFIG REQUIRED)
 find_package(SDL3_shadercross CONFIG REQUIRED)
+
+# Fetching nlohmann's' json library
+FetchContent_Declare(
+    nlohmannJSON    
+    GIT_REPOSITORY https://github.com/nlohmann/json.git
+    GIT_TAG v3.12.0
+    GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(nlohmannJSON)
 
 # Creating the executable
 add_executable(

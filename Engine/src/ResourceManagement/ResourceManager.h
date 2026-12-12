@@ -37,6 +37,9 @@ public:
 	std::string getShaderFilepath(const std::string& filename = "");
 	ShaderManager* getShaderManager() { return &mShaderManager; }
 
+	// Misc. Getters
+	std::string getSceneFilepath() const { return mProjectRoot + mSceneFilename; }
+
 private:
 	// Private Constructor & Deconstructor
 	ResourceManager() {}
@@ -51,6 +54,7 @@ private:
 
 	// Filepath constants
 	const std::string mProjectRoot = "../Project/";
+	const std::string mSceneFilename = "scene.json";
 };
 
 #endif // !RESOURCE_MANAGER

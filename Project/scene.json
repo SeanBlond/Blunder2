@@ -1,0 +1,43 @@
+{
+    "Objects": [
+        {
+            "ID": 1,
+            "Name": "Bird Spawner",
+            "Behavior": 2,
+            "Parent": 0,
+            "Material": 0,
+            "PosX": 0.0,
+            "PosY": -3.0,
+            "ScaleX": 0.0,
+            "ScaleY": 0.0,
+            "Rotation": 0.0,
+            "Layer": 0
+        },
+        {
+            "ID": 2,
+            "Name": "Rock Manager",
+            "Behavior": 5,
+            "Parent": 0,
+            "Material": 0,
+            "PosX": 0.0,
+            "PosY": 0.0,
+            "ScaleX": 0.0,
+            "ScaleY": 0.0,
+            "Rotation": 0.0,
+            "Layer": 0
+        },
+        {
+            "ID": 3,
+            "Name": "Player",
+            "Behavior": 3,
+            "Parent": 0,
+            "Material": 52886,
+            "PosX": 0.0,
+            "PosY": 4.0,
+            "ScaleX": 1.0,
+            "ScaleY": 2.0,
+            "Rotation": 0.0,
+            "Layer": 1
+        }
+    ]
+}
