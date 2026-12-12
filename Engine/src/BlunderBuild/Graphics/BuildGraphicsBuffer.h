@@ -1,0 +1,62 @@
+#ifndef BUILD_GRAPHICS_BUFFER
+#pragma once
+
+#include <iostream>
+#include <SDL3/SDL_gpu.h>
+#include <Objects/Objects.h>
+#include <smath/smath.h>
+#include "../../graphics/Buffers/Vertices.h"
+
+// Buffer Class
+class BuildGraphicsBuffer
+{
+public:
+	// Constructor & Deconstructor
+	BuildGraphicsBuffer() {}
+	~BuildGraphicsBuffer() { cleanup(); }
+
+	// Data Management Functions
+	bool init();
+	void cleanup();
+
+	// Window drawing position setters
+	void setDisplayPosition(smath::vec3 position, smath::vec2 size);
+	void setDisplayPosition(SDL_FRect rect, float zPos) { setDisplayPosition(smath::vec3(rect.x, rect.y, zPos), smath::vec2(rect.w, rect.h)); }
+
+	// Buffer-modifying functions
+	void setSceneManager(SceneManager* manager) { this->mpSceneManager = manager; }
+	void drawBuffer(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPass* renderPass);
+
+	// Texture management functions
+	void updateTextureSize(const smath::ivec2& dimensions);
+	void drawToTexture();
+	void drawGameObjectToTexture(GameObject* object, SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPass* renderPass, int& depth);
+
+private:
+	// GPU-Related Members
+	SDL_GPUBuffer* mpVertexBuffer = nullptr;
+	SDL_GPUBuffer* mpIndexBuffer = nullptr;
+	SDL_GPUTexture* mpTargetColorTexture = nullptr;
+	SDL_GPUTexture* mpTargetDepthTexture = nullptr;
+	SDL_GPUGraphicsPipeline* mpDisplayPipeline = nullptr;
+	SDL_GPUSampler* mpDisplaySampler = nullptr;
+
+	// Pointer to the game object manager & material manager
+	SceneManager* mpSceneManager = nullptr; // DOES NOT OWN, DO NOT DEALLOCATE
+
+	// Member for keeping track of rendering texture details
+	smath::ivec2 mDimensions;
+
+	// Members for drawing the buffer/textrue to the actual window
+	smath::vec3 mDisplayPosition;
+	smath::vec2 mDisplaySize;
+
+	// Struct for sending the two project matrices to the gpu
+	struct DualTransformMatrices
+	{
+		smath::mat4 projectionTransform;
+		smath::mat4 worldTransform;
+	};
+};
+
+#endif

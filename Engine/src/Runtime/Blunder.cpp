@@ -44,7 +44,7 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
         width, height, "Blunder2 - v0.1", 
         UI_TEXTURE_ATLAS_COORDS, UI_TEXTURE_ATLAS_IMAGE, TEXT_TEXTURE_ATLAS_COORDS, TEXT_TEXTURE_ATLAS_IMAGE);
     successfulInit &= ShaderCross::createInstance()->init();
-    successfulInit &= ResourceManager::createInstance()->init();
+    successfulInit &= ResourceManager::createInstance()->init(PROJECT_ROOT);
     successfulInit &= mInputSystem.init();
     successfulInit &= Behavior::mInput.init();
     successfulInit &= mSceneManager.init();

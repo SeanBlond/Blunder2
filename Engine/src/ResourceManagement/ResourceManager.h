@@ -18,7 +18,7 @@ public:
 	enum ResourceType { RESOURCE_MATERIAL, RESOURCE_BEHAVIOUR, RESOURCE_AUDIO };
 
 	// Management Functions
-	bool init();
+	bool init(const std::string& rootPath);
 	void cleanup();
 
 	// Material Manager Functions
@@ -53,7 +53,7 @@ private:
 	ShaderManager mShaderManager;
 
 	// Filepath constants
-	const std::string mProjectRoot = "../Project/";
+	std::string mProjectRoot = "";
 	const std::string mSceneFilename = "scene.json";
 };
 

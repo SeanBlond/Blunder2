@@ -33,8 +33,11 @@ void ResourceManager::destroyInstance()
 }
 
 // Management Functions
-bool ResourceManager::init()
+bool ResourceManager::init(const std::string& rootPath)
 {
+    // Defining the root path
+    mProjectRoot = rootPath;
+
     // Initiailzaing the various managers
     bool successfulInit = true;
     successfulInit &= mShaderManager.init(mProjectRoot);

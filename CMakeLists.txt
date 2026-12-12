@@ -19,7 +19,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(nlohmannJSON)
 
-# Creating the executable
+# Creating the engine executable
 add_executable(
     BlunderEngine
     
@@ -28,7 +28,24 @@ add_executable(
 
     # Engine Main
     "Apps/src/EngineMain.cpp"
- "Objects/include/Objects/Objects.h")
+)
+set_target_properties(BlunderEngine PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Engine"
+)
+
+# Creating the game executable
+add_executable(
+    BlunderGame
+    
+    # Icon
+    "Apps/resources/bl2Resources.rc"
+
+    # Engine Main
+    "Apps/src/GameMain.cpp"
+)
+set_target_properties(BlunderGame PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/Game"
+)
 
 # Custom libraries for smath and engine
 add_subdirectory(SMATH)
@@ -41,12 +58,36 @@ target_link_libraries(OBJECTS PUBLIC SMATH)
 target_link_libraries(GAME PUBLIC OBJECTS)
 target_link_libraries(ENGINE PUBLIC GAME)
 
-# Linking the Engine to the Project
+# Linking the Engine to the Engine Executable
 target_link_libraries(BlunderEngine PRIVATE ENGINE)
+
+# Linking the Engine to the Game Executable
+target_link_libraries(BlunderGame PRIVATE ENGINE)
 
 # Adding resources folder to the executable
 add_custom_command(TARGET BlunderEngine POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
     ${CMAKE_CURRENT_SOURCE_DIR}/Engine/resources
     $<TARGET_FILE_DIR:BlunderEngine>/resources
+)
+
+# Adding Game Resource folder to the executable
+add_custom_command(TARGET BlunderGame POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
+    ${CMAKE_CURRENT_SOURCE_DIR}/Project
+    $<TARGET_FILE_DIR:BlunderGame>/resources
+)
+
+# Adding necessary shaders to the executable
+add_custom_command(TARGET BlunderGame POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
+    ${CMAKE_CURRENT_SOURCE_DIR}/Engine/resources/shaders/TextureDisplay
+    $<TARGET_FILE_DIR:BlunderGame>/resources/DisplayShaders
+)
+
+# Adding necessary keymap to the executable
+add_custom_command(TARGET BlunderGame POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
+    ${CMAKE_CURRENT_SOURCE_DIR}/Engine/resources/universal.keymap
+    $<TARGET_FILE_DIR:BlunderGame>/resources/keymap/universal.keymap
 )

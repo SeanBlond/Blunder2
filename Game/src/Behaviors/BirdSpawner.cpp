@@ -6,7 +6,7 @@ void BirdSpawnerBehavior::spawnBird()
 {
     // Creating a new game object
     std::string birdName = "Bird_" + std::to_string(mBirdsInPlay);
-    GameObject* newBird = InstantiateParentedObject(birdName, smath::vec2(0), smath::vec2(2, 1));
+    GameObject* newBird = InstantiateParentedObject(birdName, smath::vec2(0), smath::vec2(2, 1), 0.0f, 3);
     newBird->setMaterial(mMaterialMap.getMaterial("Bird"));
 
     // Attaching the bird behavior to the new object

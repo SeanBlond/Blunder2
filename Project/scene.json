@@ -1,6 +1,32 @@
 {
     "Objects": [
         {
+            "Behavior": -1,
+            "ID": 4,
+            "Layer": 0,
+            "Material": 41234,
+            "Name": "Sky",
+            "Parent": 0,
+            "PosX": 0.0,
+            "PosY": 0.0,
+            "Rotation": 0.0,
+            "ScaleX": 20.0,
+            "ScaleY": 14.0
+        },
+        {
+            "Behavior": -1,
+            "ID": 5,
+            "Layer": 0,
+            "Material": 57067,
+            "Name": "Ground",
+            "Parent": 0,
+            "PosX": 0.0,
+            "PosY": 6.0,
+            "Rotation": 0.0,
+            "ScaleX": 20.0,
+            "ScaleY": 2.0
+        },
+        {
             "Behavior": 2,
             "ID": 1,
             "Layer": 0,
@@ -38,19 +64,6 @@
             "Rotation": 0.0,
             "ScaleX": 1.0,
             "ScaleY": 2.0
-        },
-        {
-            "Behavior": -1,
-            "ID": 4,
-            "Layer": 0,
-            "Material": 0,
-            "Name": "New Object",
-            "Parent": 3,
-            "PosX": 0.0,
-            "PosY": 0.0,
-            "Rotation": 0.0,
-            "ScaleX": 1.0,
-            "ScaleY": 1.0
         }
     ]
 }

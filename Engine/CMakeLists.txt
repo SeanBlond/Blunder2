@@ -88,8 +88,15 @@ add_library(
 
     # Blunder (Software Class)
     "src/Runtime/Blunder.h" "src/Runtime/Blunder.cpp"
+
+    # Blunder Builder (Build Software Class)
+    "src/BlunderBuild/BlunderBuild.h" "src/BlunderBuild/BlunderBuild.cpp"
+
+    # Build Graphics
+    "src/BlunderBuild/Graphics/BuildGraphicsDevice.h" "src/BlunderBuild/Graphics/BuildGraphicsDevice.cpp"
+    "src/BlunderBuild/Graphics/BuildGraphicsBuffer.h" "src/BlunderBuild/Graphics/BuildGraphicsBuffer.cpp"
 )
-target_include_directories(ENGINE PUBLIC include)
+target_include_directories(ENGINE PUBLIC include/)
 
 target_link_libraries(ENGINE PUBLIC SDL3::SDL3)
 target_link_libraries(ENGINE PUBLIC $<IF:$<TARGET_EXISTS:SDL3_image::SDL3_image-shared>,SDL3_image::SDL3_image-shared,SDL3_image::SDL3_image-static>)

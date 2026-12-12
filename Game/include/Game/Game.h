@@ -9,6 +9,9 @@
 
 struct Game
 {
+    // Const string for game name
+    inline static const std::string GAME_NAME = "A lot of Birds, not many Stones";
+
     // Enum for behavior types
     enum BehaviorType 
     { 
@@ -26,6 +29,7 @@ struct Game
     static std::string getBehaviorName(const BehaviorType& type) { return mBehaviorMap.at(type); }
     static std::unordered_map<BehaviorType, std::string> getBehaviorMap() { return mBehaviorMap; }
 
+    // Map of behavior types to behavior strings
     inline static const std::unordered_map<BehaviorType, std::string> mBehaviorMap =
     {
         { BASE,             "Base"},
