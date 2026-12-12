@@ -48,6 +48,7 @@ private:
 	ResourceWindow* mpResource = nullptr;
 	ComponentWindow* mpComponent = nullptr;
 	MaterialWindow* mpMaterial = nullptr;
+	CameraWindow* mpCamera = nullptr;
 
 	LockedWindow* mpActiveWindow = nullptr; // DO NOT DEALLOCATE THIS POINTER
 };

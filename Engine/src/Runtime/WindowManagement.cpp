@@ -16,6 +16,7 @@ bool WindowManager::init(const unsigned int& width, const unsigned int& height)
 	mpResource = new ResourceWindow();
 	mpComponent = new ComponentWindow(nullptr);
 	mpMaterial = new MaterialWindow(nullptr);
+	mpCamera = new CameraWindow();
 
 	// Creating locked windows from the default windows
 	mpRootWindow = new LockedWindow(mpViewport, nullptr, mScreenDimensions, LockedWindow::POS_NONE, GraphicsDevice::getInstance()->getRenderer()->getUIScale() * 3.0f);
@@ -24,6 +25,7 @@ bool WindowManager::init(const unsigned int& width, const unsigned int& height)
 	mpRootWindow->addBottomWindow(mpResource, 0.333f);
 	mpRootWindow->addRightWindow(mpComponent, 0.25f);
 	mpRootWindow->addRightWindow(mpMaterial, 0.25f);
+	mpRootWindow->addRightWindow(mpCamera, 0.25f);
 
 	// Add Event Listseners
 	EventSystem::getInstance()->addListener(EVENT_MOUSE_MOVE, this);

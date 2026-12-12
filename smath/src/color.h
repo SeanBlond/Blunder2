@@ -75,6 +75,8 @@ namespace smath
 		Color& operator=(const Color& color);
 		Color operator*(const Color& color);
 		Color& operator*=(const Color& color);
+		operator smath::vec4() const { return color; }
+		operator smath::vec3() const { return (smath::vec3)color; }
 
 	private:
 		smath::vec4 color;

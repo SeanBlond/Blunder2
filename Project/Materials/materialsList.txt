@@ -3,4 +3,3 @@
 6449 Bird.mat
 40369 Dropping.mat
 57067 Ground.mat
-41234 Sky.mat

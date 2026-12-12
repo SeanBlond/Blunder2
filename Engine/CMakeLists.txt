@@ -95,7 +95,7 @@ add_library(
     # Build Graphics
     "src/BlunderBuild/Graphics/BuildGraphicsDevice.h" "src/BlunderBuild/Graphics/BuildGraphicsDevice.cpp"
     "src/BlunderBuild/Graphics/BuildGraphicsBuffer.h" "src/BlunderBuild/Graphics/BuildGraphicsBuffer.cpp"
-)
+ "src/UI/Windows/CameraWindow.h" "src/UI/Windows/CameraWindow.cpp")
 target_include_directories(ENGINE PUBLIC include/)
 
 target_link_libraries(ENGINE PUBLIC SDL3::SDL3)

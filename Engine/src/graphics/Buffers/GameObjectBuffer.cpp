@@ -432,11 +432,14 @@ void GameObjectBuffer::drawToTexture()
 	// Acquiring command buffer
 	SDL_GPUCommandBuffer* commandBuffer = SDL_AcquireGPUCommandBuffer(GraphicsDevice::getInstance()->getDevice());
 
+	// Determining the color to be cleared to
+	smath::vec3 color = Behavior::mCamera.mBackgroundColor;
+
 	// Setting up target info and starting render pass
 	SDL_GPUColorTargetInfo colorTargetInfo =
 	{
 		.texture = mpTargetColorTexture,
-		.clear_color = { 0.0f, 0.0f, 0.0f, 1.0f },
+		.clear_color = { color.x, color.y, color.z, 1.0f },
 		.load_op = SDL_GPU_LOADOP_CLEAR,
 		.store_op = SDL_GPU_STOREOP_STORE
 	};

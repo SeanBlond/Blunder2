@@ -73,6 +73,14 @@ void SceneLoader::loadScene(SceneManager* scene, const std::string& jsonFilepath
             newObject->setMaterial(material->getMaterial());
     }
 
+    // Getting the behavior camera background color
+    smath::vec3 backgroundColor = smath::vec3(
+        data.at("BackgroundColor")["R"].get<float>(),
+        data.at("BackgroundColor")["G"].get<float>(),
+        data.at("BackgroundColor")["B"].get<float>()
+    );
+    Behavior::mCamera.mBackgroundColor = backgroundColor;
+
     // Clearing the map
     tempHierarchyIDMap.clear();
 
@@ -90,7 +98,7 @@ void SceneLoader::saveScene(SceneManager* scene, const std::string& jsonFilepath
     }
 
     // Creating the json object to be saved to
-    json data = { {"Objects", json::array()} };
+    json data = { {"Objects", json::array()}, { "BackgroundColor", {} } };
 
     // Creating a map for hierarchy id's and object pointers
     std::unordered_map<GameObject*, int> tempHierarchyIDMap;
@@ -150,6 +158,11 @@ void SceneLoader::saveScene(SceneManager* scene, const std::string& jsonFilepath
             data["Objects"].at(i)["Parent"] = 0;
         }
     }
+
+    // Saving the behavior camera background color
+    data["BackgroundColor"]["R"] = Behavior::mCamera.mBackgroundColor.x;
+    data["BackgroundColor"]["G"] = Behavior::mCamera.mBackgroundColor.y;
+    data["BackgroundColor"]["B"] = Behavior::mCamera.mBackgroundColor.z;
 
     // Writing the json data to the ostream
     outputFile << data.dump(4);

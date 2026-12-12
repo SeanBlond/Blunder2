@@ -1,10 +1,15 @@
 {
+    "BackgroundColor": {
+        "B": 1.0,
+        "G": 0.6000000238418579,
+        "R": 0.4000000059604645
+    },
     "Objects": [
         {
             "Behavior": -1,
-            "ID": 4,
+            "ID": 1,
             "Layer": 0,
-            "Material": 41234,
+            "Material": 0,
             "Name": "Sky",
             "Parent": 0,
             "PosX": 0.0,
@@ -15,7 +20,7 @@
         },
         {
             "Behavior": -1,
-            "ID": 5,
+            "ID": 2,
             "Layer": 0,
             "Material": 57067,
             "Name": "Ground",
@@ -28,7 +33,7 @@
         },
         {
             "Behavior": 2,
-            "ID": 1,
+            "ID": 3,
             "Layer": 0,
             "Material": 0,
             "Name": "Bird Spawner",
@@ -41,7 +46,7 @@
         },
         {
             "Behavior": 5,
-            "ID": 2,
+            "ID": 4,
             "Layer": 0,
             "Material": 0,
             "Name": "Rock Manager",
@@ -54,7 +59,7 @@
         },
         {
             "Behavior": 3,
-            "ID": 3,
+            "ID": 5,
             "Layer": 1,
             "Material": 52886,
             "Name": "Player",
