@@ -1,1 +1,56 @@
-{"Objects":[{"Behavior":2,"ID":1,"Layer":0,"Material":0,"Name":"Bird Spawner","Parent":0,"PosX":0.0,"PosY":-3.0,"Rotation":0.0,"ScaleX":0.0,"ScaleY":0.0},{"Behavior":5,"ID":2,"Layer":0,"Material":0,"Name":"Rock Manager","Parent":0,"PosX":0.0,"PosY":0.0,"Rotation":0.0,"ScaleX":0.0,"ScaleY":0.0},{"Behavior":3,"ID":3,"Layer":1,"Material":52886,"Name":"Player","Parent":0,"PosX":0.0,"PosY":4.0,"Rotation":0.0,"ScaleX":1.0,"ScaleY":2.0}]}
+{
+    "Objects": [
+        {
+            "Behavior": 2,
+            "ID": 1,
+            "Layer": 0,
+            "Material": 0,
+            "Name": "Bird Spawner",
+            "Parent": 0,
+            "PosX": 0.0,
+            "PosY": -3.0,
+            "Rotation": 0.0,
+            "ScaleX": 0.0,
+            "ScaleY": 0.0
+        },
+        {
+            "Behavior": 5,
+            "ID": 2,
+            "Layer": 0,
+            "Material": 0,
+            "Name": "Rock Manager",
+            "Parent": 0,
+            "PosX": 0.0,
+            "PosY": 0.0,
+            "Rotation": 0.0,
+            "ScaleX": 0.0,
+            "ScaleY": 0.0
+        },
+        {
+            "Behavior": 3,
+            "ID": 3,
+            "Layer": 1,
+            "Material": 52886,
+            "Name": "Player",
+            "Parent": 0,
+            "PosX": 0.0,
+            "PosY": 4.0,
+            "Rotation": 0.0,
+            "ScaleX": 1.0,
+            "ScaleY": 2.0
+        },
+        {
+            "Behavior": -1,
+            "ID": 4,
+            "Layer": 0,
+            "Material": 0,
+            "Name": "New Object",
+            "Parent": 3,
+            "PosX": 0.0,
+            "PosY": 0.0,
+            "Rotation": 0.0,
+            "ScaleX": 1.0,
+            "ScaleY": 1.0
+        }
+    ]
+}

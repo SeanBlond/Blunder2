@@ -152,5 +152,5 @@ void SceneLoader::saveScene(SceneManager* scene, const std::string& jsonFilepath
     }
 
     // Writing the json data to the ostream
-    outputFile << data.dump();
+    outputFile << data.dump(4);
 }

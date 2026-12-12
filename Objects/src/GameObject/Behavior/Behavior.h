@@ -71,7 +71,7 @@ private:
     friend class SceneManager;
 
     // Int that will track the type of the behavior (as managed by the game class)
-    int mBehaviorType;
+    int mBehaviorType = -1;
     friend class Game;
 };
 
