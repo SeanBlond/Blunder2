@@ -123,7 +123,8 @@ void Blunder::handleEvent(const Event& event)
     }
     else if (event.getType() == EVENT_SOFTWARE_SAVE)
     {
-        // TODO: Implement scene saving
+        // Saving the scene to the designated path
+        SceneLoader::saveScene(&mSceneManager, ResourceManager::getInstance()->getSceneFilepath());
     }
     else if (event.getType() == EVENT_WINDOW_RESIZE)
     {

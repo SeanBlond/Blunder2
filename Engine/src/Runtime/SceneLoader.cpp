@@ -81,5 +81,76 @@ void SceneLoader::loadScene(SceneManager* scene, const std::string& jsonFilepath
 }
 void SceneLoader::saveScene(SceneManager* scene, const std::string& jsonFilepath)
 {
+    // Creating an ostream for the json file
+    std::ofstream outputFile(jsonFilepath);
+    if (!outputFile)
+    {
+        std::cout << "Could not create scene json file at " << jsonFilepath << std::endl;
+        return;
+    }
 
+    // Creating the json object to be saved to
+    json data = { {"Objects", json::array()} };
+
+    // Creating a map for hierarchy id's and object pointers
+    std::unordered_map<GameObject*, int> tempHierarchyIDMap;
+    tempHierarchyIDMap.insert({ scene->getRootObject(), 0 });
+    int nextID = 1;
+
+    // Looping through each object in the scene and adding it to the json
+    for (int i = 0; i < scene->getObjectCount(); i++)
+    {
+        // Getting the object, skipping if null
+        GameObject* object = scene->getObjectAt(i);
+        if (!object)
+            continue;
+
+        // Adding the object to the map
+        tempHierarchyIDMap.insert({ object, nextID });
+
+        // Creating the json item for the object
+        json item =
+        {
+            { "ID",       nextID },
+            { "Name",     object->getObjectData()->mName },
+            { "Behavior", object->getBehavior()->getBehaviorType() },
+            { "Material", object->getMaterialKey() },
+            { "PosX",     object->getObjectData()->mTransform.mPosition.x },
+            { "PosY",     object->getObjectData()->mTransform.mPosition.y },
+            { "ScaleX",   object->getObjectData()->mTransform.mScale.x },
+            { "ScaleY",   object->getObjectData()->mTransform.mScale.y },
+            { "Rotation", object->getObjectData()->mTransform.mRotation },
+            { "Layer",    object->getObjectData()->mTransform.mLayer }
+        };
+
+        // Adding the item to the object array
+        data["Objects"].push_back(std::move(item));
+
+        // Increasing the next object ID
+        nextID++;
+    }
+
+    // After all objects have been added, loop back through to set the parent IDs
+    for (int i = 0; i < scene->getObjectCount(); i++)
+    {
+        // Getting the object, skipping if null
+        GameObject* object = scene->getObjectAt(i);
+        if (!object)
+            continue;
+
+        // If the object's parent is contained in the hierarchy map, write it to the object item in the json data
+        if (tempHierarchyIDMap.contains(object->getParent()))
+        {
+            data["Objects"].at(i)["Parent"] = tempHierarchyIDMap.at(object->getParent());
+        }
+
+        // Otherwise, just set the parent id to be zero
+        else
+        {
+            data["Objects"].at(i)["Parent"] = 0;
+        }
+    }
+
+    // Writing the json data to the ostream
+    outputFile << data.dump();
 }
