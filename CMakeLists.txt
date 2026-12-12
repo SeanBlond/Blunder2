@@ -81,13 +81,13 @@ add_custom_command(TARGET BlunderGame POST_BUILD
 # Adding necessary shaders to the executable
 add_custom_command(TARGET BlunderGame POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
-    ${CMAKE_CURRENT_SOURCE_DIR}/Engine/resources/shaders/TextureDisplay
-    $<TARGET_FILE_DIR:BlunderGame>/resources/DisplayShaders
+    ${CMAKE_CURRENT_SOURCE_DIR}/Engine/resources/SoftwareShaders
+    $<TARGET_FILE_DIR:BlunderGame>/resources/SoftwareShaders
 )
 
 # Adding necessary keymap to the executable
 add_custom_command(TARGET BlunderGame POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
-    ${CMAKE_CURRENT_SOURCE_DIR}/Engine/resources/universal.keymap
-    $<TARGET_FILE_DIR:BlunderGame>/resources/keymap/universal.keymap
+    ${CMAKE_CURRENT_SOURCE_DIR}/Engine/resources/keymap/
+    $<TARGET_FILE_DIR:BlunderGame>/resources/keymap/
 )

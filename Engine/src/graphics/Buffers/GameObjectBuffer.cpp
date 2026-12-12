@@ -7,7 +7,7 @@
 bool GameObjectBuffer::init()
 {
 	// Createing the vertex shader
-	HLSLCompilationResult vertexShader = ShaderCross::getInstance()->createShaderFromHLSLFile(GraphicsDevice::getInstance()->getDevice(), "resources/shaders/TextureDisplay.vert.hlsl", SDL_SHADERCROSS_SHADERSTAGE_VERTEX);
+	HLSLCompilationResult vertexShader = ShaderCross::getInstance()->createShaderFromHLSLFile(GraphicsDevice::getInstance()->getDevice(), "resources/SoftwareShaders/TextureDisplay.vert.hlsl", SDL_SHADERCROSS_SHADERSTAGE_VERTEX);
 	if (!(vertexShader.shaderExists()))
 	{
 		std::cout << "Failed to create vertex shader with errors: " << vertexShader.outputCompilationErrors() << std::endl;
@@ -15,7 +15,7 @@ bool GameObjectBuffer::init()
 	}
 
 	// Creating the fragment shader
-	HLSLCompilationResult fragmentShader = ShaderCross::getInstance()->createShaderFromHLSLFile(GraphicsDevice::getInstance()->getDevice(), "resources/shaders/TextureDisplay.frag.hlsl", SDL_SHADERCROSS_SHADERSTAGE_FRAGMENT);
+	HLSLCompilationResult fragmentShader = ShaderCross::getInstance()->createShaderFromHLSLFile(GraphicsDevice::getInstance()->getDevice(), "resources/SoftwareShaders/TextureDisplay.frag.hlsl", SDL_SHADERCROSS_SHADERSTAGE_FRAGMENT);
 	if (!(fragmentShader.shaderExists()))
 	{
 		std::cout << "Failed to create fragment shader with errors: " << fragmentShader.outputCompilationErrors() << std::endl;
@@ -295,9 +295,6 @@ void GameObjectBuffer::setDisplayPosition(smath::vec3 position, smath::vec2 size
 	// Setting the position and size of the histogram (with the size min of 0)
 	mDisplayPosition = position;
 	mDisplaySize = smath::max(size, smath::vec2(0));
-
-	// Keeping track of the gpu viewport to render this under
-	mViewportIndex = GraphicsDevice::getInstance()->getRenderer()->getViewportCount() - 1;
 }
 
 // Buffer-modifying function definitions
@@ -327,7 +324,12 @@ void GameObjectBuffer::drawBuffer(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURe
 	SDL_BindGPUFragmentSamplers(renderPass, 0, &textureSamplingBinding, 1);
 
 	// Setting the scissor
-	SDL_SetGPUScissor(renderPass, GraphicsDevice::getInstance()->getRenderer()->getViewportAddress(mViewportIndex));
+	SDL_Rect scissor =
+	{
+		(int)mDisplayPosition.x, (int)mDisplayPosition.y,
+		(int)mDisplaySize.x, (int)mDisplaySize.y
+	};
+	SDL_SetGPUScissor(renderPass, &scissor);
 
 	// Setting the projection matrix uniform of the graphics pipeline
 	smath::mat4 projectionMatrix = GraphicsDevice::getInstance()->getProjectionMatrix();

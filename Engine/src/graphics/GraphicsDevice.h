@@ -26,6 +26,7 @@ public:
         std::string uiTextureAtlasCoords, std::string uiTextureAtlasImage,
         std::string textTextureAtlasCoords, std::string textTextureAtlasImage,
         float uiScale = 1.0f);
+    bool init(unsigned int width, unsigned int height, std::string windowName);
     void cleanup();
 
     // Getters

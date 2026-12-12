@@ -50,7 +50,7 @@ private:
 	const std::string UI_TEXTURE_ATLAS_IMAGE =  "resources/UI/UITextureAtlas.png";
 	const std::string TEXT_TEXTURE_ATLAS_COORDS = "resources/UI/Lato-Regular-Bitmap.fnt";
 	const std::string TEXT_TEXTURE_ATLAS_IMAGE =  "resources/UI/Lato-Regular-Bitmap.png";
-	const std::string UNIVERSAL_KEYMAP_FILE =  "resources/universal.keymap";
+	const std::string UNIVERSAL_KEYMAP_FILE =  "resources/keymap/universal.keymap";
 	const std::string PROJECT_ROOT = "../../Project/";
 
 	bool mRunning = false;

@@ -10,7 +10,7 @@
 bool PosColorMeshBuffer::init()
 {
 	// Createing the vertex shader
-	HLSLCompilationResult vertexShader = ShaderCross::getInstance()->createShaderFromHLSLFile(GraphicsDevice::getInstance()->getDevice(), "resources/shaders/PosColor.vert.hlsl", SDL_SHADERCROSS_SHADERSTAGE_VERTEX);
+	HLSLCompilationResult vertexShader = ShaderCross::getInstance()->createShaderFromHLSLFile(GraphicsDevice::getInstance()->getDevice(), "resources/SoftwareShaders/PosColor.vert.hlsl", SDL_SHADERCROSS_SHADERSTAGE_VERTEX);
 	if (!(vertexShader.shaderExists()))
 	{
 		std::cout << "Failed to create vertex shader with errors: " << SDL_GetError() << std::endl;
@@ -18,7 +18,7 @@ bool PosColorMeshBuffer::init()
 	}
 
 	// Creating the fragment shader
-	HLSLCompilationResult fragmentShader = ShaderCross::getInstance()->createShaderFromHLSLFile(GraphicsDevice::getInstance()->getDevice(), "resources/shaders/PosColor.frag.hlsl", SDL_SHADERCROSS_SHADERSTAGE_FRAGMENT);
+	HLSLCompilationResult fragmentShader = ShaderCross::getInstance()->createShaderFromHLSLFile(GraphicsDevice::getInstance()->getDevice(), "resources/SoftwareShaders/PosColor.frag.hlsl", SDL_SHADERCROSS_SHADERSTAGE_FRAGMENT);
 	if (!(fragmentShader.shaderExists()))
 	{
 		std::cout << "Failed to create fragment shader with errors: " << SDL_GetError() << std::endl;

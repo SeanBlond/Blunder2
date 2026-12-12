@@ -35,6 +35,7 @@ public:
 		std::string uiTextureAtlasCoords, std::string uiTextureAtlasImage,
 		std::string textTextureAtlasCoords, std::string textTextureAtlasImage,
 		float uiScale);
+	bool init();
 	void cleanup();
 
 	// Getters
@@ -73,11 +74,11 @@ public:
 	void addText(
 		const std::string& text, const smath::vec2& pos, const float& layerOffset, const float& size, const smath::Color& color = smath::Color(1),
 		HorizontalTextAlign horizontalAlignment = TEXT_H_LEFT, VerticalTextAlign verticalAlignment = TEXT_V_BOTTOM)
-		{ mpTextBuffer->addText(text, pos, mCurrentLayerValue + layerOffset, size, color, horizontalAlignment, verticalAlignment); }
+		{ mpTextBuffer.addText(text, pos, mCurrentLayerValue + layerOffset, size, color, horizontalAlignment, verticalAlignment); }
 	smath::vec2 getPositionInText(
 		const std::string& text, int index, const smath::vec2& pos, const float& size,
 		HorizontalTextAlign horizontalAlignment, VerticalTextAlign verticalAlignment)
-		{ return mpTextBuffer->getPositionInText(text, index, pos, size, horizontalAlignment, verticalAlignment); }
+		{ return mpTextBuffer.getPositionInText(text, index, pos, size, horizontalAlignment, verticalAlignment); }
 
 	// Viewport functions
 	void setNewViewport(int x, int y, int w, int h);
@@ -90,17 +91,18 @@ public:
 
 
 	// Game Object Buffer getter
-	GameObjectBuffer* getGameObjectBuffer() { return mpGameObjectBuffer; }
+	GameObjectBuffer* getGameObjectBuffer() { return &mpGameObjectBuffer; }
+
 	// Runtime buffer functions
 	void updateDepthTexture(smath::ivec2 dimensions);
 	void drawBuffers();
 
 private:
 	// Buffers used for rendering
-	PosColorMeshBuffer* mpPosColorBuffer = nullptr;
-	UITextureMeshBuffer* mpUITextureBuffer = nullptr;
-	TextMeshBuffer* mpTextBuffer = nullptr;
-	GameObjectBuffer* mpGameObjectBuffer = nullptr;
+	PosColorMeshBuffer mpPosColorBuffer;
+	UITextureMeshBuffer mpUITextureBuffer;
+	TextMeshBuffer mpTextBuffer;
+	GameObjectBuffer mpGameObjectBuffer;
 
 	// Depth related members
 	SDL_GPUTexture* mpDepthTexture = nullptr;

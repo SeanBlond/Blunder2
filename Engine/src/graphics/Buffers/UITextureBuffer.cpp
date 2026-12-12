@@ -10,7 +10,7 @@
 bool UITextureMeshBuffer::init(std::string textureAtlasCoords, std::string textureAtlasImage)
 {
 	// Createing the vertex shader
-	HLSLCompilationResult vertexShader = ShaderCross::getInstance()->createShaderFromHLSLFile(GraphicsDevice::getInstance()->getDevice(), "resources/shaders/PosColorTex.vert.hlsl", SDL_SHADERCROSS_SHADERSTAGE_VERTEX);
+	HLSLCompilationResult vertexShader = ShaderCross::getInstance()->createShaderFromHLSLFile(GraphicsDevice::getInstance()->getDevice(), "resources/SoftwareShaders/PosColorTex.vert.hlsl", SDL_SHADERCROSS_SHADERSTAGE_VERTEX);
 	if (!(vertexShader.shaderExists()))
 	{
 		std::cout << "Failed to create vertex shader with errors: " << vertexShader.outputCompilationErrors() << std::endl;
@@ -18,7 +18,7 @@ bool UITextureMeshBuffer::init(std::string textureAtlasCoords, std::string textu
 	}
 
 	// Creating the fragment shader
-	HLSLCompilationResult fragmentShader = ShaderCross::getInstance()->createShaderFromHLSLFile(GraphicsDevice::getInstance()->getDevice(), "resources/shaders/PosColorTex.frag.hlsl", SDL_SHADERCROSS_SHADERSTAGE_FRAGMENT);
+	HLSLCompilationResult fragmentShader = ShaderCross::getInstance()->createShaderFromHLSLFile(GraphicsDevice::getInstance()->getDevice(), "resources/SoftwareShaders/PosColorTex.frag.hlsl", SDL_SHADERCROSS_SHADERSTAGE_FRAGMENT);
 	if (!(fragmentShader.shaderExists()))
 	{
 		std::cout << "Failed to create fragment shader with errors: " << fragmentShader.outputCompilationErrors() << std::endl;

@@ -119,7 +119,66 @@ bool GraphicsDevice::init(
 
     // Returning true for succesful initiailiztion
     return true;
+}
+bool GraphicsDevice::init(unsigned int width, unsigned int height, std::string windowName)
+{
+    // Returning false if already initialized
+    if (mInitialized)
+        return false;
 
+    //Initialize SDL Video
+    if (!SDL_Init(SDL_INIT_VIDEO))
+    {
+        std::cout << "Could not initialize SDL3: " << SDL_GetError();
+        return false;
+    }
+
+    // Creating the window
+    mpWindow = SDL_CreateWindow(windowName.c_str(), width, height, SDL_WINDOW_RESIZABLE | SDL_WINDOW_OPENGL);
+
+    // Return false if the window is not initialized properly
+    if (!mpWindow)
+    {
+        std::cout << "Failed to create Window with errors: " << SDL_GetError() << std::endl;
+        return false;
+    }
+
+    // Creating the GPU Device dependent on the renderer
+    mpDevice = SDL_CreateGPUDevice(SDL_GPU_SHADERFORMAT_SPIRV, true, nullptr);
+
+    // Checking if the device was properly made
+    if (!mpDevice)
+    {
+        std::cout << "Failed to create GPU Device with errors: " << SDL_GetError() << std::endl;
+        return false;
+    }
+
+    // Claiming the window for the GPU device
+    if (!SDL_ClaimWindowForGPUDevice(mpDevice, mpWindow))
+    {
+        std::cout << "Failed to claim the window for the GPU device with error: " << SDL_GetError() << std::endl;
+        return false;
+    }
+
+    // Setting width & height
+    setDisplayDimensions(width, height);
+
+    // Initializing the Graphics Renderer
+    mpGraphicsRenderer = new GraphicsRenderer();
+    if (!mpGraphicsRenderer->init())
+    {
+        std::cout << "Failed to initialize the Graphics Renderer" << std::endl;
+        return false;
+    }
+
+    // Initializing time
+    mTime.init();
+
+    // Updating initialized member variable
+    mInitialized = true;
+
+    // Returning true for succesful initiailiztion
+    return true;
 }
 void GraphicsDevice::cleanup()
 {

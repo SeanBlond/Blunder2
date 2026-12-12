@@ -40,7 +40,7 @@ bool BlunderBuild::init(const unsigned int& width, const unsigned int& height)
 
     // Initializing the various managers (that need to be initialized)
     bool successfulInit = true;
-    successfulInit &= BuildGraphicsDevice::createInstance()->init(width, height, Game::GAME_NAME);
+    successfulInit &= GraphicsDevice::createInstance()->init(width, height, Game::GAME_NAME);
     successfulInit &= ShaderCross::createInstance()->init();
     successfulInit &= ResourceManager::createInstance()->init(PROJECT_ROOT);
     successfulInit &= mInputSystem.init();
@@ -49,7 +49,9 @@ bool BlunderBuild::init(const unsigned int& width, const unsigned int& height)
     successfulInit &= mUniversalKeyMap.init(UNIVERSAL_KEYMAP_FILE);
 
     // Setting the information of the graphics buffer
-    BuildGraphicsDevice::getInstance()->getBuildBuffer()->setSceneManager(&mSceneManager);
+    GraphicsDevice::getInstance()->getRenderer()->getGameObjectBuffer()->setSceneManager(&mSceneManager);
+    GraphicsDevice::getInstance()->getRenderer()->getGameObjectBuffer()->updateTextureSize(smath::ivec2(width, height));
+    GraphicsDevice::getInstance()->getRenderer()->getGameObjectBuffer()->setDisplayPosition(smath::vec3(0), smath::vec2((float)width, (float)height));
 
     // Loading in the scene
     SceneLoader::loadScene(&mSceneManager, ResourceManager::getInstance()->getSceneFilepath());
@@ -71,6 +73,9 @@ void BlunderBuild::runLoop()
     // Updating the running bool
     mRunning = true;
 
+    // Updating the behavior material map
+    ResourceManager::getInstance()->getMaterialManager()->updateBehaviorMaterialMap();
+
     // Starting the scene
     mSceneManager.StartScene();
 
@@ -86,7 +91,7 @@ void BlunderBuild::runLoop()
         mSceneManager.UpdateScene();
 
         // Drawing the graphics
-        BuildGraphicsDevice::getInstance()->drawBuffer();
+        GraphicsDevice::getInstance()->getRenderer()->drawBuffers();
     }
 
     // Ending the scene
@@ -117,6 +122,11 @@ void BlunderBuild::handleEvent(const Event& event)
         WindowResizeEvent castEvent = static_cast<const WindowResizeEvent&>(event);
 
         // Updating the Graphics Device dimensions
-        BuildGraphicsDevice::getInstance()->setDisplayDimensions(castEvent.getSize());
+        GraphicsDevice::getInstance()->setDisplayDimensions(castEvent.getSize());
+
+        // Udpating the renderer depth texture
+        GraphicsDevice::getInstance()->getRenderer()->updateDepthTexture(castEvent.getSize());
+        GraphicsDevice::getInstance()->getRenderer()->getGameObjectBuffer()->updateTextureSize(castEvent.getSize());
+        GraphicsDevice::getInstance()->getRenderer()->getGameObjectBuffer()->setDisplayPosition(smath::vec3(0), castEvent.getSize());
     }
 }

@@ -21,7 +21,7 @@ int main(int argc, char* argv[])
     ResourceManager::destroyInstance();
     EventSystem::destroyInstance();
     ShaderCross::destroyInstance();
-    BuildGraphicsDevice::destroyInstance();
+    GraphicsDevice::destroyInstance();
 
     system("pause");
     return 0;

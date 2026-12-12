@@ -3,8 +3,8 @@
 
 #include <Objects/Objects.h>
 #include <Game/Game.h>
-#include "Graphics/BuildGraphicsDevice.h"
 #include "../graphics/ShaderCross.h"
+#include "../graphics/GraphicsDevice.h"
 #include "../Input/Input.h"
 #include "../Input/KeyMap.h"
 #include "../Runtime/SceneLoader.h"
@@ -42,7 +42,7 @@ private:
 	SceneManager mSceneManager;
 
 	// Constant filepaths
-	const std::string UNIVERSAL_KEYMAP_FILE = "resources/universal.keymap";
+	const std::string UNIVERSAL_KEYMAP_FILE = "resources/keymap/universal.keymap";
 	const std::string PROJECT_ROOT = "resources/";
 
 	bool mRunning = false;

@@ -8,32 +8,28 @@ bool GraphicsRenderer::init(
     float uiScale)
 {
     // Creating the PosColor mesh buffer
-    mpPosColorBuffer = new PosColorMeshBuffer();
-    if (!mpPosColorBuffer->init())
+    if (!mpPosColorBuffer.init())
     {
         std::cout << "Failed to initialize PosColor mesh buffer" << std::endl;
         return false;
     }
 
     // Creating the UI Texture mesh buffer
-    mpUITextureBuffer = new UITextureMeshBuffer();
-    if (!mpUITextureBuffer->init(uiTextureAtlasCoords, uiTextureAtlasImage))
+    if (!mpUITextureBuffer.init(uiTextureAtlasCoords, uiTextureAtlasImage))
     {
         std::cout << "Failed to initialize UI Texture mesh buffer" << std::endl;
         return false;
     }
 
     // Creating the Text mesh buffer
-    mpTextBuffer = new TextMeshBuffer();
-    if (!mpTextBuffer->init(textTextureAtlasCoords, textTextureAtlasImage))
+    if (!mpTextBuffer.init(textTextureAtlasCoords, textTextureAtlasImage))
     {
         std::cout << "Failed to initialize Text mesh buffer" << std::endl;
         return false;
     }
     
     // Creating the GameObject buffer
-    mpGameObjectBuffer = new GameObjectBuffer();
-    if (!mpGameObjectBuffer->init())
+    if (!mpGameObjectBuffer.init())
     {
         std::cout << "Failed to initialize GameObject buffer" << std::endl;
         return false;
@@ -48,18 +44,29 @@ bool GraphicsRenderer::init(
     // Returning true for a succesful initialization
     return true;
 }
+bool GraphicsRenderer::init()
+{
+    // SECONDARY INIT ONLY USED FOR THE BUILDER
+
+
+    // Creating the GameObject buffer
+    if (!mpGameObjectBuffer.init())
+    {
+        std::cout << "Failed to initialize GameObject buffer" << std::endl;
+        return false;
+    }
+
+    // Creating the depth texture
+    updateDepthTexture((smath::ivec2)GraphicsDevice::getInstance()->getDisplayDimensions());
+
+    // Setting the UI Scale
+    mUIScale = 1.0f;
+
+    // Returning true for a succesful initialization
+    return true;
+}
 void GraphicsRenderer::cleanup()
 {
-    // Deallocating the Buffers
-    delete mpPosColorBuffer;
-    mpPosColorBuffer = nullptr;
-    delete mpUITextureBuffer;
-    mpUITextureBuffer = nullptr;
-    delete mpTextBuffer;
-    mpTextBuffer = nullptr;
-    delete mpGameObjectBuffer;
-    mpGameObjectBuffer = nullptr;
-
     // Deallocating the depth texture
     SDL_ReleaseGPUTexture(GraphicsDevice::getInstance()->getDevice(), mpDepthTexture);
 }
@@ -81,7 +88,7 @@ float GraphicsRenderer::getTextSize(const TextSize& size) const
 // Function definitions for adding meshes to the PosColor buffer
 void GraphicsRenderer::addMesh(const PosColorMesh& mesh)
 {
-    mpPosColorBuffer->addMesh(mesh);
+    mpPosColorBuffer.addMesh(mesh);
 }
 void GraphicsRenderer::addLine(const smath::vec2& startPos, const smath::vec2& endPos, const float& layerOffset, const smath::Color& color, const float& thickness)
 {
@@ -465,7 +472,7 @@ void GraphicsRenderer::addStarOutline(const smath::vec2& center, const float& ou
 void GraphicsRenderer::addTexQuad(const SDL_FRect& rectangle, const float& layerOffset, const std::string& textureKey, const smath::Color& color, bool centered)
 {
     // Calling the add texture quad function of the buffer
-    mpUITextureBuffer->addTexQuad(
+    mpUITextureBuffer.addTexQuad(
         smath::vec3(rectangle.x, rectangle.y, mCurrentLayerValue + layerOffset),
         smath::vec2(rectangle.w, rectangle.h),
         textureKey,
@@ -475,7 +482,7 @@ void GraphicsRenderer::addTexQuad(const SDL_FRect& rectangle, const float& layer
 void GraphicsRenderer::addTexQuad(const smath::vec2& position, const smath::vec2& size, const float& layerOffset, const std::string& textureKey, const smath::Color& color, bool centered)
 {
     // Calling the add texture quad function of the buffer
-    mpUITextureBuffer->addTexQuad(smath::vec3(position, mCurrentLayerValue + layerOffset), size, textureKey, color, centered);
+    mpUITextureBuffer.addTexQuad(smath::vec3(position, mCurrentLayerValue + layerOffset), size, textureKey, color, centered);
 }
 
 // Viewport function definitions
@@ -485,9 +492,9 @@ void GraphicsRenderer::setNewViewport(int x, int y, int w, int h)
     mViewports.push_back({ x, y, w, h });
 
     // Adding viewports to all the meshes
-    mpUITextureBuffer->startNewViewport();
-    mpPosColorBuffer->startNewViewport();
-    mpTextBuffer->startNewViewport();
+    mpUITextureBuffer.startNewViewport();
+    mpPosColorBuffer.startNewViewport();
+    mpTextBuffer.startNewViewport();
 }
 
 // Runtime Buffer Function Definitions
@@ -546,10 +553,10 @@ void GraphicsRenderer::drawBuffers()
     }
 
     // Updating the buffers
-    mpPosColorBuffer->sendMeshToGPU(commandBuffer);
-    mpUITextureBuffer->sendMeshToGPU(commandBuffer);
-    mpTextBuffer->sendMeshToGPU(commandBuffer);
-    mpGameObjectBuffer->drawToTexture();
+    mpPosColorBuffer.sendMeshToGPU(commandBuffer);
+    mpUITextureBuffer.sendMeshToGPU(commandBuffer);
+    mpTextBuffer.sendMeshToGPU(commandBuffer);
+    mpGameObjectBuffer.drawToTexture();
 
 
     // * -------------------- *
@@ -596,10 +603,10 @@ void GraphicsRenderer::drawBuffers()
         }
 
         // Drawing each buffer to the render pass
-        mpPosColorBuffer->drawBuffer(commandBuffer, renderPass);
-        mpUITextureBuffer->drawBuffer(commandBuffer, renderPass);
-        mpTextBuffer->drawBuffer(commandBuffer, renderPass);
-        mpGameObjectBuffer->drawBuffer(commandBuffer, renderPass);
+        mpPosColorBuffer.drawBuffer(commandBuffer, renderPass);
+        mpUITextureBuffer.drawBuffer(commandBuffer, renderPass);
+        mpTextBuffer.drawBuffer(commandBuffer, renderPass);
+        mpGameObjectBuffer.drawBuffer(commandBuffer, renderPass);
 
         // Ending the render pass and submitting the command buffer
         SDL_EndGPURenderPass(renderPass);
@@ -607,9 +614,9 @@ void GraphicsRenderer::drawBuffers()
     }
 
     // Clearing the buffers
-    mpPosColorBuffer->clearMesh();
-    mpUITextureBuffer->clearMesh();
-    mpTextBuffer->clearMesh();
+    mpPosColorBuffer.clearMesh();
+    mpUITextureBuffer.clearMesh();
+    mpTextBuffer.clearMesh();
 
     // Clearing the viewports
     mViewports.clear();
