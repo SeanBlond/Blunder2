@@ -73,13 +73,17 @@ void SceneLoader::loadScene(SceneManager* scene, const std::string& jsonFilepath
             newObject->setMaterial(material->getMaterial());
     }
 
-    // Getting the behavior camera background color
-    smath::vec3 backgroundColor = smath::vec3(
-        data.at("BackgroundColor")["R"].get<float>(),
-        data.at("BackgroundColor")["G"].get<float>(),
-        data.at("BackgroundColor")["B"].get<float>()
+    auto camData = data.at("Camera");
+
+    // Getting the behavior camera information
+    Behavior::mCamera.mPosition = smath::vec2(camData["PosX"].get<float>(), camData["PosY"].get<float>());
+    Behavior::mCamera.mScale = camData["Scale"].get<float>();
+    Behavior::mCamera.mRotation = camData["Rotation"].get<float>();
+    Behavior::mCamera.mBackgroundColor = smath::vec3(
+        camData["BackgroundColor"]["R"].get<float>(),
+        camData["BackgroundColor"]["G"].get<float>(),
+        camData["BackgroundColor"]["B"].get<float>()
     );
-    Behavior::mCamera.mBackgroundColor = backgroundColor;
 
     // Clearing the map
     tempHierarchyIDMap.clear();
@@ -98,7 +102,7 @@ void SceneLoader::saveScene(SceneManager* scene, const std::string& jsonFilepath
     }
 
     // Creating the json object to be saved to
-    json data = { {"Objects", json::array()}, { "BackgroundColor", {} } };
+    json data = { {"Objects", json::array()}, { "Camera", { {"BackgroundColor", {} }}} };
 
     // Creating a map for hierarchy id's and object pointers
     std::unordered_map<GameObject*, int> tempHierarchyIDMap;
@@ -160,9 +164,13 @@ void SceneLoader::saveScene(SceneManager* scene, const std::string& jsonFilepath
     }
 
     // Saving the behavior camera background color
-    data["BackgroundColor"]["R"] = Behavior::mCamera.mBackgroundColor.x;
-    data["BackgroundColor"]["G"] = Behavior::mCamera.mBackgroundColor.y;
-    data["BackgroundColor"]["B"] = Behavior::mCamera.mBackgroundColor.z;
+    data["Camera"]["PosX"] = Behavior::mCamera.mPosition.x;
+    data["Camera"]["PosY"] = Behavior::mCamera.mPosition.y;
+    data["Camera"]["Scale"] = Behavior::mCamera.mScale;
+    data["Camera"]["Rotation"] = Behavior::mCamera.mRotation;
+    data["Camera"]["BackgroundColor"]["R"] = Behavior::mCamera.mBackgroundColor.x;
+    data["Camera"]["BackgroundColor"]["G"] = Behavior::mCamera.mBackgroundColor.y;
+    data["Camera"]["BackgroundColor"]["B"] = Behavior::mCamera.mBackgroundColor.z;
 
     // Writing the json data to the ostream
     outputFile << data.dump(4);
