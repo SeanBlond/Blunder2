@@ -335,6 +335,9 @@ void MaterialWindow::handleEvent(const Event& event)
 
             // Recompilig the material
             mpMaterial->generateGraphicsPipeline();
+
+            // Then re-create the UI so the uniform points towards the new uniform
+            createMaterialSettings();
         }
     }
     else if (event.getType() == EVENT_SOFTWARE_REMOVE_UNIFORM)
