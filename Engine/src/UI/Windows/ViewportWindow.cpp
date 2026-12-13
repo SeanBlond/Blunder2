@@ -6,6 +6,7 @@ void ViewportWindow::addEvents()
 	// Adding the necessary events
 	EventSystem::getInstance()->addListener(EVENT_MOUSE_SCROLL, this);
 	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_VIEWPORT_RESET, this);
+	EventSystem::getInstance()->addListener(EVENT_SOFTWARE_VIEWPORT_BEHAVIOR_CAMERA, this);
 }
 smath::vec2 ViewportWindow::getRelativePosition(smath::vec2 pos)
 {
@@ -46,12 +47,32 @@ void ViewportWindow::createElements()
     // Toggle for pausing the scene
     addElement(new ImageToggle(
         UIQuad(
-            mViewTopQuad.TopLeft() + smath::vec2(mViewTopQuad.h * 1.0f, 0.0f),
+            mViewTopQuad.TopLeft() + smath::vec2(mViewTopQuad.h, 0.0f),
             smath::vec2(mViewTopQuad.h)
         ),
         &mScenePaused,
         "Unpause_Button", "Pause_Button",
         new Event(EVENT_SOFTWARE_TOGGLE_SCENE_PAUSED)
+        ));
+
+    // Toggle for using behavior camera view
+    addElement(new ImageButton(
+        UIQuad(
+            mViewTopQuad.TopRight() - smath::vec2(mViewTopQuad.h, 0.0f),
+            smath::vec2(mViewTopQuad.h)
+        ),
+        "Camera_Button",
+        new Event(EVENT_SOFTWARE_VIEWPORT_BEHAVIOR_CAMERA)
+        ));
+
+    // Toggle for using resetting camera view
+    addElement(new ImageButton(
+        UIQuad(
+            mViewTopQuad.TopRight() - smath::vec2(mViewTopQuad.h * 2, 0.0f),
+            smath::vec2(mViewTopQuad.h)
+        ),
+        "Reset_Button",
+        new Event(EVENT_SOFTWARE_VIEWPORT_RESET)
         ));
 
     // Creating the viewport scroller
@@ -148,8 +169,14 @@ void ViewportWindow::handleEvent(const Event& event)
     else if (event.getType() == EVENT_SOFTWARE_VIEWPORT_RESET)
     {
         // Resetting the viewport
-        mViewportScaleValue = 10.0f;
+        mViewportScaleValue = 1.0f;
         mViewportPosition = smath::vec2(0);
+    }
+    else if (event.getType() == EVENT_SOFTWARE_VIEWPORT_BEHAVIOR_CAMERA)
+    {
+        // Resetting the viewport
+        mViewportScaleValue = log10(Behavior::mCamera.mScale);
+        mViewportPosition = Behavior::mCamera.mPosition;
     }
 }
 float ViewportWindow::calculateViewportScale()
