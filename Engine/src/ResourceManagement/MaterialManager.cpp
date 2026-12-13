@@ -319,6 +319,9 @@ MaterialWrapper* MaterialManager::createMaterialFromFilename(const std::string& 
 				std::cout << "Uniform \"" << uniformName << "\" was not formatted properly resulting in error: " << e.what() << std::endl;
 				continue;
 			}
+
+			// Adding the int uniform
+			newMaterial->addUniform(new IntUniform(uniformName, readValue));
 		}
 		else if (uniformType.substr(0, 5) == "FLOAT")
 		{

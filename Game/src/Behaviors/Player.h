@@ -35,22 +35,27 @@ public:
         {
             mObjectData.mTransform.mPosition.x -= WALK_SPEED * mTime.deltaTime();
             mThrowingDirection = -0.75f * WALK_SPEED;
+
+            mMaterial.setInt("_Walking", 1);
         }
         else if (mInput.getKeyHeld(KEY_D)) // GOING RIGHT
         {
             mObjectData.mTransform.mPosition.x += WALK_SPEED * mTime.deltaTime();
             mThrowingDirection = 0.75f * WALK_SPEED;
+
+            mMaterial.setInt("_Walking", 1);
         }
         else
         {
             mThrowingDirection = 0.0f;
+            mMaterial.setInt("_Walking", 0);
         }
 
         // Rock Throwing
         if (mInput.getKeyDown(KEY_SPACE) && mpRockManager)
         {
             // Attempting to spawn a rock
-            mpRockManager->spawnRockAt(mObjectData.mTransform.getWorldPosition() - smath::vec2(0.0f, 2.0f), mThrowingDirection);
+            mpRockManager->spawnRockAt(mObjectData.mTransform.getWorldPosition() - smath::vec2(0.0f, mObjectData.mTransform.mScale.y * 0.6), mThrowingDirection);
         }
 
         // Checking for rocks to pick up

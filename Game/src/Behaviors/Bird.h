@@ -99,8 +99,8 @@ public:
 private:
     RockManagerBehavior* mpRockManager = nullptr;
     BirdSpawnerBehavior* mpBirdSpawner = nullptr;
-    const smath::vec2 X_BOUNDS = smath::vec2(-10, 10);
-    const smath::vec2 Y_BOUNDS = smath::vec2(-1, 1);
+    const smath::vec2 X_BOUNDS = smath::vec2(-15, 15);
+    const smath::vec2 Y_BOUNDS = smath::vec2(-2, 2);
     const float MOVE_SPEED = 5.0f;
     const float FLIGHT_SPEED = 5.0f;
     float mFlightAmplitude = 0.0f;

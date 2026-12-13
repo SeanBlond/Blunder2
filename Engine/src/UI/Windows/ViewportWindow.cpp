@@ -176,7 +176,7 @@ void ViewportWindow::handleEvent(const Event& event)
     {
         // Resetting the viewport
         mViewportScaleValue = log10(Behavior::mCamera.mScale);
-        mViewportPosition = Behavior::mCamera.mPosition;
+        mViewportPosition = Behavior::mCamera.mPosition * smath::vec2(1, -1);
     }
 }
 float ViewportWindow::calculateViewportScale()
