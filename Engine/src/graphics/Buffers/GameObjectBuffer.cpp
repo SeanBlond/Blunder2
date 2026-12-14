@@ -366,8 +366,9 @@ void GameObjectBuffer::updateTextureSize(const smath::ivec2& dimensions)
 	// Updating dimensions
 	mDimensions = dimensions;
 
-	// Updating camera aspect ratio
+	// Updating camera aspect ratio (both this and the behavior)
 	mCamera.setAspectRatio(dimensions);
+	if (mpSceneManager) mpSceneManager->UpdateScreenSize(dimensions);
 
 	// If there are textures already, release them
 	if (mpTargetColorTexture)
@@ -575,12 +576,7 @@ void GameObjectBuffer::drawGameObjectToTexture(GameObject* object, SDL_GPUComman
 	}
 
 	// Determining what camra to use
-	smath::Camera cam = mCamera;
-	if (mpSceneManager && mpSceneManager->getSceneRunning())
-	{
-		Behavior::mCamera.mAspectRatio = mCamera.mAspectRatio;
-		cam = Behavior::mCamera;
-	}
+	smath::Camera cam = (mpSceneManager && mpSceneManager->getSceneRunning() ? Behavior::mCamera : mCamera);
 
 	// Passing in the project matrix & world transformation matrix
 	DualTransformMatrices matrices =

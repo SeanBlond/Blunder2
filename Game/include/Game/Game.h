@@ -6,6 +6,7 @@
 #include "../../src/Behaviors/Bird.h"
 #include "../../src/Behaviors/BirdDropping.h"
 #include "../../src/Behaviors/BirdSpawner.h"
+#include "../../src/Behaviors/HeartManager.h"
 
 struct Game
 {
@@ -22,6 +23,7 @@ struct Game
         PLAYER,
         ROCK,
         ROCK_MANAGER,
+        HEART_MANAGER
     };
 
     // Behavior getters
@@ -39,6 +41,7 @@ struct Game
         { PLAYER,           "Player"},
         { ROCK,             "Rock"},
         { ROCK_MANAGER,     "RockManager"},
+        { HEART_MANAGER,    "HeartManager"},
     };
 };
 

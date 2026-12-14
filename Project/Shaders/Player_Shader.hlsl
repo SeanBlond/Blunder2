@@ -32,6 +32,12 @@ float limbAngle(float time)
 {
     return 0.5 * sin(4 * time) + (3.1415 * 1.5);
 }
+float headCircle(float2 p, float r)
+{
+    float head = length(p) - r;
+    float fw = fwidth(head);
+    return (1.0 - smoothstep(-fw, fw, head));
+}
 
 // Main Function
 float4 mainColor(Input input)
@@ -54,8 +60,9 @@ float4 mainColor(Input input)
     
     // Defining the head
     float headOffset = 0.025 * sin(4 * targetTime);
-    float head = length(2 * (uv - float2(0.5, 1.55 - headOffset)));
-    head = (float) (head > 0.5 && head < 0.8);
+    float headOuter = headCircle(2 * (uv - float2(0.5, 1.55 - headOffset)), 0.8);
+    float headInner = headCircle(2 * (uv - float2(0.5, 1.55 - headOffset)), 0.5);
+    float head = headOuter - headInner;
     
     // Defining the overall body
     float bodyLine = lineSegment(uv, float2(0.5, 0.6), float2(0.5, 1.2), 0.075);

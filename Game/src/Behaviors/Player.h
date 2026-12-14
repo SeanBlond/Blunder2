@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "RockManager.h"
+#include "HeartManager.h"
 
 class PlayerBehavior : public Behavior
 {
@@ -21,6 +22,13 @@ public:
         if (rockManagerObject)
         {
             mpRockManager = static_cast<RockManagerBehavior*>(rockManagerObject->getBehavior());
+        }
+        // Attempting to access the heart manager
+        GameObject* heartManagerObject = FindObjectByName("Heart Manager");
+        if (heartManagerObject)
+        {
+            mpHeartManager = static_cast<HeartManagerBehavior*>(heartManagerObject->getBehavior());
+            mpHeartManager->spawnHearts(mHealth);
         }
     }
 
@@ -58,6 +66,11 @@ public:
             mpRockManager->spawnRockAt(mObjectData.mTransform.getWorldPosition() - smath::vec2(0.0f, mObjectData.mTransform.mScale.y * 0.6), mThrowingDirection);
         }
 
+        if (mInput.getKeyDown(KEY_K))
+        {
+            takeDamage();
+        }
+
         // Checking for rocks to pick up
         if (mpRockManager && mpRockManager->checkPlayerCollision(mObjectData.mTransform))
         {
@@ -70,17 +83,26 @@ public:
         // Subtracting health
         mHealth--;
 
+        // Updating the heart manager (if it exists)
+        if (mpHeartManager)
+            mpHeartManager->setHearts(mHealth);
+
         // Checking if dead
         if (mHealth <= 0)
         {
-            std::cout << "PLAYER DEAD" << std::endl;
+            mMaterial.setInt("_Walking", 0);
             playerDeath();
         }
     }
 
     void playerDeath()
     {
+        // Setting alive to false
         mAlive = false;
+
+        // Changing the player's transform to lie down
+        mObjectData.mTransform.mRotation = -90.0f;
+        mObjectData.mTransform.mPosition += smath::vec2(2.0f, 1.5f);
     }
 
     Behavior* clone() const override
@@ -90,6 +112,7 @@ public:
 
 private:
     RockManagerBehavior* mpRockManager = nullptr;
+    HeartManagerBehavior* mpHeartManager = nullptr;
     const float WALK_SPEED = 8.0f;
     float mThrowingDirection = 0.0f;
     const int MAX_HEALTH = 5;

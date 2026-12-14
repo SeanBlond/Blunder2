@@ -21,3 +21,41 @@ smath::mat4 Camera::getProjectionMatrix()
 
     return projectionMatrix;
 }
+
+// Corner Position Getters
+smath::vec2 Camera::getTopLeft() const
+{
+    return mPosition * smath::vec2(1, -1) + smath::vec2(-mScale, -mScale * mAspectRatio);
+}
+smath::vec2 Camera::getTopMiddle() const
+{
+    return mPosition * smath::vec2(1, -1) + smath::vec2(-mScale, 0.0f);
+}
+smath::vec2 Camera::getTopRight() const
+{
+    return mPosition * smath::vec2(1, -1) + smath::vec2(-mScale, mScale * mAspectRatio);
+}
+smath::vec2 Camera::getCenterLeft() const
+{
+    return mPosition * smath::vec2(1, -1) + smath::vec2(0.0f, -mScale * mAspectRatio);
+}
+smath::vec2 Camera::getCenterMiddle() const
+{
+    return mPosition * smath::vec2(1, -1);
+}
+smath::vec2 Camera::getCenterRight() const
+{
+    return mPosition * smath::vec2(1, -1) + smath::vec2(0.0f, mScale * mAspectRatio);
+}
+smath::vec2 Camera::getBottomLeft() const
+{
+    return mPosition * smath::vec2(1, -1) + smath::vec2(mScale, -mScale * mAspectRatio);
+}
+smath::vec2 Camera::getBottomMiddle() const
+{
+    return mPosition * smath::vec2(1, -1) + smath::vec2(mScale, 0.0f);
+}
+smath::vec2 Camera::getBottomRight() const
+{
+    return mPosition * smath::vec2(1, -1) + smath::vec2(mScale, mScale * mAspectRatio);
+}

@@ -3,7 +3,7 @@
 
 #include <vector>
 #include <string>
-#include <unordered_map>
+#include <map>
 #include <filesystem>
 #include <fstream>
 #include <sstream>
@@ -55,7 +55,7 @@ public:
 
 private:
     std::string mMaterialName = "";
-    std::unordered_map<std::string, Uniform*> mpUniformsMap;
+    std::map<std::string, Uniform*> mpUniformsMap;
     uint16_t mShaderKey = 0;
     uint16_t mMatKey = 0;
 

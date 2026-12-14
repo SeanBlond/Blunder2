@@ -40,6 +40,7 @@ public:
     void UnpauseScene();
     void ToggleScenePause();
     void EndScene();
+    void UpdateScreenSize(const smath::vec2& size);
 
     // Getters (Base Objects)
     GameObject* getRootObject() { return &mRootObject; }
@@ -92,6 +93,8 @@ private:
 
     bool mSceneRunning = false;
     bool mScenePaused = false;
+
+    smath::vec2 mScreenSize = smath::vec2();
 };
 
 #endif // !SCENE_MANAGER

@@ -112,6 +112,14 @@ void SceneManager::EndScene()
     // Clearing out the runtime objects
     clearRuntimeObjects();
 }
+void SceneManager::UpdateScreenSize(const smath::vec2& size)
+{
+    // Setting the size
+    mScreenSize = size;
+
+    // Updating the behaviro camera aspect ratio
+    Behavior::mCamera.setAspectRatio(mScreenSize);
+}
 
 // Getter Definitions
 bool SceneManager::getRuntimeObjectsChanged()

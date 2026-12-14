@@ -62,6 +62,19 @@
             "Rotation": 0.0,
             "ScaleX": 2.0,
             "ScaleY": 4.0
+        },
+        {
+            "Behavior": 6,
+            "ID": 5,
+            "Layer": 0,
+            "Material": 0,
+            "Name": "Heart Manager",
+            "Parent": 0,
+            "PosX": -13.5,
+            "PosY": -10.0,
+            "Rotation": 0.0,
+            "ScaleX": 1.0,
+            "ScaleY": 1.0
         }
     ]
 }

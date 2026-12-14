@@ -49,10 +49,12 @@ bool Blunder::init(const unsigned int& width, const unsigned int& height)
     successfulInit &= Behavior::mInput.init();
     successfulInit &= mSceneManager.init();
     successfulInit &= mUniversalKeyMap.init(UNIVERSAL_KEYMAP_FILE);
-    successfulInit &= mWindowManager.init(width, height);
 
     // Setting the information of the game object buffer
     GraphicsDevice::getInstance()->getRenderer()->getGameObjectBuffer()->setSceneManager(&mSceneManager);
+
+    // Initializing the windows
+    successfulInit &= mWindowManager.init(width, height);
 
     // Loading in the scene
     SceneLoader::loadScene(&mSceneManager, ResourceManager::getInstance()->getSceneFilepath());

@@ -29,6 +29,7 @@ add_library(
     "src/UI/Windows/ViewportWindow.h" "src/UI/Windows/ViewportWindow.cpp"
     "src/UI/Windows/HierarchyWindow.h" "src/UI/Windows/HierarchyWindow.cpp"
     "src/UI/Windows/MaterialWindow.h" "src/UI/Windows/MaterialWindow.cpp" 
+    "src/UI/Windows/CameraWindow.h" "src/UI/Windows/CameraWindow.cpp"
 
     # UI - Pop-Up Windows
     # "src/UI/Windows/Pop-Up Windows/ColorWindow.h" "src/UI/Windows/Pop-Up Windows/ColorWindow.cpp"
@@ -91,11 +92,7 @@ add_library(
 
     # Blunder Builder (Build Software Class)
     "src/BlunderBuild/BlunderBuild.h" "src/BlunderBuild/BlunderBuild.cpp"
-
-    # Build Graphics
-    "src/BlunderBuild/Graphics/BuildGraphicsDevice.h" "src/BlunderBuild/Graphics/BuildGraphicsDevice.cpp"
-    "src/BlunderBuild/Graphics/BuildGraphicsBuffer.h" "src/BlunderBuild/Graphics/BuildGraphicsBuffer.cpp"
- "src/UI/Windows/CameraWindow.h" "src/UI/Windows/CameraWindow.cpp")
+)
 target_include_directories(ENGINE PUBLIC include/)
 
 target_link_libraries(ENGINE PUBLIC SDL3::SDL3)

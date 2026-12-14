@@ -10,39 +10,40 @@ Behavior* Game::getBehaviorFromType(const BehaviorType& type)
     {
     case BASE:
         newBehavior = new BaseBehavior();
-        newBehavior->mBehaviorType = (int)BASE;
         break;
 
     case BIRD:
         newBehavior = new BirdBehavior();
-        newBehavior->mBehaviorType = (int)BIRD;
         break;
 
     case BIRD_DROPPING:
         newBehavior = new BirdDroppingBehavior();
-        newBehavior->mBehaviorType = (int)BIRD_DROPPING;
         break;
 
     case BIRD_SPAWNER:
         newBehavior = new BirdSpawnerBehavior();
-        newBehavior->mBehaviorType = (int)BIRD_SPAWNER;
         break;
 
     case PLAYER:
         newBehavior = new PlayerBehavior();
-        newBehavior->mBehaviorType = (int)PLAYER;
         break;
 
     case ROCK:
         newBehavior = new RockBehavior();
-        newBehavior->mBehaviorType = (int)ROCK;
         break;
 
     case ROCK_MANAGER:
         newBehavior = new RockManagerBehavior();
-        newBehavior->mBehaviorType = (int)ROCK_MANAGER;
-    break;
+        break;
+
+    case HEART_MANAGER:
+        newBehavior = new HeartManagerBehavior();
+        break;
     }
+
+    // Assigning the behavior type
+    if (newBehavior)
+        newBehavior->mBehaviorType = (int)type;
 
     // Returning the new behavior
     return newBehavior;

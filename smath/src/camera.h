@@ -21,6 +21,17 @@ namespace smath
         // Getters
         smath::mat4 getProjectionMatrix();
 
+        // Corner Position Getters
+        smath::vec2 getTopLeft() const;
+        smath::vec2 getTopMiddle() const;
+        smath::vec2 getTopRight() const;
+        smath::vec2 getCenterLeft() const;
+        smath::vec2 getCenterMiddle() const;
+        smath::vec2 getCenterRight() const;
+        smath::vec2 getBottomLeft() const;
+        smath::vec2 getBottomMiddle() const;
+        smath::vec2 getBottomRight() const;
+
         // Member variables
         smath::vec3 mBackgroundColor;
         smath::vec2 mPosition;
