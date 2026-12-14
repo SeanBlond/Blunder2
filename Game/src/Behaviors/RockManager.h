@@ -93,9 +93,16 @@ public:
             if (!mpRocks[i])
                 continue;
 
+            // Checking if the rock has already hit two birds
+            if (mpRocks[i]->mBirdsHit >= 2)
+                continue;
+
             // Checking for collision 
             if (smath::transform2D::checkForTransform2DCollision(transform, mpRocks[i]->mObjectData.mTransform))
             {
+                // Increasing bird hit count
+                mpRocks[i]->mBirdsHit++;
+
                 // Returning true
                 return true;
             }

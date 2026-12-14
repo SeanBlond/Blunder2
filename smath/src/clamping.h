@@ -27,6 +27,7 @@ namespace smath
 	template<typename T>
 	T clamp(T value, T valueMin, T valueMax) { return max(min(value, valueMax), valueMin); }
 	inline vec2 clamp(vec2 value, float min, float max) { return vec2(clamp(value.x, min, max), clamp(value.y, min, max)); }
+	inline float clamp(float value, smath::vec2 bounds) { return max(min(value, bounds.y), bounds.x); }
 	inline float clamp01(float value) { return max(min(value, 1.0f), 0.0f); }
 	inline int clamp01(int value) { return max(min(value, 1), 0); }
 

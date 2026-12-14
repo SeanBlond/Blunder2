@@ -57,10 +57,12 @@ public:
         return new RockBehavior(*this);
     }
 
+    int mBirdsHit = 0;
+
 private:
     const float GRAVITY = 20.0f;
     const float GROUND_FRICTION = 20.0f;
-    const float GROUND_LEVEL = 5.0f;
+    const float GROUND_LEVEL = 4.8f;
     const smath::vec2 X_BOUNDS = smath::vec2(-15, 15);
     smath::vec2 mVelocity = 0.0f;
     bool mOnGround = false;

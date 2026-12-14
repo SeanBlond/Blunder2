@@ -25,27 +25,27 @@
             "ScaleY": 4.0
         },
         {
-            "Behavior": 2,
-            "ID": 2,
-            "Layer": 0,
-            "Material": 0,
-            "Name": "Bird Spawner",
-            "Parent": 0,
-            "PosX": 0.0,
-            "PosY": -6.0,
-            "Rotation": 0.0,
-            "ScaleX": 0.0,
-            "ScaleY": 0.0
-        },
-        {
             "Behavior": 5,
-            "ID": 3,
+            "ID": 2,
             "Layer": 0,
             "Material": 0,
             "Name": "Rock Manager",
             "Parent": 0,
             "PosX": 0.0,
             "PosY": 0.0,
+            "Rotation": 0.0,
+            "ScaleX": 0.0,
+            "ScaleY": 0.0
+        },
+        {
+            "Behavior": 2,
+            "ID": 3,
+            "Layer": 0,
+            "Material": 0,
+            "Name": "Bird Spawner",
+            "Parent": 0,
+            "PosX": 0.0,
+            "PosY": -6.0,
             "Rotation": 0.0,
             "ScaleX": 0.0,
             "ScaleY": 0.0

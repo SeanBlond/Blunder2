@@ -59,6 +59,9 @@ public:
             mMaterial.setInt("_Walking", 0);
         }
 
+        // Clamping player position
+        mObjectData.mTransform.mPosition.x = smath::clamp(mObjectData.mTransform.mPosition.x, X_BOUNDS);
+
         // Rock Throwing
         if (mInput.getKeyDown(KEY_SPACE) && mpRockManager)
         {
@@ -114,6 +117,7 @@ private:
     RockManagerBehavior* mpRockManager = nullptr;
     HeartManagerBehavior* mpHeartManager = nullptr;
     const float WALK_SPEED = 8.0f;
+    const smath::vec2 X_BOUNDS = smath::vec2(-15, 15);
     float mThrowingDirection = 0.0f;
     const int MAX_HEALTH = 5;
     int mHealth = 0;
