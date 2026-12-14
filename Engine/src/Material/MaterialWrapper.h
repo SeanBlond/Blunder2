@@ -26,6 +26,9 @@ private:
     // Private function for creating the fragment shader
     SDL_GPUShader* createFragmentShader();
 
+    // Private function for getting the alignment offset of uniforms
+    uint32_t alignTo(const uint32_t& offset, const uint32_t& alignment);
+
     // Static string of the vertex shader
     inline static const char* VERTEX_SHADER_CODE =
         R"(

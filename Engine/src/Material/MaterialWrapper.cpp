@@ -205,6 +205,10 @@ bool MaterialWrapper::generateGraphicsPipeline()
 
 	return (mpPipeline != nullptr);
 }
+uint32_t MaterialWrapper::alignTo(const uint32_t& offset, const uint32_t& alignment)
+{
+	return (offset + alignment - 1) & ~(alignment - 1);
+}
 bool MaterialWrapper::bind(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPass* renderPass, const float& time)
 {
 	// If the pipeline is invalid, return false for failed binding
@@ -214,31 +218,12 @@ bool MaterialWrapper::bind(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPas
 	// Binding the graphics pipeline
 	SDL_BindGPUGraphicsPipeline(renderPass, mpPipeline);
 
-	// Calculating the total size of all the uniforms
-	uint32_t totalUniformSize = 0;
-
-	// Adding the time uniform
-	totalUniformSize += sizeof(float);
-
-	// Adding the size of all the uniforms
-	for (auto pair : mpMaterial->mpUniformsMap)
-	{
-		// If uniform is invalid, skip!
-		if (!pair.second)
-			continue;
-
-		// Adding the size
-		totalUniformSize += pair.second->getSize();
-	}
-
 	// Reserving the space for the uniforms
-	uint8_t* uniformData = new uint8_t[totalUniformSize];
-	uint32_t byteOffset = 0;
+	std::vector<uint8_t> uniformData;
 
 	// Writing in the time uniform
-	float timeValue = time;
-	SDL_memcpy(uniformData, &timeValue, sizeof(float));
-	byteOffset += sizeof(float);
+	uniformData.resize(sizeof(float));
+	SDL_memcpy(uniformData.data(), &time, sizeof(float));
 
 	// Writing each of the uniform's data into the memory
 	for (auto pair : mpMaterial->mpUniformsMap)
@@ -247,19 +232,16 @@ bool MaterialWrapper::bind(SDL_GPUCommandBuffer* commandBuffer, SDL_GPURenderPas
 		if (!pair.second)
 			continue;
 
-		// Copying the memory
-		SDL_memcpy(uniformData + byteOffset, pair.second->getData(), pair.second->getSize());
+		// Aligning to 16-bytes for buffer format (std140)
+		uint32_t alignmentOffset = alignTo((uint32_t)uniformData.size(), pair.second->getAlignment());
 
-		// Adding the byte offset
-		byteOffset += pair.second->getSize();
+		// Resizing the vector then copying in the data
+		uniformData.resize(alignmentOffset + pair.second->getSize());
+		SDL_memcpy(uniformData.data() + alignmentOffset, pair.second->getData(), pair.second->getSize());
 	}
 
 	// Sending the data to the gpu
-	SDL_PushGPUFragmentUniformData(commandBuffer, 0, uniformData, totalUniformSize);
-
-	// Deallocating the uniform data
-	delete[] uniformData;
-	uniformData = nullptr;
+	SDL_PushGPUFragmentUniformData(commandBuffer, 0, uniformData.data(), (uint32_t)uniformData.size());
 
 	// Return true for succesful binding!
 	return true;
