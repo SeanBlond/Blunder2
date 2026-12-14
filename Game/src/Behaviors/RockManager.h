@@ -28,7 +28,7 @@ public:
             if (!mpRocks[i])
             {
                 // Instantiating a new object at a point
-                GameObject* rock = InstantiateObject("ROCK", position, smath::vec2(0.5f));
+                GameObject* rock = InstantiateParentedObject("ROCK", position, smath::vec2(0.5f));
                 rock->setMaterial(mMaterialMap.getMaterial("Rock"));
 
                 // Defining the behavior
