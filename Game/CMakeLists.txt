@@ -13,5 +13,5 @@ add_library(
     "src/Behaviors/Rock.h"
     "src/Behaviors/BirdSpawner.h" "src/Behaviors/BirdSpawner.cpp"
     "src/Behaviors/HeartManager.h"
-)
+ "src/Behaviors/Behaviors.h")
 target_include_directories(GAME PUBLIC include)

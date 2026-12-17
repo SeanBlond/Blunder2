@@ -30,26 +30,26 @@ void Behavior::SetActive(const bool& activity)
 }
 
 // SceneManager Function definitions
-GameObject* Behavior::InstantiateObject(std::string name, smath::transform2D position)
+GameObject* Behavior::InstantiateObject(std::string name, smath::transform2D transform)
 {
     // Returning out if the scene manager is null
     if (!mpSceneManager)
         return nullptr;
 
     // Otherwise, create a object from the info provided
-    GameObject* newObject = mpSceneManager->createRuntimeGameObject(name, position);
+    GameObject* newObject = mpSceneManager->createRuntimeGameObject(name, transform);
 
     // Returning the new object
     return newObject;
 }
-GameObject* Behavior::InstantiateParentedObject(std::string name, smath::transform2D position)
+GameObject* Behavior::InstantiateParentedObject(std::string name, smath::transform2D transform)
 {
     // Returning out if the scene manager is null
     if (!mpSceneManager)
         return nullptr;
 
     // Otherwise, create a object from the info provided
-    GameObject* newObject = mpSceneManager->createRuntimeGameObject(name, position);
+    GameObject* newObject = mpSceneManager->createRuntimeGameObject(name, transform);
 
     // Setting the new object's parent
     newObject->setParent(mpObject);

@@ -341,6 +341,150 @@ void TextMeshBuffer::addText(
 		x += ch.Advance * scale;
 	}
 }
+void TextMeshBuffer::addText(
+	std::string text, const smath::vec2& pos, const float& zPos, const float& size, const float& maxWidth, const smath::Color& color,
+	HorizontalTextAlign horizontalAlignment, VerticalTextAlign verticalAlignment)
+{
+	// Setting x and y values
+	float x = pos.x;
+	float y = pos.y;
+
+	// Calculating font scale
+	float scale = size / (float)mFontSize;
+
+	// Calculating the width of three '.' next to eachother
+	float suffixWidth = 3 * (getCharacter('.').Bearing.x + getCharacter('.').Advance) * scale;
+
+	// Calculating Alignment
+	float xAlignmentOffset = 0;
+	if (horizontalAlignment == TEXT_H_RIGHT)
+	{
+		float textWidth = 0;
+		for (int i = 0; i < text.size(); i++)
+		{
+			// Checking if the width exceeds the limit
+			if (textWidth + suffixWidth > maxWidth)
+			{
+				// Setting the width
+				textWidth = maxWidth;
+
+				// Updating the characters written
+				int subtringAmount = smath::max(0, i - 2);
+				text = text.substr(0, subtringAmount) + "...";
+
+				break;
+			}
+			textWidth += ((i == (text.size() - 1) ? 0 : getCharacter(text[i]).Bearing.x) + getCharacter(text[i]).Advance) * scale;
+		}
+		xAlignmentOffset = textWidth;
+	}
+	else if (horizontalAlignment == TEXT_H_CENTER)
+	{
+		float textWidth = 0;
+		for (int i = 0; i < text.size(); i++)
+		{
+			// Checking if the width exceeds the limit
+			if (textWidth + suffixWidth > maxWidth)
+			{
+				// Setting the width
+				textWidth = maxWidth;
+
+				// Updating the characters written
+				text = text.substr(0, i) + "...";
+
+				break;
+			}
+			textWidth += ((i == (text.size() - 1) ? 0 : getCharacter(text[i]).Bearing.x) + getCharacter(text[i]).Advance) * scale;
+		}
+		xAlignmentOffset = textWidth * 0.5f;
+	}
+	else
+	{
+		float textWidth = 0;
+		for (int i = 0; i < text.size(); i++)
+		{
+			// Checking if the width exceeds the limit
+			if (textWidth + suffixWidth > maxWidth)
+			{
+				// Setting the width
+				textWidth = maxWidth;
+
+				// Updating the characters written
+				text = text.substr(0, i) + "...";
+
+				break;
+			}
+			textWidth += (i == (text.size() - 1) ? 0 : getCharacter(text[i]).Bearing.x) + getCharacter(text[i]).Advance;
+		}
+		xAlignmentOffset = 0.0f;
+	}
+
+	// Offsetting X
+	x -= (xAlignmentOffset);
+
+	// Storing initial X
+	float initialX = x;
+
+	// Loop through all characters
+	for (int i = 0; i < text.size(); i++)
+	{
+		Character ch = getCharacter(text[i]);
+
+		// Checking for New Line
+		if (text[i] == '\n')
+		{
+			y += mLineHeight * 1.3 * scale;
+			x = initialX;
+			continue;
+		}
+		else if (text[i] == ' ')
+		{
+			x += ch.Advance * scale;
+			continue;
+		}
+
+		// Determing the Y Alignment Offset
+		float yAlignmentOffset = 0.0f;
+		if (verticalAlignment == TEXT_V_MIDDLE)
+			yAlignmentOffset = mLineHeight * scale * 0.5f;
+		else if (verticalAlignment == TEXT_V_BOTTOM)
+			yAlignmentOffset = mLineHeight * scale;
+
+		float xpos = x + (ch.Bearing.x * scale);
+		float ypos = y + (ch.Bearing.y * scale) - yAlignmentOffset;
+		float w = ch.Size.x * scale;
+		float h = ch.Size.y * scale;
+
+		// Setting the index offset for adding the mesh
+		int indexOffset = mTextMesh.vertices.size();
+
+		// Creating the mesh
+		PosColorTexMesh tempMesh =
+		{
+			// Creating the vertices
+			.vertices =
+			{
+				{ smath::vec3(xpos,     ypos,     zPos), color, smath::vec2(ch.Positions.x, ch.Positions.y) },
+				{ smath::vec3(xpos,     ypos + h, zPos), color, smath::vec2(ch.Positions.x, ch.Positions.w) },
+				{ smath::vec3(xpos + w, ypos + h, zPos), color, smath::vec2(ch.Positions.z, ch.Positions.w) },
+				{ smath::vec3(xpos + w, ypos,     zPos), color, smath::vec2(ch.Positions.z, ch.Positions.y) }
+			},
+
+			// Creating the indices
+			.indices =
+			{
+				indexOffset + 0, indexOffset + 1, indexOffset + 2,
+				indexOffset + 0, indexOffset + 2, indexOffset + 3
+			}
+		};
+
+		// Adding the mesh
+		addMesh(tempMesh);
+
+		// now advance cursors for next glyph
+		x += ch.Advance * scale;
+	}
+}
 smath::vec2 TextMeshBuffer::getPositionInText(
 	const std::string& text, int index, const smath::vec2& pos, const float& size,
 	HorizontalTextAlign horizontalAlignment, VerticalTextAlign verticalAlignment)

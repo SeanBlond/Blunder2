@@ -37,7 +37,7 @@ void UIResource::drawElement(GraphicsRenderer* renderer, float layerOffset)
     drawElementSymbol(renderer, mSymbolQuad, layerOffset + 0.01f);
 
     // Drawing the text under the symbol
-    renderer->addText(mName, mSymbolQuad.BottomCenter(), layerOffset + 0.01f, renderer->getTextSize(TEXT_NORMAL), smath::Color(1.0f), TEXT_H_CENTER, TEXT_V_TOP);
+    renderer->addText(mName, mSymbolQuad.BottomCenter(), layerOffset + 0.01f, renderer->getTextSize(TEXT_NORMAL), mQuad.w, smath::Color(1.0f), TEXT_H_CENTER, TEXT_V_TOP);
 }
 
 // Function for setting the symbol quad

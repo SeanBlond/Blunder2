@@ -69,11 +69,6 @@ public:
             mpRockManager->spawnRockAt(mObjectData.mTransform.getWorldPosition() - smath::vec2(0.0f, mObjectData.mTransform.mScale.y * 0.6), mThrowingDirection);
         }
 
-        if (mInput.getKeyDown(KEY_K))
-        {
-            takeDamage();
-        }
-
         // Checking for rocks to pick up
         if (mpRockManager && mpRockManager->checkPlayerCollision(mObjectData.mTransform))
         {

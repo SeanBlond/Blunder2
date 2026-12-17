@@ -55,8 +55,8 @@ public:
 
 protected:
     // SceneManager Functions
-    GameObject* InstantiateObject(std::string name, smath::transform2D position = smath::transform2D());
-    GameObject* InstantiateParentedObject(std::string name, smath::transform2D position = smath::transform2D());
+    GameObject* InstantiateObject(std::string name, smath::transform2D transform = smath::transform2D());
+    GameObject* InstantiateParentedObject(std::string name, smath::transform2D transform = smath::transform2D());
     GameObject* InstantiateObject(std::string name, smath::vec2 position, smath::vec2 scale = smath::vec2(1), float rotation = 0.0f, uint8_t layer = 0);
     GameObject* InstantiateParentedObject(std::string name, smath::vec2 position, smath::vec2 scale = smath::vec2(1), float rotation = 0.0f, uint8_t layer = 0);
     GameObject* FindObjectByName(std::string name);
