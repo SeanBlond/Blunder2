@@ -74,7 +74,7 @@ bool GraphicsDevice::init(
     }
 
     // Creating the window
-    mpWindow = SDL_CreateWindow(windowName.c_str(), width, height, SDL_WINDOW_RESIZABLE | SDL_WINDOW_OPENGL);
+    mpWindow = SDL_CreateWindow(windowName.c_str(), width, height, SDL_WINDOW_RESIZABLE);
 
     // Return false if the window is not initialized properly
     if (!mpWindow)

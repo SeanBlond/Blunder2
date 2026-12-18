@@ -1,8 +1,27 @@
 ﻿cmake_minimum_required (VERSION 3.28.3)
+include(FetchContent)
+
+# Fetching vcpkg
+FetchContent_Declare(
+    vcpkg
+    GIT_REPOSITORY https://github.com/microsoft/vcpkg.git
+    GIT_SHALLOW    TRUE
+)
+
+# Downloading vcpkg without trying to configure it as a CMake subproject
+FetchContent_GetProperties(vcpkg)
+if(NOT vcpkg_POPULATED)
+    FetchContent_Populate(vcpkg)
+endif()
+
+# Pointing CMake to the fetched toolchain file
+set(CMAKE_TOOLCHAIN_FILE "${vcpkg_SOURCE_DIR}/scripts/buildsystems/vcpkg.cmake"
+    CACHE STRING "Vcpkg toolchain file" FORCE)
+
+# Declaring the project
 project ("Blunder2")
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_COMPILE_WARNING_AS_ERROR ON)
-include(FetchContent)
 
 # Finding the various SDL libraries from vcpkg
 find_package(SDL3 CONFIG REQUIRED)
