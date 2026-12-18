@@ -163,6 +163,10 @@ void MaterialWindow::createMaterialSettings()
 }
 void MaterialWindow::updateElementPositions()
 {
+    // If there are no elements, exit out
+    if (mpElements.size() == 0)
+        return;
+
     // Making Renderer & UI scale more accessible
     GraphicsRenderer* renderer = GraphicsDevice::getInstance()->getRenderer();
     float uiScale = renderer->getUIScale();
@@ -170,14 +174,91 @@ void MaterialWindow::updateElementPositions()
     // Determining the starting y position of the elements
     float yPos = 5 * uiScale + mPosition.getYOffset();
 
-    // Looping through each element and updating its quad & interactable
-    for (UIElement* element : mpElements)
+    // CHanging how elements are resized based on editing
+    if (mIsEditing)
     {
-        element->setQuad(UIQuad(
+        // Resizing the button for settings
+        mpElements[0]->setQuad(UIQuad(
+            smath::vec2(mPosition.getXOffset() + mPosition.getWidth() - uiScale * 45, yPos + uiScale * 5),
+            smath::vec2(uiScale * 30)
+        ));
+
+        // Resizing the text entry for the name
+        mpElements[1]->setQuad(UIQuad(
+            smath::vec2(mPosition.getXOffset() + uiScale * 10, yPos),
+            smath::vec2(mPosition.getWidth() - 70 * uiScale, 40 * uiScale)
+        ));
+
+        yPos += mpElements[1]->getQuad().h + uiScale * 5;
+
+        // Resizing the shader dropdown for the shadercode
+        mpElements[2]->setQuad(UIQuad(
+            smath::vec2(mPosition.getXOffset() + uiScale * 10, yPos),
+            smath::vec2(mPosition.getWidth() - 70 * uiScale, 40 * uiScale)
+        ));
+
+        // Resizing the button to create a shader file specifically for the current material
+        mpElements[3]->setQuad(UIQuad(
+            smath::vec2(mPosition.getXOffset() + mPosition.getWidth() - uiScale * 50, yPos),
+            smath::vec2(uiScale * 40)
+        ));
+        yPos += mpElements[2]->getQuad().h + uiScale * 5;
+
+        // Looping through each uniform element
+        float elementWidth = (mPosition.getWidth() - uiScale * (25 + 45)) * 0.5f;
+        for (int i = 4; i < mpElements.size() - 3; i += 3)
+        {
+            // Resizing the text entry for the uniform name
+            mpElements[i]->setQuad(UIQuad(
+                smath::vec2(mPosition.getXOffset() + uiScale * 10, yPos),
+                smath::vec2(elementWidth, 40 * uiScale)
+            ));
+
+            // Resizing the dropdown for the uniform type
+            mpElements[i + 1]->setQuad(UIQuad(
+                smath::vec2(mPosition.getXOffset() + uiScale * 15 + elementWidth, yPos),
+                smath::vec2(elementWidth, 40 * uiScale)
+            ));
+
+            // Resizing the uniform delete button
+            mpElements[i + 2]->setQuad(UIQuad(
+                smath::vec2(mPosition.getXOffset() + mPosition.getWidth() - 50 * uiScale, yPos),
+                smath::vec2(40 * uiScale)
+            ));
+
+            yPos += mpElements[i]->getQuad().h + uiScale * 5;
+        }
+
+        // Resizing the uniform add button
+        mpElements[mpElements.size() - 1]->setQuad(UIQuad(
+                smath::vec2(mPosition.getXOffset() + 10 * uiScale, yPos),
+                smath::vec2(mPosition.getWidth() - 20 * uiScale, 40 * uiScale)
+        ));
+    }
+    else
+    {
+        // Resizing the button for settings
+        mpElements[0]->setQuad(UIQuad(
+            smath::vec2(mPosition.getXOffset() + mPosition.getWidth() - uiScale * 45, yPos + uiScale * 5),
+            smath::vec2(uiScale * 30)
+        ));
+        yPos += mpElements[0]->getQuad().h + uiScale * 10;
+
+        // Looping through each element and updating its quad & interactable
+        for (int i = 1; i < mpElements.size() - 1; i++)
+        {
+            mpElements[i]->setQuad(UIQuad(
+                smath::vec2(mPosition.getXOffset() + 10 * uiScale, yPos),
+                smath::vec2(mPosition.getWidth() - 20 * uiScale, 40 * uiScale)
+            ));
+            yPos += mpElements[i]->getQuad().h + uiScale * 5;
+        }
+
+        // Resizing the recompilation button
+        mpElements[mpElements.size() - 1]->setQuad(UIQuad(
             smath::vec2(mPosition.getXOffset() + 10 * uiScale, yPos),
             smath::vec2(mPosition.getWidth() - 20 * uiScale, 40 * uiScale)
         ));
-        yPos += element->getQuad().h + uiScale * 5;
     }
 }
 UIElement* MaterialWindow::createElementFromUniform(Uniform* uniform)
